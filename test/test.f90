@@ -76,6 +76,9 @@ program test
         call add_test(test_fit_weight_guard())
         call add_test(test_fit_degree_guard())
         call add_test(test_rank_deficient_fit())
+        call add_test(test_outside_support())
+        call add_test(test_dfdx_outside_support())
+        call add_test(test_eval_order_independent())
 
     end subroutine run_interface_tests
 
