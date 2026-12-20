@@ -11,6 +11,7 @@ jobs:
       # defaults to gnu++14, so say it explicitly rather than rely on the compiler default.
       FPM_CXXFLAGS: -std=c++17
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest]
         toolchain:
@@ -31,7 +32,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Setup fortran
-        uses: fortran-lang/setup-fortran@v1.10.0
+        uses: fortran-lang/setup-fortran@v1.11.3
         with:
           compiler: ${{ matrix.toolchain.compiler }}
           version: ${{ matrix.toolchain.version }}
