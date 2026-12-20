@@ -1,32 +1,32 @@
 <map id="fitpack_gridded_splines::grid_eval_ongrid" name="fitpack_gridded_splines::grid_eval_ongrid">
-<area shape="rect" id="Node000001" title="Evaluate the fitted spline on a rectangular grid (delegates to ndspev)." alt="" coords="5,125,180,165"/>
-<area shape="rect" id="Node000002" href="$namespacefitpack__core.html#a2df24a0ee6fecec68ea6b06ee1f28e08" title="Dispatch an error code: return it to caller or halt with a message." alt="" coords="261,61,414,101"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="169,123,247,102,248,107,171,128"/>
-<area shape="rect" id="Node000005" href="$namespacefitpack__gridded__splines.html#a96bc9262b32953b7a5ae744e09d8d151" title="Ensure the persistent workspace covers a peripheral evaluation with per&#45;axis grids of up to maxm poin..." alt="" coords="228,125,447,165"/>
-<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="180,143,214,143,214,148,180,148"/>
-<area shape="rect" id="Node000006" href="$namespacefitpack__core.html#a94c6ca65ab6cbcc12363d2548e466103" title="N&#45;D generalization of bispev: evaluate a tensor&#45;product spline on a grid." alt="" coords="259,190,415,215"/>
-<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="178,163,229,175,269,184,268,189,227,180,177,168"/>
-<area shape="rect" id="Node000003" href="$namespacefitpack__core.html#acecd9e9bd2b5f16cc9ba6d0263b275c5" title="Convert an integer error flag to a human&#45;readable message string." alt="" coords="495,5,648,45"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="414,60,480,44,482,49,415,66"/>
-<area shape="rect" id="Node000004" href="$namespacefitpack__core.html#ab0ebd1c826f330de0103ba72e55260ba" title="Test whether a FITPACK error flag indicates success." alt="" coords="495,93,648,133"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="415,89,481,98,481,104,414,94"/>
-<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="533,94,531,84,537,75,551,69,571,67,595,70,608,77,605,82,593,75,571,72,552,74,540,79,536,85,538,92"/>
-<area shape="rect" id="Node000007" href="$namespacefitpack__core.html#ae7b6bebee71853d91e4222e3fa85a245" title="Evaluate a tensor&#45;product spline on a grid (any dimension; bispev&#39;s kernel)." alt="" coords="495,190,648,215"/>
-<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="416,200,481,200,481,205,416,205"/>
-<area shape="rect" id="Node000008" href="$namespacefitpack__core.html#a654429d58a12e13f845e27dc8d4396ab" title="Flat 0&#45;based offset of a multi&#45;index into a row&#45;major tensor." alt="" coords="698,55,853,95"/>
-<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="589,187,646,143,670,123,695,104,706,98,708,103,697,109,673,127,650,147,592,192"/>
-<area shape="rect" id="Node000009" href="$namespacefitpack__core.html#afd6db1accafe304359cbc35ca52cf072" title="Row&#45;major strides for a flat tensor of the given per&#45;axis sizes." alt="" coords="698,119,853,159"/>
-<area shape="poly" id="edge9_Node000007_Node000009" title=" " alt="" coords="612,187,697,160,699,165,614,192"/>
-<area shape="rect" id="Node000010" href="$namespacefitpack__core.html#a8af7cfd01147538b7aabf5ad9cf5dcbf" title="Multi&#45;index of a flat 0&#45;based offset into a row&#45;major tensor (inverse of fp_grid_index)." alt="" coords="698,183,853,223"/>
-<area shape="poly" id="edge10_Node000007_Node000010" title=" " alt="" coords="648,200,684,200,684,205,648,205"/>
-<area shape="rect" id="Node000011" href="$namespacefitpack__core.html#ab8705afed0d461ae20bf35a10b0579f5" title="Find knot interval index l such that t(l) &lt;= x &lt; t(l+1). Uses hybrid search: linear for small ranges,..." alt="" coords="696,247,855,287"/>
-<area shape="poly" id="edge11_Node000007_Node000011" title=" " alt="" coords="614,213,699,240,697,245,612,218"/>
-<area shape="rect" id="Node000012" href="$namespacefitpack__core.html#ac5fb8acceffae7a31a838c1d7ff97d31" title="Evaluate the non&#45;zero B&#45;splines at a given point." alt="" coords="701,311,850,337"/>
-<area shape="poly" id="edge12_Node000007_Node000012" title=" " alt="" coords="588,214,634,254,697,296,714,304,712,309,695,301,631,258,584,218"/>
-<area shape="rect" id="Node000013" href="$namespacefitpack__core.html#a2509dd629f972935555488cd2db1bff2" title="Test whether two reals differ beyond machine precision." alt="" coords="903,311,1076,337"/>
-<area shape="poly" id="edge13_Node000012_Node000013" title=" " alt="" coords="851,321,889,321,889,327,851,327"/>
-<area shape="poly" id="edge16_Node000013_Node000013" title=" " alt="" coords="956,313,948,303,952,293,966,287,989,285,1018,288,1029,297,1026,302,1016,293,989,290,967,292,956,297,954,302,960,310"/>
-<area shape="rect" id="Node000014" href="$namespacefitpack__core.html#a44e0185b61cf87f55a1a6ffb9f10fb98" title="Test whether two reals are equal within machine precision." alt="" coords="1124,311,1269,337"/>
-<area shape="poly" id="edge14_Node000013_Node000014" title=" " alt="" coords="1076,321,1110,321,1110,327,1076,327"/>
-<area shape="poly" id="edge15_Node000014_Node000014" title=" " alt="" coords="1163,313,1156,303,1159,293,1173,287,1197,285,1225,288,1237,297,1233,302,1223,293,1197,290,1175,292,1163,297,1161,302,1167,310"/>
+<area shape="rect" id="Node000001" title="Evaluate the fitted spline on a rectangular grid (delegates to ndspev)." alt="" coords="5,133,180,178"/>
+<area shape="rect" id="Node000002" href="$namespacefitpack__core.html#a2df24a0ee6fecec68ea6b06ee1f28e08" title="Dispatch an error code: return it to caller or halt with a message." alt="" coords="260,64,412,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="173,130,247,110,243,114,175,135"/>
+<area shape="rect" id="Node000005" href="$namespacefitpack__gridded__splines.html#a96bc9262b32953b7a5ae744e09d8d151" title="Ensure the persistent workspace covers a peripheral evaluation with per&#45;axis grids of up to maxm poin..." alt="" coords="228,133,445,178"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="179,153,214,154,210,157,181,158"/>
+<area shape="rect" id="Node000006" href="$namespacefitpack__core.html#a94c6ca65ab6cbcc12363d2548e466103" title="N&#45;D generalization of bispev: evaluate a tensor&#45;product spline on a grid." alt="" coords="259,202,414,230"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="180,176,228,188,261,197,256,198,227,193,181,181"/>
+<area shape="rect" id="Node000003" href="$namespacefitpack__core.html#acecd9e9bd2b5f16cc9ba6d0263b275c5" title="Convert an integer error flag to a human&#45;readable message string." alt="" coords="493,5,645,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="412,65,480,49,476,52,414,70"/>
+<area shape="rect" id="Node000004" href="$namespacefitpack__core.html#ab0ebd1c826f330de0103ba72e55260ba" title="Test whether a FITPACK error flag indicates success." alt="" coords="493,99,645,143"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="413,95,481,107,475,108,413,100"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="530,97,529,89,536,80,549,74,569,72,591,74,605,83,600,83,589,80,569,77,550,79,539,84,534,90,535,99"/>
+<area shape="rect" id="Node000007" href="$namespacefitpack__core.html#ae7b6bebee71853d91e4222e3fa85a245" title="Evaluate a tensor&#45;product spline on a grid (any dimension; bispev&#39;s kernel)." alt="" coords="493,202,645,230"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="414,213,480,215,475,216,415,218"/>
+<area shape="rect" id="Node000008" href="$namespacefitpack__core.html#a654429d58a12e13f845e27dc8d4396ab" title="Flat 0&#45;based offset of a multi&#45;index into a row&#45;major tensor." alt="" coords="695,55,849,99"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="588,199,644,154,667,131,692,110,698,108,703,106,695,114,670,135,647,158,591,204"/>
+<area shape="rect" id="Node000009" href="$namespacefitpack__core.html#afd6db1accafe304359cbc35ca52cf072" title="Row&#45;major strides for a flat tensor of the given per&#45;axis sizes." alt="" coords="695,124,849,169"/>
+<area shape="poly" id="edge9_Node000007_Node000009" title=" " alt="" coords="611,199,688,175,693,173,613,204"/>
+<area shape="rect" id="Node000010" href="$namespacefitpack__core.html#a8af7cfd01147538b7aabf5ad9cf5dcbf" title="Multi&#45;index of a flat 0&#45;based offset into a row&#45;major tensor (inverse of fp_grid_index)." alt="" coords="695,193,849,238"/>
+<area shape="poly" id="edge10_Node000007_Node000010" title=" " alt="" coords="645,213,683,215,677,216,646,218"/>
+<area shape="rect" id="Node000011" href="$namespacefitpack__core.html#ab8705afed0d461ae20bf35a10b0579f5" title="Find knot interval index l such that t(l) &lt;= x &lt; t(l+1). Uses hybrid search: linear for small ranges,..." alt="" coords="693,263,851,307"/>
+<area shape="poly" id="edge11_Node000007_Node000011" title=" " alt="" coords="612,227,693,257,688,257,612,233"/>
+<area shape="rect" id="Node000012" href="$namespacefitpack__core.html#ac5fb8acceffae7a31a838c1d7ff97d31" title="Evaluate the non&#45;zero B&#45;splines at a given point." alt="" coords="698,331,846,359"/>
+<area shape="poly" id="edge12_Node000007_Node000012" title=" " alt="" coords="585,228,632,272,662,296,695,317,706,325,701,324,692,322,659,300,628,276,583,233"/>
+<area shape="rect" id="Node000013" href="$namespacefitpack__core.html#a2509dd629f972935555488cd2db1bff2" title="Test whether two reals differ beyond machine precision." alt="" coords="899,331,1071,359"/>
+<area shape="poly" id="edge13_Node000012_Node000013" title=" " alt="" coords="846,342,886,345,880,345,846,348"/>
+<area shape="poly" id="edge16_Node000013_Node000013" title=" " alt="" coords="949,329,944,322,948,313,962,307,985,305,1009,307,1024,316,1019,315,1008,312,985,310,963,312,952,317,949,322,954,332"/>
+<area shape="rect" id="Node000014" href="$namespacefitpack__core.html#a44e0185b61cf87f55a1a6ffb9f10fb98" title="Test whether two reals are equal within machine precision." alt="" coords="1119,331,1263,359"/>
+<area shape="poly" id="edge14_Node000013_Node000014" title=" " alt="" coords="1071,342,1106,345,1101,345,1071,348"/>
+<area shape="poly" id="edge15_Node000014_Node000014" title=" " alt="" coords="1156,329,1150,322,1154,313,1168,307,1191,305,1216,307,1230,316,1225,315,1214,312,1191,310,1170,312,1158,317,1155,322,1160,332"/>
 </map>

@@ -1,5 +1,5 @@
 <map id="fitpack_parametric_curves::fitpack_parametric_curve::dfdx_all" name="fitpack_parametric_curves::fitpack_parametric_curve::dfdx_all">
-<area shape="rect" id="Node000001" title="Evaluate all derivatives &#160;for ." alt="" coords="5,5,208,60"/>
-<area shape="rect" id="Node000002" href="$namespacefitpack__parametric__curves.html#a28cb26a467c7f0f3e5385d8338b7d53d" title="Evaluate all derivatives &#160;for ." alt="" coords="256,13,475,53"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="208,30,242,30,242,35,208,35"/>
+<area shape="rect" id="Node000001" title="Evaluate all derivatives &#160;for ." alt="" coords="5,5,207,67"/>
+<area shape="rect" id="Node000002" href="$namespacefitpack__parametric__curves.html#a28cb26a467c7f0f3e5385d8338b7d53d" title="Evaluate all derivatives &#160;for ." alt="" coords="255,14,473,58"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="207,34,242,36,237,36,207,39"/>
 </map>

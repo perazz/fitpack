@@ -1,5 +1,5 @@
 <map id="fpGridSpline::integral" name="fpGridSpline::integral">
-<area shape="rect" id="Node000001" title="integral" alt="" coords="5,5,165,31"/>
-<area shape="rect" id="Node000002" href="$classfp_fitter.html#a7b0d94b1de2ff002624656ef4fb8d8c0" title=" " alt="" coords="213,5,305,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="166,15,200,15,200,21,166,21"/>
+<area shape="rect" id="Node000001" title="integral" alt="" coords="5,5,165,33"/>
+<area shape="rect" id="Node000002" href="$classfp_fitter.html#a7b0d94b1de2ff002624656ef4fb8d8c0" title=" " alt="" coords="213,5,304,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="165,17,200,19,194,19,165,22"/>
 </map>

@@ -1,5 +1,5 @@
 <map id="fpCurve::zeros" name="fpCurve::zeros">
-<area shape="rect" id="Node000001" title="zeros" alt="" coords="5,5,121,31"/>
-<area shape="rect" id="Node000002" href="$classfp_fitter.html#a7b0d94b1de2ff002624656ef4fb8d8c0" title=" " alt="" coords="169,5,261,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="122,15,155,15,155,21,122,21"/>
+<area shape="rect" id="Node000001" title="zeros" alt="" coords="5,5,121,33"/>
+<area shape="rect" id="Node000002" href="$classfp_fitter.html#a7b0d94b1de2ff002624656ef4fb8d8c0" title=" " alt="" coords="169,5,260,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="121,17,156,19,150,19,121,22"/>
 </map>

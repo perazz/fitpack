@@ -1,23 +1,23 @@
 <map id="fitpack_core_c::bispeu_c" name="fitpack_core_c::bispeu_c">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,141,185,166"/>
-<area shape="rect" id="Node000002" href="$namespacefitpack__core.html#aa9b85afb382e9b5cdfb4c5ccbb918421" title="Evaluate a tensor&#45;product spline at scattered points (any dimension)." alt="" coords="233,141,389,166"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="186,151,220,151,220,156,186,156"/>
-<area shape="rect" id="Node000003" href="$namespacefitpack__core.html#ae7b6bebee71853d91e4222e3fa85a245" title="Evaluate a tensor&#45;product spline on a grid (any dimension; bispev&#39;s kernel)." alt="" coords="437,141,591,166"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="389,151,423,151,423,156,389,156"/>
-<area shape="rect" id="Node000004" href="$namespacefitpack__core.html#a654429d58a12e13f845e27dc8d4396ab" title="Flat 0&#45;based offset of a multi&#45;index into a row&#45;major tensor." alt="" coords="641,5,795,45"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="527,138,574,99,637,55,648,49,651,54,640,60,578,103,531,142"/>
-<area shape="rect" id="Node000005" href="$namespacefitpack__core.html#afd6db1accafe304359cbc35ca52cf072" title="Row&#45;major strides for a flat tensor of the given per&#45;axis sizes." alt="" coords="641,69,795,109"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="555,138,640,111,641,116,556,143"/>
-<area shape="rect" id="Node000006" href="$namespacefitpack__core.html#a8af7cfd01147538b7aabf5ad9cf5dcbf" title="Multi&#45;index of a flat 0&#45;based offset into a row&#45;major tensor (inverse of fp_grid_index)." alt="" coords="641,133,795,173"/>
-<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="591,151,627,151,627,156,591,156"/>
-<area shape="rect" id="Node000007" href="$namespacefitpack__core.html#ab8705afed0d461ae20bf35a10b0579f5" title="Find knot interval index l such that t(l) &lt;= x &lt; t(l+1). Uses hybrid search: linear for small ranges,..." alt="" coords="639,197,797,237"/>
-<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="556,164,641,191,640,196,555,169"/>
-<area shape="rect" id="Node000008" href="$namespacefitpack__core.html#ac5fb8acceffae7a31a838c1d7ff97d31" title="Evaluate the non&#45;zero B&#45;splines at a given point." alt="" coords="643,262,793,287"/>
-<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="530,164,577,205,640,247,657,255,655,260,637,252,574,209,527,168"/>
-<area shape="rect" id="Node000009" href="$namespacefitpack__core.html#a2509dd629f972935555488cd2db1bff2" title="Test whether two reals differ beyond machine precision." alt="" coords="845,262,1019,287"/>
-<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="793,272,832,272,832,277,793,277"/>
-<area shape="poly" id="edge11_Node000009_Node000009" title=" " alt="" coords="898,264,891,254,895,244,909,238,932,235,961,239,972,248,969,252,958,244,932,241,910,243,899,247,896,253,902,260"/>
-<area shape="rect" id="Node000010" href="$namespacefitpack__core.html#a44e0185b61cf87f55a1a6ffb9f10fb98" title="Test whether two reals are equal within machine precision." alt="" coords="1067,262,1212,287"/>
-<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="1019,272,1053,272,1053,277,1019,277"/>
-<area shape="poly" id="edge10_Node000010_Node000010" title=" " alt="" coords="1106,264,1098,254,1102,244,1116,238,1139,235,1168,239,1179,248,1176,252,1166,244,1139,241,1117,243,1106,247,1104,253,1110,260"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,152,185,180"/>
+<area shape="rect" id="Node000002" href="$namespacefitpack__core.html#aa9b85afb382e9b5cdfb4c5ccbb918421" title="Evaluate a tensor&#45;product spline at scattered points (any dimension)." alt="" coords="233,152,388,180"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="185,164,220,165,215,167,186,169"/>
+<area shape="rect" id="Node000003" href="$namespacefitpack__core.html#ae7b6bebee71853d91e4222e3fa85a245" title="Evaluate a tensor&#45;product spline on a grid (any dimension; bispev&#39;s kernel)." alt="" coords="436,152,588,180"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="388,164,423,166,418,167,389,169"/>
+<area shape="rect" id="Node000004" href="$namespacefitpack__core.html#a654429d58a12e13f845e27dc8d4396ab" title="Flat 0&#45;based offset of a multi&#45;index into a row&#45;major tensor." alt="" coords="638,5,792,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="526,150,572,107,635,60,642,59,646,57,638,65,576,111,529,154"/>
+<area shape="rect" id="Node000005" href="$namespacefitpack__core.html#afd6db1accafe304359cbc35ca52cf072" title="Row&#45;major strides for a flat tensor of the given per&#45;axis sizes." alt="" coords="638,75,792,119"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="554,149,631,126,636,124,556,155"/>
+<area shape="rect" id="Node000006" href="$namespacefitpack__core.html#a8af7cfd01147538b7aabf5ad9cf5dcbf" title="Multi&#45;index of a flat 0&#45;based offset into a row&#45;major tensor (inverse of fp_grid_index)." alt="" coords="638,144,792,189"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="588,164,626,166,620,167,589,169"/>
+<area shape="rect" id="Node000007" href="$namespacefitpack__core.html#ab8705afed0d461ae20bf35a10b0579f5" title="Find knot interval index l such that t(l) &lt;= x &lt; t(l+1). Uses hybrid search: linear for small ranges,..." alt="" coords="636,213,794,258"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="555,178,636,208,631,208,555,183"/>
+<area shape="rect" id="Node000008" href="$namespacefitpack__core.html#ac5fb8acceffae7a31a838c1d7ff97d31" title="Evaluate the non&#45;zero B&#45;splines at a given point." alt="" coords="641,282,789,310"/>
+<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="528,178,575,223,605,247,638,268,649,276,644,275,635,273,602,251,571,227,526,183"/>
+<area shape="rect" id="Node000009" href="$namespacefitpack__core.html#a2509dd629f972935555488cd2db1bff2" title="Test whether two reals differ beyond machine precision." alt="" coords="842,282,1014,310"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="789,293,829,296,823,296,789,298"/>
+<area shape="poly" id="edge11_Node000009_Node000009" title=" " alt="" coords="892,280,887,273,891,263,905,257,928,255,952,258,967,267,962,266,951,263,928,260,906,262,895,267,892,273,897,283"/>
+<area shape="rect" id="Node000010" href="$namespacefitpack__core.html#a44e0185b61cf87f55a1a6ffb9f10fb98" title="Test whether two reals are equal within machine precision." alt="" coords="1062,282,1206,310"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="1014,293,1049,296,1044,296,1014,298"/>
+<area shape="poly" id="edge10_Node000010_Node000010" title=" " alt="" coords="1099,280,1093,273,1097,263,1111,257,1134,255,1159,258,1173,267,1168,266,1157,263,1134,260,1113,262,1101,267,1098,273,1103,283"/>
 </map>

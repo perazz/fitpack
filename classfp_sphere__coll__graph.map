@@ -1,5 +1,5 @@
 <map id="fpSphere" name="fpSphere">
-<area shape="rect" id="Node000001" title="Standalone C++ RAII wrapper for Fortran fitpack_sphere." alt="" coords="5,79,85,104"/>
-<area shape="rect" id="Node000002" href="$classfp_fitter.html" title="Standalone C++ RAII wrapper for Fortran fitpack_fitter." alt="" coords="11,5,80,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="48,44,48,79,43,79,43,44"/>
+<area shape="rect" id="Node000001" title="Standalone C++ RAII wrapper for Fortran fitpack_sphere." alt="" coords="5,81,85,109"/>
+<area shape="rect" id="Node000002" href="$classfp_fitter.html" title="Standalone C++ RAII wrapper for Fortran fitpack_fitter." alt="" coords="11,5,79,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="47,47,48,81,42,80,43,51"/>
 </map>

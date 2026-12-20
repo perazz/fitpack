@@ -1,11 +1,11 @@
 <map id="fitpack_convex_curves::fitpack_convex_curve::convex_new_from_points" name="fitpack_convex_curves::fitpack_convex_curve::convex_new_from_points">
-<area shape="rect" id="Node000001" title="Construct a convex curve from data points with convexity constraints and fit it." alt="" coords="5,58,201,113"/>
-<area shape="rect" id="Node000002" href="$namespacefitpack__core.html#a2df24a0ee6fecec68ea6b06ee1f28e08" title="Dispatch an error code: return it to caller or halt with a message." alt="" coords="249,36,403,76"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="201,70,235,65,236,70,202,75"/>
-<area shape="rect" id="Node000004" href="$namespacefitpack__core.html#ab0ebd1c826f330de0103ba72e55260ba" title="Test whether a FITPACK error flag indicates success." alt="" coords="451,93,604,133"/>
-<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="202,89,437,105,437,110,202,94"/>
-<area shape="rect" id="Node000003" href="$namespacefitpack__core.html#acecd9e9bd2b5f16cc9ba6d0263b275c5" title="Convert an integer error flag to a human&#45;readable message string." alt="" coords="451,5,604,45"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="403,42,437,36,438,42,403,47"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="398,73,444,87,443,92,396,79"/>
-<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="490,94,487,84,493,75,507,69,527,67,551,70,564,77,561,82,549,75,527,72,508,74,497,79,493,85,495,92"/>
+<area shape="rect" id="Node000001" title="Construct a convex curve from data points with convexity constraints and fit it." alt="" coords="5,61,201,122"/>
+<area shape="rect" id="Node000002" href="$namespacefitpack__core.html#a2df24a0ee6fecec68ea6b06ee1f28e08" title="Dispatch an error code: return it to caller or halt with a message." alt="" coords="249,39,401,83"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="201,76,236,73,231,74,202,81"/>
+<area shape="rect" id="Node000004" href="$namespacefitpack__core.html#ab0ebd1c826f330de0103ba72e55260ba" title="Test whether a FITPACK error flag indicates success." alt="" coords="449,99,601,143"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="201,96,435,112,432,117,201,101"/>
+<area shape="rect" id="Node000003" href="$namespacefitpack__core.html#acecd9e9bd2b5f16cc9ba6d0263b275c5" title="Convert an integer error flag to a human&#45;readable message string." alt="" coords="449,5,601,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="401,46,436,42,431,43,402,51"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="402,81,437,94,432,94,401,87"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="487,96,485,89,492,80,505,74,525,72,547,74,561,83,556,83,545,80,525,77,507,79,495,84,491,90,491,100"/>
 </map>

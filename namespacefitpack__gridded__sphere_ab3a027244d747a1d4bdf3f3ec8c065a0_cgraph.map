@@ -1,9 +1,9 @@
 <map id="fitpack_gridded_sphere::gridded_to_disk" name="fitpack_gridded_sphere::gridded_to_disk">
-<area shape="rect" id="Node000001" title="Write gridded spherical data to a formatted text file." alt="" coords="5,59,179,99"/>
-<area shape="rect" id="Node000002" href="$fitpack__gridded__polar_8f90.html#ac2ef12b839fb73f1a202e9e46776fd88" title=" " alt="" coords="237,29,304,55"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="178,59,223,49,225,54,179,64"/>
-<area shape="rect" id="Node000003" href="$fitpack__gridded__polar_8f90.html#ac2f23e8fe57b80bae14c0affe5fc3112" title=" " alt="" coords="227,103,315,128"/>
-<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="179,94,214,101,213,107,178,99"/>
-<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="241,31,235,21,238,11,250,5,271,3,295,6,306,15,302,19,293,11,271,8,252,10,242,15,240,20,245,28"/>
-<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="241,104,235,94,238,85,250,78,271,76,295,80,306,88,302,92,293,84,271,81,252,83,242,88,240,94,245,101"/>
+<area shape="rect" id="Node000001" title="Write gridded spherical data to a formatted text file." alt="" coords="5,60,178,104"/>
+<area shape="rect" id="Node000002" href="$fitpack__gridded__polar_8f90.html#ac2ef12b839fb73f1a202e9e46776fd88" title=" " alt="" coords="236,29,302,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="177,60,223,53,218,54,179,66"/>
+<area shape="rect" id="Node000003" href="$fitpack__gridded__polar_8f90.html#ac2f23e8fe57b80bae14c0affe5fc3112" title=" " alt="" coords="226,105,313,133"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="178,97,213,107,208,107,178,103"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="238,28,233,20,237,11,250,5,269,3,291,5,303,14,298,14,289,10,269,8,251,10,241,15,239,20,243,30"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="238,104,233,96,237,87,250,81,269,79,291,81,303,90,298,90,289,86,269,84,251,86,241,91,239,96,243,106"/>
 </map>

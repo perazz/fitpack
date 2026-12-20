@@ -1,14 +1,14 @@
 <map id="fpPeriodicCurve::fpPeriodicCurve" name="fpPeriodicCurve::fpPeriodicCurve">
-<area shape="rect" id="Node000001" title="Copy constructor &#45; deep copy." alt="" coords="5,27,204,67"/>
-<area shape="rect" id="Node000002" href="$classfp_fitter.html#a7b0d94b1de2ff002624656ef4fb8d8c0" title=" " alt="" coords="695,32,787,57"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="182,24,252,12,358,4,442,4,631,24,682,31,681,37,630,30,441,10,358,9,252,18,183,30"/>
-<area shape="rect" id="Node000003" href="$classfp_curve.html#ad0b5c0d3a3b706a3e41c16959a02abfc" title="Default constructor &#45; allocates new fitpack_curve." alt="" coords="499,82,631,108"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="187,64,252,76,375,88,485,92,485,97,374,93,252,82,186,70"/>
-<area shape="rect" id="Node000005" href="$classfp_periodic_curve.html#ae44162a0c7ccb86d4af640ca4d57c10c" title="Default constructor &#45; allocates new fitpack_periodic_curve." alt="" coords="252,27,451,67"/>
-<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="204,44,238,44,238,50,204,50"/>
-<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="609,80,681,58,683,64,610,85"/>
-<area shape="rect" id="Node000004" href="$classfp_fitter.html#a56013f0d6a642e6ae57dfa9aab682875" title="Protected constructor for derived classes (does not allocate)" alt="" coords="679,82,803,108"/>
-<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="631,92,665,92,665,98,631,98"/>
-<area shape="poly" id="edge6_Node000005_Node000002" title=" " alt="" coords="451,44,681,42,681,47,451,49"/>
-<area shape="poly" id="edge7_Node000005_Node000003" title=" " alt="" coords="441,64,495,77,493,82,440,70"/>
+<area shape="rect" id="Node000001" title="Copy constructor &#45; deep copy." alt="" coords="5,25,203,69"/>
+<area shape="rect" id="Node000002" href="$classfp_fitter.html#a7b0d94b1de2ff002624656ef4fb8d8c0" title=" " alt="" coords="691,28,783,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="186,21,250,10,368,3,486,7,592,17,678,31,673,31,592,22,486,12,369,8,251,15,187,26"/>
+<area shape="rect" id="Node000003" href="$classfp_curve.html#ad0b5c0d3a3b706a3e41c16959a02abfc" title="Default constructor &#45; allocates new fitpack_curve." alt="" coords="496,80,627,107"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="190,67,251,79,371,89,483,95,478,95,371,95,250,84,189,72"/>
+<area shape="rect" id="Node000005" href="$classfp_periodic_curve.html#ae44162a0c7ccb86d4af640ca4d57c10c" title="Default constructor &#45; allocates new fitpack_periodic_curve." alt="" coords="251,25,448,69"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="203,44,238,46,232,47,203,49"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="611,76,674,60,679,59,612,82"/>
+<area shape="rect" id="Node000004" href="$classfp_fitter.html#a56013f0d6a642e6ae57dfa9aab682875" title="Protected constructor for derived classes (does not allocate)" alt="" coords="675,80,799,107"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="628,91,663,93,657,94,628,96"/>
+<area shape="poly" id="edge6_Node000005_Node000002" title=" " alt="" coords="448,43,679,42,673,43,448,48"/>
+<area shape="poly" id="edge7_Node000005_Node000003" title=" " alt="" coords="448,66,483,76,478,76,448,71"/>
 </map>

@@ -1,14 +1,14 @@
 <map id="fitpack_core::fprank" name="fitpack_core::fprank">
-<area shape="rect" id="Node000001" title="Compute the minimum&#45;norm least&#45;squares solution under rank deficiency." alt="" coords="5,56,156,81"/>
-<area shape="rect" id="Node000002" href="$namespacefitpack__core.html#a44e0185b61cf87f55a1a6ffb9f10fb98" title="Test whether two reals are equal within machine precision." alt="" coords="425,67,571,92"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="104,53,149,32,203,15,252,6,291,3,330,6,378,15,427,34,468,57,466,61,425,38,377,21,329,11,291,8,253,12,205,21,151,37,106,58"/>
-<area shape="rect" id="Node000003" href="$namespacefitpack__core.html#aee86d7e7c8bbb38a98dd2dff92861293" title="Compute parameters of a Givens plane rotation." alt="" coords="216,31,365,56"/>
-<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="156,57,202,51,203,57,157,62"/>
-<area shape="rect" id="Node000004" href="$namespacefitpack__core.html#a3804afa034c5c78f99a71f867d53de7c" title="Apply a Givens plane rotation to two scalars." alt="" coords="217,80,365,105"/>
-<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="157,75,203,80,203,85,156,80"/>
-<area shape="rect" id="Node000005" href="$namespacefitpack__core.html#a2509dd629f972935555488cd2db1bff2" title="Test whether two reals differ beyond machine precision." alt="" coords="204,153,377,179"/>
-<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="110,79,251,145,249,150,108,84"/>
-<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="464,68,457,58,461,48,475,42,498,40,527,44,538,53,535,57,524,49,498,45,476,47,465,52,462,58,468,65"/>
-<area shape="poly" id="edge6_Node000005_Node000002" title=" " alt="" coords="321,151,453,95,455,100,323,156"/>
-<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="257,155,250,145,253,135,267,129,291,127,319,130,331,139,327,144,317,135,291,132,269,134,257,139,255,144,261,152"/>
+<area shape="rect" id="Node000001" title="Compute the minimum&#45;norm least&#45;squares solution under rank deficiency." alt="" coords="5,56,156,84"/>
+<area shape="rect" id="Node000002" href="$namespacefitpack__core.html#a44e0185b61cf87f55a1a6ffb9f10fb98" title="Test whether two reals are equal within machine precision." alt="" coords="424,68,568,96"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="106,54,150,33,203,16,251,7,290,3,329,6,377,16,424,34,466,60,460,59,422,39,375,21,328,11,290,8,252,12,204,21,152,38,108,58"/>
+<area shape="rect" id="Node000003" href="$namespacefitpack__core.html#aee86d7e7c8bbb38a98dd2dff92861293" title="Compute parameters of a Givens plane rotation." alt="" coords="216,30,364,57"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="155,58,203,54,198,56,157,63"/>
+<area shape="rect" id="Node000004" href="$namespacefitpack__core.html#a3804afa034c5c78f99a71f867d53de7c" title="Apply a Givens plane rotation to two scalars." alt="" coords="216,82,364,109"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="156,77,203,84,198,86,156,82"/>
+<area shape="rect" id="Node000005" href="$namespacefitpack__core.html#a2509dd629f972935555488cd2db1bff2" title="Test whether two reals differ beyond machine precision." alt="" coords="204,158,376,185"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="112,82,248,149,244,152,110,87"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="460,67,455,60,459,50,473,44,496,42,521,44,535,53,530,53,519,49,496,47,475,49,463,54,460,59,465,69"/>
+<area shape="poly" id="edge6_Node000005_Node000002" title=" " alt="" coords="323,155,445,103,451,102,325,160"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="254,156,249,149,253,139,267,133,290,131,314,134,329,143,323,142,313,139,290,136,268,138,257,143,254,149,259,158"/>
 </map>

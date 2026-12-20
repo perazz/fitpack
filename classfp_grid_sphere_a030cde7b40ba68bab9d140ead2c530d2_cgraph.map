@@ -1,11 +1,11 @@
 <map id="fpGridSphere::fpGridSphere" name="fpGridSphere::fpGridSphere">
-<area shape="rect" id="Node000001" title="Copy constructor &#45; deep copy." alt="" coords="5,29,205,55"/>
-<area shape="rect" id="Node000002" href="$classfp_fitter.html#a7b0d94b1de2ff002624656ef4fb8d8c0" title=" " alt="" coords="517,5,609,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="166,27,253,14,353,11,453,14,503,14,503,20,453,19,353,16,254,19,167,32"/>
-<area shape="rect" id="Node000003" href="$classfp_fitter.html#a56013f0d6a642e6ae57dfa9aab682875" title="Protected constructor for derived classes (does not allocate)" alt="" coords="501,55,625,80"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="167,52,254,65,377,70,487,68,487,74,377,75,253,70,166,57"/>
-<area shape="rect" id="Node000004" href="$classfp_grid_sphere.html#a57d02a6941efd17ebfaf148ee18731ae" title="Default constructor &#45; allocates new fitpack_grid_sphere." alt="" coords="253,29,453,55"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="205,39,240,39,240,45,205,45"/>
-<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="453,28,504,22,504,27,454,33"/>
-<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="454,51,488,56,488,61,453,57"/>
+<area shape="rect" id="Node000001" title="Copy constructor &#45; deep copy." alt="" coords="5,43,205,70"/>
+<area shape="rect" id="Node000002" href="$classfp_fitter.html#a7b0d94b1de2ff002624656ef4fb8d8c0" title=" " alt="" coords="516,5,607,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="178,39,252,29,385,19,503,19,497,20,385,25,253,34,179,45"/>
+<area shape="rect" id="Node000003" href="$classfp_fitter.html#a56013f0d6a642e6ae57dfa9aab682875" title="Protected constructor for derived classes (does not allocate)" alt="" coords="500,69,623,97"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="176,68,253,79,375,85,487,86,482,86,375,90,252,84,175,74"/>
+<area shape="rect" id="Node000004" href="$classfp_grid_sphere.html#a57d02a6941efd17ebfaf148ee18731ae" title="Default constructor &#45; allocates new fitpack_grid_sphere." alt="" coords="253,43,452,70"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="205,54,240,56,235,57,205,59"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="433,39,499,30,504,29,434,45"/>
+<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="452,67,487,73,482,73,452,72"/>
 </map>

@@ -1,10 +1,10 @@
 <map id="fitpack_gridded_splines::fitpack_gridded_spline::dfdx" name="fitpack_gridded_splines::fitpack_gridded_spline::dfdx">
-<area shape="rect" id="Node000001" title="Partial derivatives of order nu(:) at scattered points (pardeu)" alt="" coords="5,5,219,45"/>
-<area shape="rect" id="Node000002" href="$namespacefitpack__gridded__splines.html#a7c917cf07fa796537e9131b75bba3649" title="Evaluate partial derivatives of order nu(:) at scattered points (delegates to pardeu)." alt="" coords="489,5,668,45"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="219,20,267,19,441,19,476,19,476,25,441,24,267,24,219,25"/>
-<area shape="rect" id="Node000004" href="$namespacefitpack__gridded__splines.html#ae08148e96ec368047dacb4a6cc83c7f9" title="Evaluate a partial derivative of order nu(:) at a single point x(1:dims)." alt="" coords="267,33,441,73"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="219,35,253,39,253,44,219,40"/>
-<area shape="rect" id="Node000003" href="$namespacefitpack__gridded__splines.html#a96bc9262b32953b7a5ae744e09d8d151" title="Ensure the persistent workspace covers a peripheral evaluation with per&#45;axis grids of up to maxm poin..." alt="" coords="716,5,935,45"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="668,23,702,23,702,28,668,28"/>
-<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="441,40,476,35,476,41,442,45"/>
+<area shape="rect" id="Node000001" title="Partial derivatives of order nu(:) at scattered points (pardeu)" alt="" coords="5,5,218,50"/>
+<area shape="rect" id="Node000002" href="$namespacefitpack__gridded__splines.html#a7c917cf07fa796537e9131b75bba3649" title="Evaluate partial derivatives of order nu(:) at scattered points (delegates to pardeu)." alt="" coords="488,5,666,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="218,21,266,20,440,20,475,23,469,23,440,25,266,25,218,26"/>
+<area shape="rect" id="Node000004" href="$namespacefitpack__gridded__splines.html#ae08148e96ec368047dacb4a6cc83c7f9" title="Evaluate a partial derivative of order nu(:) at a single point x(1:dims)." alt="" coords="266,35,440,79"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="218,38,253,44,248,45,218,43"/>
+<area shape="rect" id="Node000003" href="$namespacefitpack__gridded__splines.html#a96bc9262b32953b7a5ae744e09d8d151" title="Ensure the persistent workspace covers a peripheral evaluation with per&#45;axis grids of up to maxm poin..." alt="" coords="714,5,932,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="667,25,701,28,696,28,667,30"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="440,43,470,42,475,41,441,48"/>
 </map>

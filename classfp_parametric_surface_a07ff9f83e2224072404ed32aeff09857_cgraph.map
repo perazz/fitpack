@@ -1,5 +1,5 @@
 <map id="fpParametricSurface::z_shape" name="fpParametricSurface::z_shape">
-<area shape="rect" id="Node000001" title="Extents of component &#39;z&#39;, leading dimension first." alt="" coords="5,5,160,45"/>
-<area shape="rect" id="Node000002" href="$classfp_fitter.html#a7b0d94b1de2ff002624656ef4fb8d8c0" title=" " alt="" coords="208,13,300,38"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="160,23,194,23,194,28,160,28"/>
+<area shape="rect" id="Node000001" title="Extents of component &#39;z&#39;, leading dimension first." alt="" coords="5,5,159,50"/>
+<area shape="rect" id="Node000002" href="$classfp_fitter.html#a7b0d94b1de2ff002624656ef4fb8d8c0" title=" " alt="" coords="207,14,298,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="159,25,194,27,189,28,159,30"/>
 </map>

@@ -1,4 +1,4 @@
 <map id="fitpack_gridded_polar_c::fitpack_grid_polar_c_ref_r" name="fitpack_gridded_polar_c::fitpack_grid_polar_c_ref_r">
-<area shape="rect" id="Node000001" title="Get pointer to scalar property &#39;r&#39;." alt="" coords="5,29,168,84"/>
-<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="54,29,54,19,60,11,71,5,87,3,105,6,116,13,113,18,103,11,87,8,73,10,64,14,59,21,59,29"/>
+<area shape="rect" id="Node000001" title="Get pointer to scalar property &#39;r&#39;." alt="" coords="5,29,167,91"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="53,28,54,19,60,10,71,5,86,3,103,5,115,14,110,15,101,10,86,8,73,10,64,14,59,21,59,30"/>
 </map>

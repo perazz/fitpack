@@ -1,12 +1,12 @@
 <map id="fpClosedCurve::fpClosedCurve" name="fpClosedCurve::fpClosedCurve">
-<area shape="rect" id="Node000001" title="Move constructor &#45; transfer ownership." alt="" coords="5,31,225,56"/>
-<area shape="rect" id="Node000002" href="$classfp_closed_curve.html#ad77a1632b3766cad5f18eacf735e74c8" title="Default constructor &#45; allocates new fitpack_closed_curve." alt="" coords="273,31,493,56"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="225,41,260,41,260,46,225,46"/>
-<area shape="rect" id="Node000003" href="$classfp_fitter.html#a7b0d94b1de2ff002624656ef4fb8d8c0" title=" " alt="" coords="756,5,848,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="493,34,742,19,743,24,494,39"/>
-<area shape="rect" id="Node000004" href="$classfp_parametric_curve.html#a05e4fa4d2bf89cd65950320257ffe5eb" title="Default constructor &#45; allocates new fitpack_parametric_curve." alt="" coords="541,51,692,91"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="490,53,528,58,527,63,489,59"/>
-<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="686,49,744,32,745,37,687,54"/>
-<area shape="rect" id="Node000005" href="$classfp_fitter.html#a56013f0d6a642e6ae57dfa9aab682875" title="Protected constructor for derived classes (does not allocate)" alt="" coords="740,59,864,84"/>
-<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="692,69,726,69,726,74,692,74"/>
+<area shape="rect" id="Node000001" title="Move constructor &#45; transfer ownership." alt="" coords="5,32,225,60"/>
+<area shape="rect" id="Node000002" href="$classfp_closed_curve.html#ad77a1632b3766cad5f18eacf735e74c8" title="Default constructor &#45; allocates new fitpack_closed_curve." alt="" coords="273,32,492,60"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="225,43,260,45,255,46,225,48"/>
+<area shape="rect" id="Node000003" href="$classfp_fitter.html#a7b0d94b1de2ff002624656ef4fb8d8c0" title=" " alt="" coords="754,5,846,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="492,36,742,23,736,23,492,42"/>
+<area shape="rect" id="Node000004" href="$classfp_parametric_curve.html#a05e4fa4d2bf89cd65950320257ffe5eb" title="Default constructor &#45; allocates new fitpack_parametric_curve." alt="" coords="540,53,690,98"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="492,57,527,64,522,64,492,62"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="690,50,737,38,742,37,691,55"/>
+<area shape="rect" id="Node000005" href="$classfp_fitter.html#a56013f0d6a642e6ae57dfa9aab682875" title="Protected constructor for derived classes (does not allocate)" alt="" coords="738,61,862,89"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="691,73,725,75,720,75,691,78"/>
 </map>
