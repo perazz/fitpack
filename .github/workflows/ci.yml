@@ -16,7 +16,6 @@ jobs:
         os: [ubuntu-latest]
         toolchain:
           # gcc 9 dropped: fitpack_gridded_spline uses F2018 select rank (gfortran >= 10)
-          - {compiler: gcc, version: 10}
           - {compiler: gcc, version: 11}
           - {compiler: gcc, version: 12}
           - {compiler: gcc, version: 13}
@@ -27,6 +26,11 @@ jobs:
           - {compiler: intel, version: '2023.2'}
           - {compiler: intel, version: '2024.0'}
           - {compiler: intel, version: '2025.0'}          
+        include:
+          # ubuntu-latest (26.04) has no apt gcc-10, and the Homebrew gcc@10 that
+          # setup-fortran falls back to cannot compile <string> there: pin to 24.04.
+          - os: ubuntu-24.04
+            toolchain: {compiler: gcc, version: 10}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
