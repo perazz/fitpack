@@ -2913,65 +2913,74 @@ module fitpack_curve_tests
     ! Regression test for https://github.com/perazz/fitpack/issues/74
     logical function test_outside_support() result(success)
 
-       integer(FP_SIZE), parameter :: k = 3, n = 15, npts = 9
-       real(FP_REAL),    parameter :: t(n) = [zero,zero,zero,zero,half,1.2_FP_REAL,1.2_FP_REAL, &
-                                              two,two,two,2.6_FP_REAL,three,three,three,three]
+       integer(FP_SIZE), parameter :: k = 3, npts = 9
 
-       real(FP_REAL)    :: c(n),wrk(n),x(npts),ys(1),yd(1),yend(1),tb,te
-       integer(FP_SIZE) :: i,ip,nu
+       real(FP_REAL), allocatable :: t(:),c(:),wrk(:)
+       real(FP_REAL)    :: x(npts),ys(1),yd(1),yend(1),tb,te
+       integer(FP_SIZE) :: i,ip,nu,n
        integer(FP_FLAG) :: e,expected,ies,ied,iee
-       logical          :: outside
+       logical          :: outside,long
 
        success = .false.
 
-       c  = [(sin(1.3_FP_REAL*i),i=1,n)]
-       tb = t(k+1)
-       te = t(n-k)
+       knot_vectors: do i = 1, 2
+          long = i==2
+          t    = eval_test_knots(long)
+          n    = size(t)
+          if (long .and. n-2*k-2<=8) then
+             print *, '[test_outside_support] the long knot vector has only ',n-2*k-2,' intervals'
+             return
+          end if
+          c   = [(sin(1.3_FP_REAL*ip),ip=1,n)]
+          wrk = [(zero,ip=1,n)]
+          tb  = t(k+1)
+          te  = t(n-k)
 
-       ! far left, left, just left, left end, inside, on a triple knot, right end, just right, far right
-       x  = [tb-1.0e3_FP_REAL,tb-half,nearest(tb,-one),tb,1.7_FP_REAL,two,te,nearest(te,one),te+1.0e3_FP_REAL]
+          ! far left, left, just left, left end, inside, on a triple knot, right end, just right, far right
+          x  = [tb-1.0e3_FP_REAL,tb-half,nearest(tb,-one),tb,1.7_FP_REAL,two,te,nearest(te,one),te+1.0e3_FP_REAL]
 
-       do e = OUTSIDE_EXTRAPOLATE, OUTSIDE_NEAREST_BND
-          do ip = 1, npts
-             outside  = x(ip)<tb .or. x(ip)>te
-             expected = merge(FITPACK_INVALID_RANGE,FITPACK_OK,outside .and. e==OUTSIDE_NOT_ALLOWED)
+          do e = OUTSIDE_EXTRAPOLATE, OUTSIDE_NEAREST_BND
+             do ip = 1, npts
+                outside  = x(ip)<tb .or. x(ip)>te
+                expected = merge(FITPACK_INVALID_RANGE,FITPACK_OK,outside .and. e==OUTSIDE_NOT_ALLOWED)
 
-             call splev(t,n,c,k,x(ip:ip),ys,1,e,ies)
-             if (ies/=expected) then
-                print *, '[test_outside_support] splev e=',e,' x=',x(ip),' ier=',ies,' expected ',expected
-                return
-             end if
-
-             do nu = 0, k
-                call splder(t,n,c,k,nu,x(ip:ip),yd,1,e,wrk,ied)
-                if (ied/=ies) then
-                   print *, '[test_outside_support] splder e=',e,' nu=',nu,' x=',x(ip),' ier=',ied,' splev ier=',ies
-                   return
-                end if
-                if (ied/=FITPACK_OK) cycle
-
-                if (nu==0 .and. .not.all(yd==ys)) then
-                   print *, '[test_outside_support] e=',e,' x=',x(ip),' splder(nu=0)=',yd,' splev=',ys
+                call splev(t,n,c,k,x(ip:ip),ys,1,e,ies)
+                if (ies/=expected) then
+                   print *, '[test_outside_support] n=',n,' splev e=',e,' x=',x(ip),' ier=',ies,' expected ',expected
                    return
                 end if
 
-                if (.not.outside) cycle
-                select case (e)
-                   case (OUTSIDE_ZERO)
-                      if (.not.all(yd==zero)) then
-                         print *, '[test_outside_support] e=1 nu=',nu,' x=',x(ip),' not zeroed: ',yd
-                         return
-                      end if
-                   case (OUTSIDE_NEAREST_BND)
-                      call splder(t,n,c,k,nu,[merge(tb,te,x(ip)<tb)],yend,1,e,wrk,iee)
-                      if (iee/=FITPACK_OK .or. .not.all(yd==yend)) then
-                         print *, '[test_outside_support] e=3 nu=',nu,' x=',x(ip),' y=',yd,' at the end: ',yend
-                         return
-                      end if
-                end select
+                do nu = 0, k
+                   call splder(t,n,c,k,nu,x(ip:ip),yd,1,e,wrk,ied)
+                   if (ied/=ies) then
+                      print *, '[test_outside_support] n=',n,' splder e=',e,' nu=',nu,' x=',x(ip),' ier=',ied,' splev ier=',ies
+                      return
+                   end if
+                   if (ied/=FITPACK_OK) cycle
+
+                   if (nu==0 .and. .not.all(yd==ys)) then
+                      print *, '[test_outside_support] n=',n,' e=',e,' x=',x(ip),' splder(nu=0)=',yd,' splev=',ys
+                      return
+                   end if
+
+                   if (.not.outside) cycle
+                   select case (e)
+                      case (OUTSIDE_ZERO)
+                         if (.not.all(yd==zero)) then
+                            print *, '[test_outside_support] n=',n,' e=1 nu=',nu,' x=',x(ip),' not zeroed: ',yd
+                            return
+                         end if
+                      case (OUTSIDE_NEAREST_BND)
+                         call splder(t,n,c,k,nu,[merge(tb,te,x(ip)<tb)],yend,1,e,wrk,iee)
+                         if (iee/=FITPACK_OK .or. .not.all(yd==yend)) then
+                            print *, '[test_outside_support] n=',n,' e=3 nu=',nu,' x=',x(ip),' y=',yd,' at the end: ',yend
+                            return
+                         end if
+                   end select
+                end do
              end do
           end do
-       end do
+       end do knot_vectors
 
        success = .true.
 
@@ -3041,58 +3050,87 @@ module fitpack_curve_tests
 
     ! splev and splder start each knot search from the previous point's interval: the same points,
     ! sorted or shuffled, must give the same values bit for bit, also on and between repeated knots.
+    ! The long knot vector makes the shuffled searches take the binary path, forward and backward.
     logical function test_eval_order_independent() result(success)
 
-       integer(FP_SIZE), parameter :: k = 3, n = 15, npts = 43
-       real(FP_REAL),    parameter :: t(n) = [zero,zero,zero,zero,half,1.2_FP_REAL,1.2_FP_REAL, &
-                                              two,two,two,2.6_FP_REAL,three,three,three,three]
+       integer(FP_SIZE), parameter :: k = 3, npts = 43
 
-       real(FP_REAL)    :: c(n),wrk(n),x(npts),xp(npts),ys(npts),yp(npts)
-       integer(FP_SIZE) :: i,p(npts),nu
+       real(FP_REAL), allocatable :: t(:),c(:),wrk(:)
+       real(FP_REAL)    :: x(npts),xp(npts),ys(npts),yp(npts)
+       integer(FP_SIZE) :: i,p(npts),nu,n
        integer(FP_FLAG) :: e,ies,iep
+       logical          :: long
 
        success = .false.
-
-       c = [(sin(1.3_FP_REAL*i),i=1,n)]
 
        ! sorted from -0.6 to 3.6 in steps of 0.1: hits every knot exactly, and both sides outside
        x  = [(real(i-7,FP_REAL)/ten,i=1,npts)]
        p  = [(1+mod(17*(i-1),npts),i=1,npts)]
        xp = x(p)
 
-       do e = OUTSIDE_EXTRAPOLATE, OUTSIDE_NEAREST_BND
-          call splev(t,n,c,k,x,ys,npts,e,ies)
-          call splev(t,n,c,k,xp,yp,npts,e,iep)
-          if (ies/=iep) then
-             print *, '[test_eval_order_independent] splev e=',e,' ier sorted ',ies,' shuffled ',iep
+       knot_vectors: do i = 1, 2
+          long = i==2
+          t    = eval_test_knots(long)
+          n    = size(t)
+          if (long .and. n-2*k-2<=8) then
+             print *, '[test_eval_order_independent] the long knot vector has only ',n-2*k-2,' intervals'
              return
           end if
-          if (ies==FITPACK_OK) then
-             if (.not.all(yp==ys(p))) then
-                print *, '[test_eval_order_independent] splev e=',e,' values differ'
-                return
-             end if
-          end if
+          c   = [(sin(1.3_FP_REAL*nu),nu=1,n)]
+          wrk = [(zero,nu=1,n)]
 
-          do nu = 0, k
-             call splder(t,n,c,k,nu,x,ys,npts,e,wrk,ies)
-             call splder(t,n,c,k,nu,xp,yp,npts,e,wrk,iep)
+          do e = OUTSIDE_EXTRAPOLATE, OUTSIDE_NEAREST_BND
+             call splev(t,n,c,k,x,ys,npts,e,ies)
+             call splev(t,n,c,k,xp,yp,npts,e,iep)
              if (ies/=iep) then
-                print *, '[test_eval_order_independent] splder e=',e,' nu=',nu,' ier sorted ',ies,' shuffled ',iep
+                print *, '[test_eval_order_independent] n=',n,' splev e=',e,' ier sorted ',ies,' shuffled ',iep
                 return
              end if
              if (ies==FITPACK_OK) then
                 if (.not.all(yp==ys(p))) then
-                   print *, '[test_eval_order_independent] splder e=',e,' nu=',nu,' values differ'
+                   print *, '[test_eval_order_independent] n=',n,' splev e=',e,' values differ'
                    return
                 end if
              end if
+
+             do nu = 0, k
+                call splder(t,n,c,k,nu,x,ys,npts,e,wrk,ies)
+                call splder(t,n,c,k,nu,xp,yp,npts,e,wrk,iep)
+                if (ies/=iep) then
+                   print *, '[test_eval_order_independent] n=',n,' splder e=',e,' nu=',nu,' ier sorted ',ies,' shuffled ',iep
+                   return
+                end if
+                if (ies==FITPACK_OK) then
+                   if (.not.all(yp==ys(p))) then
+                      print *, '[test_eval_order_independent] n=',n,' splder e=',e,' nu=',nu,' values differ'
+                      return
+                   end if
+                end if
+             end do
           end do
-       end do
+       end do knot_vectors
 
        success = .true.
 
     end function test_eval_order_independent
+
+    ! Cubic knots on [0,3] for the splev/splder tests. The short vector has 7 intervals, so every
+    ! knot search takes the linear path; the long one (step 0.1, a double knot at 1 and a triple
+    ! knot at 2) has 32, so a search across more than 8 intervals takes the binary path.
+    pure function eval_test_knots(long) result(t)
+       logical, intent(in) :: long
+       real(FP_REAL), allocatable :: t(:)
+
+       integer :: j
+
+       if (long) then
+          t = [zero,zero,zero,zero,(real(j,FP_REAL)/ten,j=1,10),one,(real(j,FP_REAL)/ten,j=11,20),two,two, &
+               (real(j,FP_REAL)/ten,j=21,29),three,three,three,three]
+       else
+          t = [zero,zero,zero,zero,half,1.2_FP_REAL,1.2_FP_REAL,two,two,two,2.6_FP_REAL,three,three,three,three]
+       end if
+
+    end function eval_test_knots
 
     ! ODE-style reciprocal error weight
     elemental real(FP_REAL) function rewt(RTOL,ATOL,x)
