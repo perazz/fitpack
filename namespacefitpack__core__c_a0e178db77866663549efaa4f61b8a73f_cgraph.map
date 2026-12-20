@@ -1,13 +1,17 @@
 <map id="fitpack_core_c::splder_c" name="fitpack_core_c::splder_c">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,29,182,57"/>
-<area shape="rect" id="Node000002" href="$namespacefitpack__core.html#a76d523967d0d2a2011719c12c27b2fe7" title="Evaluate the &#45;th derivative of a spline &#160;at a set of points." alt="" coords="230,29,378,57"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="182,41,217,43,212,43,182,46"/>
-<area shape="rect" id="Node000003" href="$namespacefitpack__core.html#ac5fb8acceffae7a31a838c1d7ff97d31" title="Evaluate the non&#45;zero B&#45;splines at a given point." alt="" coords="426,29,574,57"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="378,41,413,43,408,43,378,46"/>
-<area shape="rect" id="Node000004" href="$namespacefitpack__core.html#a2509dd629f972935555488cd2db1bff2" title="Test whether two reals differ beyond machine precision." alt="" coords="622,29,795,57"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="575,41,609,43,604,43,575,46"/>
-<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="673,28,667,20,672,11,686,5,709,3,733,5,747,15,742,14,731,10,708,8,687,10,675,15,673,20,678,30"/>
-<area shape="rect" id="Node000005" href="$namespacefitpack__core.html#a44e0185b61cf87f55a1a6ffb9f10fb98" title="Test whether two reals are equal within machine precision." alt="" coords="843,29,987,57"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="795,41,830,43,824,43,795,46"/>
-<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="879,28,874,20,878,11,892,5,915,3,939,5,954,15,949,13,938,10,915,8,893,10,882,15,879,20,884,30"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,74,182,102"/>
+<area shape="rect" id="Node000002" href="$namespacefitpack__core.html#a76d523967d0d2a2011719c12c27b2fe7" title="Evaluate the &#45;th derivative of a spline &#160;at a set of points." alt="" coords="230,74,378,102"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="182,85,217,87,212,88,183,90"/>
+<area shape="rect" id="Node000003" href="$namespacefitpack__core.html#ab8705afed0d461ae20bf35a10b0579f5" title="Find knot interval index l such that t(l) &lt;= x &lt; t(l+1). Uses hybrid search: linear for small ranges,..." alt="" coords="452,5,609,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="358,71,434,53,439,52,359,76"/>
+<area shape="rect" id="Node000004" href="$namespacefitpack__core.html#a1b9c153c8e6840175eb193f7bbced203" title="Apply the out&#45;of&#45;support rule e to one evaluation point." alt="" coords="426,74,634,102"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="378,85,413,87,407,88,379,90"/>
+<area shape="rect" id="Node000005" href="$namespacefitpack__core.html#ac5fb8acceffae7a31a838c1d7ff97d31" title="Evaluate the non&#45;zero B&#45;splines at a given point." alt="" coords="456,126,604,154"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="368,99,454,122,449,122,367,105"/>
+<area shape="rect" id="Node000006" href="$namespacefitpack__core.html#a2509dd629f972935555488cd2db1bff2" title="Test whether two reals differ beyond machine precision." alt="" coords="682,126,855,154"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="605,137,670,140,664,140,605,142"/>
+<area shape="poly" id="edge8_Node000006_Node000006" title=" " alt="" coords="733,124,727,117,732,107,746,101,769,99,793,102,807,111,802,110,791,107,768,104,747,106,735,111,733,117,738,127"/>
+<area shape="rect" id="Node000007" href="$namespacefitpack__core.html#a44e0185b61cf87f55a1a6ffb9f10fb98" title="Test whether two reals are equal within machine precision." alt="" coords="903,126,1047,154"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="855,137,890,140,884,140,855,142"/>
+<area shape="poly" id="edge7_Node000007_Node000007" title=" " alt="" coords="939,124,934,117,938,107,952,101,975,99,999,102,1014,111,1009,110,998,107,975,104,953,106,942,111,939,117,944,127"/>
 </map>

@@ -1,5 +1,6 @@
 var NAVTREEINDEX13 =
 {
+"structfitpack__surfaces_1_1fitpack__surface.html#a3d33542801e4ec353465b240297a1b4f":[15,0,35,0,11],
 "structfitpack__surfaces_1_1fitpack__surface.html#a3f42bb481154f8448c67e3543673d753":[14,0,37,0,37],
 "structfitpack__surfaces_1_1fitpack__surface.html#a3f42bb481154f8448c67e3543673d753":[15,0,35,0,37],
 "structfitpack__surfaces_1_1fitpack__surface.html#a43165524590eceab7d9746339d762755":[14,0,37,0,18],
@@ -248,6 +249,5 @@ var NAVTREEINDEX13 =
 "tutorial_polar.html#autotoc_md163":[12,1,0],
 "tutorial_polar.html#autotoc_md164":[12,1,1],
 "tutorial_polar.html#autotoc_md165":[12,2],
-"tutorial_polar.html#autotoc_md166":[12,2,0],
-"tutorial_polar.html#autotoc_md167":[12,3]
+"tutorial_polar.html#autotoc_md166":[12,2,0]
 };

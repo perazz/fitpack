@@ -229,6 +229,9 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memitem:ab8705afed0d461ae20bf35a10b0579f5" id="r_ab8705afed0d461ae20bf35a10b0579f5"><td class="memItemLeft" align="right" valign="top">pure integer(<a class="el" href="#a813df3760ab07292679bf3d7384ddcb7">fp_size</a>) function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab8705afed0d461ae20bf35a10b0579f5">fp_knot_interval</a> (t, x, l_start, l_max)</td></tr>
 <tr class="memdesc:ab8705afed0d461ae20bf35a10b0579f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Find knot interval index l such that t(l) &lt;= x &lt; t(l+1). Uses hybrid search: linear for small ranges, binary for large. This replaces the repeated pattern: do while (x &gt;= t(l+1) .and. l /= l_max) l = l + 1 end do.  <br /></td></tr>
 <tr class="separator:ab8705afed0d461ae20bf35a10b0579f5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1b9c153c8e6840175eb193f7bbced203" id="r_a1b9c153c8e6840175eb193f7bbced203"><td class="memItemLeft" align="right" valign="top">elemental subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1b9c153c8e6840175eb193f7bbced203">fp_outside_rule</a> (e, tb, te, x, arg, is_zero, ier)</td></tr>
+<tr class="memdesc:a1b9c153c8e6840175eb193f7bbced203"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply the out-of-support rule <code>e</code> to one evaluation point.  <br /></td></tr>
+<tr class="separator:a1b9c153c8e6840175eb193f7bbced203"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3e1011bf7749aa62d3c05bd1a20e36d1" id="r_a3e1011bf7749aa62d3c05bd1a20e36d1"><td class="memItemLeft" align="right" valign="top">pure integer(<a class="el" href="#ab2b42bf8ab592eaa2ea37a333fd10f54">fp_flag</a>) function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3e1011bf7749aa62d3c05bd1a20e36d1">fpchec</a> (x, m, t, n, k)</td></tr>
 <tr class="memdesc:a3e1011bf7749aa62d3c05bd1a20e36d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verify knot positions against data points (Schoenberg-Whitney check).  <br /></td></tr>
 <tr class="separator:a3e1011bf7749aa62d3c05bd1a20e36d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -2853,6 +2856,75 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Estimated number of knots to add </dd></dl>
+
+</div>
+</div>
+<a id="a1b9c153c8e6840175eb193f7bbced203" name="a1b9c153c8e6840175eb193f7bbced203"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b9c153c8e6840175eb193f7bbced203">&#9670;&#160;</a></span>fp_outside_rule()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">elemental subroutine fitpack_core::fp_outside_rule </td>
+          <td>(</td>
+          <td class="paramtype">integer(<a class="el" href="#ab2b42bf8ab592eaa2ea37a333fd10f54">fp_flag</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>e</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="#ae6ce471487dec031d833fc0e5dfdb065">fp_real</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>tb</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="#ae6ce471487dec031d833fc0e5dfdb065">fp_real</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>te</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="#ae6ce471487dec031d833fc0e5dfdb065">fp_real</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="#ae6ce471487dec031d833fc0e5dfdb065">fp_real</a>), intent(out)</td>          <td class="paramname"><span class="paramname"><em>arg</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">logical(<a class="el" href="#a650e5831ebea638e634b52942aae265c">fp_bool</a>), intent(out)</td>          <td class="paramname"><span class="paramname"><em>is_zero</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer(<a class="el" href="#ab2b42bf8ab592eaa2ea37a333fd10f54">fp_flag</a>), intent(out)</td>          <td class="paramname"><span class="paramname"><em>ier</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Apply the out-of-support rule <code>e</code> to one evaluation point. </p>
+<p>A point inside \( [t_b, t_e] \) is evaluated as it is. A point outside is extrapolated (<code>OUTSIDE_EXTRAPOLATE</code>, and any <code>e</code> outside 0..3), set to zero (<code>OUTSIDE_ZERO</code>), rejected (<code>OUTSIDE_NOT_ALLOWED</code>) or clamped to the nearest end (<code>OUTSIDE_NEAREST_BND</code>).</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">e</td><td>Out-of-support rule, one of the <code>OUTSIDE_*</code> flags. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">tb</td><td>Left end of the support, \( t_{k+1} \). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">te</td><td>Right end of the support, \( t_{n-k} \). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>Evaluation point. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">arg</td><td>Point to evaluate at: <code>x</code>, or <code>x</code> clamped to \( [t_b, t_e] \). </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">is_zero</td><td><code>.true.</code> when the value at <code>x</code> is zero; <code>arg</code> is then not used. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">ier</td><td><code>FITPACK_INVALID_RANGE</code> when <code>x</code> is rejected, <code>FITPACK_OK</code> otherwise. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -16329,14 +16401,15 @@ Here is the call graph for this function:</div>
     <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>Evaluation points (length \( m \)). </td></tr>
     <tr><td class="paramdir">[out]</td><td class="paramname">y</td><td>Derivative values \( s^{(\nu)}(x_i) \) (length \( m \)). </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">m</td><td>Number of evaluation points, \( m \ge 1 \). </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">e</td><td>Extrapolation mode for points outside the support:<ul>
-<li><code>0</code>: extrapolate from end spans.</li>
-<li><code>1</code>: return zero.</li>
-<li><code>2</code>: set <code>ier=1</code> and return. </li>
+    <tr><td class="paramdir">[in]</td><td class="paramname">e</td><td>Extrapolation mode for points outside \( [t_{k+1}, t_{n-k}] \):<ul>
+<li><code>0</code> (<code>OUTSIDE_EXTRAPOLATE</code>): extrapolate from end spans.</li>
+<li><code>1</code> (<code>OUTSIDE_ZERO</code>): return zero.</li>
+<li><code>2</code> (<code>OUTSIDE_NOT_ALLOWED</code>): set <code>ier=6</code> (<code>FITPACK_INVALID_RANGE</code>) and return.</li>
+<li><code>3</code> (<code>OUTSIDE_NEAREST_BND</code>): evaluate at the nearest end of the support, so the derivative returned is \( s^{(\nu)} \) at that end, not the derivative of the clamped function (which is zero for \( \nu \ge 1 \)). </li>
 </ul>
 </td></tr>
     <tr><td class="paramdir">[in,out]</td><td class="paramname">wrk</td><td>Real workspace (length \( n \)). Contains derivative coefficients on exit. </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">ier</td><td>Error flag: <code>0</code> = normal; <code>1</code> = out of bounds with <code>e=2</code>; <code>10</code> = invalid input.</td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">ier</td><td>Error flag: <code>0</code> = normal; <code>6</code> = out of bounds with <code>e=2</code>; <code>10</code> = invalid input.</td></tr>
   </table>
   </dd>
 </dl>
@@ -16346,15 +16419,19 @@ Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="namespacefitpack__core_a76d523967d0d2a2011719c12c27b2fe7_cgraph.png" border="0" usemap="#anamespacefitpack__core_a76d523967d0d2a2011719c12c27b2fe7_cgraph" alt=""/></div>
 <map name="anamespacefitpack__core_a76d523967d0d2a2011719c12c27b2fe7_cgraph" id="anamespacefitpack__core_a76d523967d0d2a2011719c12c27b2fe7_cgraph">
-<area shape="rect" title="Evaluate the &#45;th derivative of a spline &#160;at a set of points." alt="" coords="5,29,154,57"/>
-<area shape="rect" href="namespacefitpack__core.html#ac5fb8acceffae7a31a838c1d7ff97d31" title="Evaluate the non&#45;zero B&#45;splines at a given point." alt="" coords="202,29,350,57"/>
-<area shape="poly" title=" " alt="" coords="154,41,189,43,183,43,154,46"/>
-<area shape="rect" href="namespacefitpack__core.html#a2509dd629f972935555488cd2db1bff2" title="Test whether two reals differ beyond machine precision." alt="" coords="398,29,570,57"/>
-<area shape="poly" title=" " alt="" coords="350,41,385,43,380,43,350,46"/>
-<area shape="poly" title=" " alt="" coords="449,28,443,20,447,11,461,5,484,3,509,5,523,14,518,14,507,10,484,8,463,10,451,15,448,20,453,30"/>
-<area shape="rect" href="namespacefitpack__core.html#a44e0185b61cf87f55a1a6ffb9f10fb98" title="Test whether two reals are equal within machine precision." alt="" coords="618,29,763,57"/>
-<area shape="poly" title=" " alt="" coords="571,41,605,43,600,43,571,46"/>
-<area shape="poly" title=" " alt="" coords="655,28,649,20,654,11,668,5,691,3,715,5,729,15,724,14,713,10,690,8,669,10,657,15,655,20,660,30"/>
+<area shape="rect" title="Evaluate the &#45;th derivative of a spline &#160;at a set of points." alt="" coords="5,74,154,102"/>
+<area shape="rect" href="namespacefitpack__core.html#ab8705afed0d461ae20bf35a10b0579f5" title="Find knot interval index l such that t(l) &lt;= x &lt; t(l+1). Uses hybrid search: linear for small ranges,..." alt="" coords="227,5,384,50"/>
+<area shape="poly" title=" " alt="" coords="134,71,215,51,210,54,135,76"/>
+<area shape="rect" href="namespacefitpack__core.html#a1b9c153c8e6840175eb193f7bbced203" title="Apply the out&#45;of&#45;support rule e to one evaluation point." alt="" coords="202,74,410,102"/>
+<area shape="poly" title=" " alt="" coords="154,85,188,87,183,88,154,90"/>
+<area shape="rect" href="namespacefitpack__core.html#ac5fb8acceffae7a31a838c1d7ff97d31" title="Evaluate the non&#45;zero B&#45;splines at a given point." alt="" coords="232,126,380,154"/>
+<area shape="poly" title=" " alt="" coords="143,99,230,121,225,123,143,105"/>
+<area shape="rect" href="namespacefitpack__core.html#a2509dd629f972935555488cd2db1bff2" title="Test whether two reals differ beyond machine precision." alt="" coords="458,126,630,154"/>
+<area shape="poly" title=" " alt="" coords="380,137,445,140,440,140,380,142"/>
+<area shape="poly" title=" " alt="" coords="509,124,503,117,507,107,521,101,544,99,569,102,583,111,578,110,567,107,544,104,523,106,511,111,508,117,513,126"/>
+<area shape="rect" href="namespacefitpack__core.html#a44e0185b61cf87f55a1a6ffb9f10fb98" title="Test whether two reals are equal within machine precision." alt="" coords="678,126,823,154"/>
+<area shape="poly" title=" " alt="" coords="631,137,665,140,660,140,631,142"/>
+<area shape="poly" title=" " alt="" coords="715,124,709,117,714,107,728,101,751,99,775,102,789,111,784,110,773,107,750,104,729,106,717,111,715,117,720,127"/>
 </map>
 </div>
 
@@ -16428,11 +16505,11 @@ Here is the call graph for this function:</div>
     <tr><td class="paramdir">[in]</td><td class="paramname">e</td><td>Extrapolation mode for points outside \( [t_{k+1}, t_{n-k}] \):<ul>
 <li><code>0</code> (<code>OUTSIDE_EXTRAPOLATE</code>): extrapolate from end spans.</li>
 <li><code>1</code> (<code>OUTSIDE_ZERO</code>): return zero.</li>
-<li><code>2</code> (<code>OUTSIDE_NOT_ALLOWED</code>): set <code>ier=1</code> and return.</li>
+<li><code>2</code> (<code>OUTSIDE_NOT_ALLOWED</code>): set <code>ier=6</code> (<code>FITPACK_INVALID_RANGE</code>) and return.</li>
 <li><code>3</code> (<code>OUTSIDE_NEAREST_BND</code>): clamp to nearest boundary value. </li>
 </ul>
 </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">ier</td><td>Error flag: <code>0</code> = normal return; <code>10</code> = invalid input.</td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">ier</td><td>Error flag: <code>0</code> = normal return; <code>6</code> = out of bounds with <code>e=2</code>; <code>10</code> = invalid input.</td></tr>
   </table>
   </dd>
 </dl>
@@ -16442,15 +16519,19 @@ Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="namespacefitpack__core_a633394bd969a94a285ac5eeda32e48a7_cgraph.png" border="0" usemap="#anamespacefitpack__core_a633394bd969a94a285ac5eeda32e48a7_cgraph" alt=""/></div>
 <map name="anamespacefitpack__core_a633394bd969a94a285ac5eeda32e48a7_cgraph" id="anamespacefitpack__core_a633394bd969a94a285ac5eeda32e48a7_cgraph">
-<area shape="rect" title="Evaluate a spline &#160;of degree &#160;at a set of points." alt="" coords="5,29,149,57"/>
-<area shape="rect" href="namespacefitpack__core.html#ac5fb8acceffae7a31a838c1d7ff97d31" title="Evaluate the non&#45;zero B&#45;splines at a given point." alt="" coords="197,29,345,57"/>
-<area shape="poly" title=" " alt="" coords="149,41,184,43,179,43,149,46"/>
-<area shape="rect" href="namespacefitpack__core.html#a2509dd629f972935555488cd2db1bff2" title="Test whether two reals differ beyond machine precision." alt="" coords="393,29,565,57"/>
-<area shape="poly" title=" " alt="" coords="345,41,380,43,375,43,345,46"/>
-<area shape="poly" title=" " alt="" coords="444,28,438,20,442,11,456,5,479,3,504,5,518,14,513,14,502,10,479,8,458,10,446,15,443,20,448,30"/>
-<area shape="rect" href="namespacefitpack__core.html#a44e0185b61cf87f55a1a6ffb9f10fb98" title="Test whether two reals are equal within machine precision." alt="" coords="613,29,758,57"/>
-<area shape="poly" title=" " alt="" coords="566,41,600,43,595,43,566,46"/>
-<area shape="poly" title=" " alt="" coords="650,28,644,20,649,11,663,5,686,3,710,5,724,15,719,14,708,10,685,8,664,10,652,15,650,20,655,30"/>
+<area shape="rect" title="Evaluate a spline &#160;of degree &#160;at a set of points." alt="" coords="5,74,149,102"/>
+<area shape="rect" href="namespacefitpack__core.html#ab8705afed0d461ae20bf35a10b0579f5" title="Find knot interval index l such that t(l) &lt;= x &lt; t(l+1). Uses hybrid search: linear for small ranges,..." alt="" coords="222,5,380,50"/>
+<area shape="poly" title=" " alt="" coords="130,71,209,51,205,54,132,76"/>
+<area shape="rect" href="namespacefitpack__core.html#a1b9c153c8e6840175eb193f7bbced203" title="Apply the out&#45;of&#45;support rule e to one evaluation point." alt="" coords="197,74,405,102"/>
+<area shape="poly" title=" " alt="" coords="149,85,184,87,179,88,149,90"/>
+<area shape="rect" href="namespacefitpack__core.html#ac5fb8acceffae7a31a838c1d7ff97d31" title="Evaluate the non&#45;zero B&#45;splines at a given point." alt="" coords="227,126,375,154"/>
+<area shape="poly" title=" " alt="" coords="140,99,226,121,221,123,140,105"/>
+<area shape="rect" href="namespacefitpack__core.html#a2509dd629f972935555488cd2db1bff2" title="Test whether two reals differ beyond machine precision." alt="" coords="453,126,625,154"/>
+<area shape="poly" title=" " alt="" coords="375,137,440,140,435,140,375,142"/>
+<area shape="poly" title=" " alt="" coords="504,124,498,117,502,107,516,101,539,99,564,102,578,111,573,110,562,107,539,104,518,106,506,111,503,117,508,126"/>
+<area shape="rect" href="namespacefitpack__core.html#a44e0185b61cf87f55a1a6ffb9f10fb98" title="Test whether two reals are equal within machine precision." alt="" coords="673,126,818,154"/>
+<area shape="poly" title=" " alt="" coords="626,137,660,140,655,140,626,142"/>
+<area shape="poly" title=" " alt="" coords="710,124,704,117,709,107,723,101,746,99,770,102,784,111,779,110,768,107,745,104,724,106,712,111,710,117,715,127"/>
 </map>
 </div>
 

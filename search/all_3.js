@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['560_0',['Recurrence for degree  \_form#560',['../theory_bsplines.html#autotoc_md24',1,'']]]
+  ['565_0',['Recurrence for degree  \_form#565',['../theory_bsplines.html#autotoc_md24',1,'']]]
 ];

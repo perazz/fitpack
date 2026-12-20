@@ -22,7 +22,7 @@ var searchData=
   ['deficiency_19',['deficiency',['../namespacefitpack__core.html#autotoc_md1',1,'Rank deficiency'],['../namespacefitpack__core.html#autotoc_md2',1,'Rank deficiency']]],
   ['deg2rad_20',['deg2rad',['../namespacefitpack__core.html#af3c998a4a06cbcdfc95f2f901573016b',1,'fitpack_core']]],
   ['degree_21',['degree',['../classfp_curve.html#a629e7efcd856103087da8c244d82f930',1,'fpCurve::degree()'],['../classfp_parametric_curve.html#abcde5c40ac8c5cc829acdf56d55205d8',1,'fpParametricCurve::degree()']]],
-  ['degree_20_5fform_20560_22',['Recurrence for degree  \_form#560',['../theory_bsplines.html#autotoc_md24',1,'']]],
+  ['degree_20_5fform_20565_22',['Recurrence for degree  \_form#565',['../theory_bsplines.html#autotoc_md24',1,'']]],
   ['degree_20zero_23',['Degree zero',['../theory_bsplines.html#autotoc_md23',1,'']]],
   ['degree_5f3_24',['degree_3',['../namespacefitpack__core.html#a668bd0af72972ca4b389eb70672f246b',1,'fitpack_core']]],
   ['degree_5f4_25',['degree_4',['../namespacefitpack__core.html#a3d07187113a320a4bf1fa751018181d2',1,'fitpack_core']]],
