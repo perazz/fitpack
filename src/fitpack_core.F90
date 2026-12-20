@@ -2545,6 +2545,40 @@ module fitpack_core
           l = lo
       end function fp_knot_interval
 
+      !> @brief Apply the out-of-support rule `e` to one evaluation point.
+      !!
+      !! A point inside \f$ [t_b, t_e] \f$ is evaluated as it is. A point outside is extrapolated
+      !! (`OUTSIDE_EXTRAPOLATE`, and any `e` outside 0..3), set to zero (`OUTSIDE_ZERO`), rejected
+      !! (`OUTSIDE_NOT_ALLOWED`) or clamped to the nearest end (`OUTSIDE_NEAREST_BND`).
+      !!
+      !! @param[in]  e        Out-of-support rule, one of the `OUTSIDE_*` flags.
+      !! @param[in]  tb       Left end of the support, \f$ t_{k+1} \f$.
+      !! @param[in]  te       Right end of the support, \f$ t_{n-k} \f$.
+      !! @param[in]  x        Evaluation point.
+      !! @param[out] arg      Point to evaluate at: `x`, or `x` clamped to \f$ [t_b, t_e] \f$.
+      !! @param[out] is_zero  `.true.` when the value at `x` is zero; `arg` is then not used.
+      !! @param[out] ier      `FITPACK_INVALID_RANGE` when `x` is rejected, `FITPACK_OK` otherwise.
+      elemental subroutine fp_outside_rule(e, tb, te, x, arg, is_zero, ier)
+          integer(FP_FLAG), intent(in)  :: e
+          real(FP_REAL),    intent(in)  :: tb, te, x
+          real(FP_REAL),    intent(out) :: arg
+          logical(FP_BOOL), intent(out) :: is_zero
+          integer(FP_FLAG), intent(out) :: ier
+
+          arg     = x
+          is_zero = FP_FALSE
+          ier     = FITPACK_OK
+
+          ! a NaN x counts as inside, so that it is never clamped to a finite end
+          if (.not.(x<tb .or. x>te)) return
+
+          select case (e)
+             case (OUTSIDE_ZERO);        is_zero = FP_TRUE
+             case (OUTSIDE_NOT_ALLOWED); ier = FITPACK_INVALID_RANGE
+             case (OUTSIDE_NEAREST_BND); arg = max(min(x,te),tb)
+          end select
+      end subroutine fp_outside_rule
+
 
       !> @brief Verify knot positions against data points (Schoenberg-Whitney check).
       !!
@@ -17817,12 +17851,15 @@ module fitpack_core
       !! @param[in]     x    Evaluation points (length \f$ m \f$).
       !! @param[out]    y    Derivative values \f$ s^{(\nu)}(x_i) \f$ (length \f$ m \f$).
       !! @param[in]     m    Number of evaluation points, \f$ m \ge 1 \f$.
-      !! @param[in]     e    Extrapolation mode for points outside the support:
-      !!   - `0`: extrapolate from end spans.
-      !!   - `1`: return zero.
-      !!   - `2`: set `ier=1` and return.
+      !! @param[in]     e    Extrapolation mode for points outside \f$ [t_{k+1}, t_{n-k}] \f$:
+      !!   - `0` (`OUTSIDE_EXTRAPOLATE`): extrapolate from end spans.
+      !!   - `1` (`OUTSIDE_ZERO`): return zero.
+      !!   - `2` (`OUTSIDE_NOT_ALLOWED`): set `ier=6` (`FITPACK_INVALID_RANGE`) and return.
+      !!   - `3` (`OUTSIDE_NEAREST_BND`): evaluate at the nearest end of the support, so the
+      !!     derivative returned is \f$ s^{(\nu)} \f$ at that end, not the derivative of the
+      !!     clamped function (which is zero for \f$ \nu \ge 1 \f$).
       !! @param[in,out] wrk  Real workspace (length \f$ n \f$). Contains derivative coefficients on exit.
-      !! @param[out]    ier  Error flag: `0` = normal; `1` = out of bounds with `e=2`; `10` = invalid input.
+      !! @param[out]    ier  Error flag: `0` = normal; `6` = out of bounds with `e=2`; `10` = invalid input.
       !!
       !! @see Dierckx, Ch. 1, §1.3; fpbspl — B-spline basis evaluation
       pure subroutine splder(t,n,c,k,nu,x,y,m,e,wrk,ier)
@@ -17836,11 +17873,11 @@ module fitpack_core
       real(FP_REAL), intent(out) :: y(m)
       real(FP_REAL), intent(inout) :: wrk(n)
       !  ..local scalars..
-      integer(FP_SIZE) :: i,j,k1,k2,k3,l,l1,l2,nk1,nk2,kk
+      integer(FP_SIZE) :: i,j,k1,k2,l,l1,l2,nk1,nk2,kk
       real(FP_REAL) :: ak,arg,fac,tb,te
       !  ..local arrays ..
       real(FP_REAL) :: h(MAX_ORDER+1)
-      logical(FP_BOOL) :: nonflat
+      logical(FP_BOOL) :: nonflat,is_zero
 
       !  before starting computations a data check is made. if the input data
       !  are invalid control is immediately repassed to the calling program.
@@ -17861,7 +17898,6 @@ module fitpack_core
 
       !  fetch tb and te, the boundaries of the approximation interval.
       k1 = k+1
-      k3 = k1+1
       nk1 = n-k1
       tb = t(k1)
       te = t(nk1+1)
@@ -17890,38 +17926,22 @@ module fitpack_core
       nonflat = nu==0 .or. k/=nu
 
       l  = k1
-      l1 = l+1
       k2 = k1-nu
-      j  = 1
       !  main loop for the different points.
       user_points: do i=1,m
-        ! fetch a new x-value arg.
-        arg = x(i)
-        ! check if arg is in the support
-        if (arg < tb .or. arg > te) then
-            select case (e)
-               case (OUTSIDE_EXTRAPOLATE)
-                  ! continue like any other point
-               case (OUTSIDE_ZERO)
-                  y(i) = zero
-                  cycle user_points
-               case (OUTSIDE_NOT_ALLOWED)
-                  ier = FITPACK_INSUFFICIENT_STORAGE
-                  return
-            end select
-        endif
-        ! search for knot interval t(l) <= arg < t(l+1)
-        do while (.not.(arg>=t(l) .or. l1==k3))
-           l1 = l
-           l  = l-1
-           j  = j-1
-        end do
-        ! ++
-        do while (.not.(arg<t(l1) .or. l==nk1))
-           l  = l1
-           l1 = l+1
-           j  = j+1
-        end do
+        ! fetch a new x-value arg, after the out-of-support rule.
+        call fp_outside_rule(e,tb,te,x(i),arg,is_zero,ier)
+        if (ier/=FITPACK_OK) return
+        if (is_zero) then
+           y(i) = zero
+           cycle user_points
+        end if
+        ! search for knot interval t(l) <= arg < t(l+1), from the previous one
+        if (arg>=t(l)) then
+           l = fp_knot_interval(t,arg,l,nk1)
+        else
+           l = fp_knot_interval(t,arg,k1,l)
+        end if
 
         if (nonflat) then
            !  evaluate the non-zero b-splines of degree k-nu at arg.
@@ -17930,7 +17950,7 @@ module fitpack_core
            y(i) = dot_product(h(1:k2),wrk(l-k:l-nu))
         else
            ! if nu=k the derivative is a piecewise constant function
-           y(i) = wrk(j)
+           y(i) = wrk(l-k)
         endif
       end do user_points
 
@@ -17954,9 +17974,10 @@ module fitpack_core
       !! @param[in]  e    Extrapolation mode for points outside \f$ [t_{k+1}, t_{n-k}] \f$:
       !!   - `0` (`OUTSIDE_EXTRAPOLATE`): extrapolate from end spans.
       !!   - `1` (`OUTSIDE_ZERO`): return zero.
-      !!   - `2` (`OUTSIDE_NOT_ALLOWED`): set `ier=1` and return.
+      !!   - `2` (`OUTSIDE_NOT_ALLOWED`): set `ier=6` (`FITPACK_INVALID_RANGE`) and return.
       !!   - `3` (`OUTSIDE_NEAREST_BND`): clamp to nearest boundary value.
-      !! @param[out] ier  Error flag: `0` = normal return; `10` = invalid input.
+      !! @param[out] ier  Error flag: `0` = normal return; `6` = out of bounds with `e=2`;
+      !!   `10` = invalid input.
       !!
       !! @see Dierckx, Ch. 1, §1.3 (pp. 4--14); fpbspl — B-spline basis evaluation
       pure subroutine splev(t,n,c,k,x,y,m,e,ier)
@@ -17970,8 +17991,9 @@ module fitpack_core
       real(FP_REAL), intent(out) :: y(m)
 
       !  ..local scalars..
-      integer(FP_SIZE) :: i, k1, l, l1, nk1,k2
+      integer(FP_SIZE) :: i, k1, l, nk1
       real(FP_REAL) :: arg, tb, te
+      logical(FP_BOOL) :: is_zero
       !  ..local array..
       real(FP_REAL) :: h(MAX_ORDER+1)
       !  ..
@@ -17983,44 +18005,28 @@ module fitpack_core
       ier = FITPACK_OK
       !  fetch tb and te, the boundaries of the approximation interval.
       k1  = k  + 1
-      k2  = k1 + 1
       nk1 = n - k1
       tb  = t(k1)
       te  = t(nk1 + 1)
       l   = k1
-      l1  = l + 1
 
       !  main loop for the different points.
       user_points: do i = 1, m
 
-        ! fetch a new x-value arg.
-        arg = x(i)
+        ! fetch a new x-value arg, after the out-of-support rule.
+        call fp_outside_rule(e,tb,te,x(i),arg,is_zero,ier)
+        if (ier/=FITPACK_OK) return
+        if (is_zero) then
+           y(i) = zero
+           cycle user_points
+        end if
 
-        ! check if arg is in the support
-        outside: if (arg<tb .or. arg>te) then
-            select case (e)
-               case (OUTSIDE_EXTRAPOLATE)
-                ! Continue normally
-               case (OUTSIDE_ZERO)
-                  y(i) = zero
-                  cycle user_points
-               case (OUTSIDE_NOT_ALLOWED)
-                  ier = FITPACK_INVALID_RANGE
-                  return
-               case (OUTSIDE_NEAREST_BND)
-                  arg = max(min(arg,te),tb)
-            end select
-        endif outside
-
-        ! search for knot interval t(l) <= arg < t(l+1)
-        do while (arg<t(l) .and. l1/=k2)
-          l1 = l
-          l  = l - 1
-        end do
-        do while (arg>=t(l1) .and. l/=nk1)
-          l  = l1
-          l1 = l + 1
-        end do
+        ! search for knot interval t(l) <= arg < t(l+1), from the previous one
+        if (arg>=t(l)) then
+           l = fp_knot_interval(t,arg,l,nk1)
+        else
+           l = fp_knot_interval(t,arg,k1,l)
+        end if
 
         ! evaluate the non-zero b-splines at arg.
         h = fpbspl(t, n, k, arg, l)

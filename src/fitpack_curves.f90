@@ -330,8 +330,8 @@ module fitpack_curves
         !    e    : integer, if 0 the spline is extrapolated from the end
         !           spans for points not in the support, if 1 the spline
         !           evaluates to zero for those points, if 2 ier is set to
-        !           1 and the subroutine returns, and if 3 the spline evaluates
-        !           to the value of the nearest boundary point.
+        !           6 (FITPACK_INVALID_RANGE) and the subroutine returns, and if 3
+        !           the spline evaluates to the value of the nearest boundary point.
 
         call splev(t=this%t,&                      ! the position of the knots
                    n=this%knots,&                  ! total number of knots of s(x)
@@ -375,8 +375,8 @@ module fitpack_curves
         !    e    : integer, if 0 the spline is extrapolated from the end
         !           spans for points not in the support, if 1 the spline
         !           evaluates to zero for those points, if 2 ier is set to
-        !           1 and the subroutine returns, and if 3 the spline evaluates
-        !           to the value of the nearest boundary point.
+        !           6 (FITPACK_INVALID_RANGE) and the subroutine returns, and if 3
+        !           the spline evaluates to the value of the nearest boundary point.
 
         call splev(t=this%t,&                      ! the position of the knots
                    n=this%knots,&                  ! total number of knots of s(x)
