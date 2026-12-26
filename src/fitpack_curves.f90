@@ -713,7 +713,7 @@ module fitpack_curves
 
         ! Estimate a relatively safe number of zeros
         m    = this%knots
-        ier  = FITPACK_INSUFFICIENT_STORAGE
+        ier  = merge(FITPACK_INSUFFICIENT_STORAGE,FITPACK_INSUFFICIENT_KNOTS,this%knots>0)
         nit  = 0
 
         ! Iterate until all zeros fit the array
