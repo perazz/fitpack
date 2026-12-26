@@ -94,6 +94,9 @@ program test
         call add_test(test_periodic_end_knots())
         call add_test(test_continued_pole_fit())
         call add_test(test_least_squares_pole_flags())
+        call add_test(test_end_conditions())
+        call add_test(test_end_conditions_polynomial())
+        call add_test(test_end_conditions_operations())
 
     end subroutine run_interface_tests
 

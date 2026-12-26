@@ -491,6 +491,7 @@ module fitpack_parametric_curves
         !    m    : integer, giving the number of points where s(u) must be evaluated.
         !    mx   : integer, giving the dimension of the array x. mx >= m*idim
 
+        ! There is no spline before the first fit
         ier = FITPACK_INPUT_ERROR
         if (this%knots>0) &
         call curev(idim=this%idim,&                ! dimension of the spline curve
@@ -661,6 +662,7 @@ module fitpack_parametric_curves
        ! Choose order
        ddx_order = max(0,order)
 
+       ! There is no spline before the first fit
        ddx   = ieee_value(0.0_FP_REAL,ieee_quiet_nan)
        ierr0 = FITPACK_INPUT_ERROR
 
@@ -703,6 +705,7 @@ module fitpack_parametric_curves
 
        integer :: ierr0
 
+       ! There is no spline before the first fit
        ddx   = ieee_value(0.0_FP_REAL,ieee_quiet_nan)
        ierr0 = FITPACK_INPUT_ERROR
 

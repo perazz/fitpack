@@ -11,7 +11,7 @@
 !> @brief Standalone C++ wrapper for fitpack_periodic_curve (no fortran-arrays dependency)
 !
 !   @author Federico Perini
-!   @date   2026-08-27
+!   @date   2026-12-26
 !
 !   References :
 !     - C. De Boor, "On calculating with b-splines", J Approx Theory 6 (1972) 50-62
@@ -228,6 +228,10 @@ public:
 
     int32_t interpolate(int32_t* order = nullptr, bool* reset_knots = nullptr) override {
         return fitpack_periodic_curve_c_interpolate(as<fitpack_periodic_curve_c>(), order, reset_knots);
+    }
+
+    int32_t interpolate_ends(int32_t* left = nullptr, int32_t* right = nullptr, double* left_value = nullptr, double* right_value = nullptr) override {
+        return fitpack_periodic_curve_c_interpolate_ends(as<fitpack_periodic_curve_c>(), left, right, left_value, right_value);
     }
 
     int32_t least_squares(double* smoothing = nullptr, bool* reset_knots = nullptr) override {

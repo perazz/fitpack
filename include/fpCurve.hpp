@@ -11,7 +11,7 @@
 !> @brief Standalone C++ wrapper for fitpack_curve (no fortran-arrays dependency)
 !
 !   @author Federico Perini
-!   @date   2026-08-27
+!   @date   2026-12-26
 !
 !   References :
 !     - C. De Boor, "On calculating with b-splines", J Approx Theory 6 (1972) 50-62
@@ -230,6 +230,10 @@ public:
 
     virtual int32_t interpolate(int32_t* order = nullptr, bool* reset_knots = nullptr) {
         return fitpack_curve_c_interpolate(as<fitpack_curve_c>(), order, reset_knots);
+    }
+
+    virtual int32_t interpolate_ends(int32_t* left = nullptr, int32_t* right = nullptr, double* left_value = nullptr, double* right_value = nullptr) {
+        return fitpack_curve_c_interpolate_ends(as<fitpack_curve_c>(), left, right, left_value, right_value);
     }
 
     virtual int32_t least_squares(double* smoothing = nullptr, bool* reset_knots = nullptr) {
@@ -775,6 +779,13 @@ public:
 
     //! @brief Interpolating fit of the given spline order.
     FP_FLAG interpolate(FP_SIZE order) { return interpolate(&order, nullptr); }
+
+    //! @brief Interpolating cubic with a condition at each end (one of the END_* flags), and the
+    //!        value of the derivative there.
+    FP_FLAG interpolate_ends(FP_FLAG left, FP_FLAG right, FP_REAL left_value = 0.0, FP_REAL right_value = 0.0)
+    {
+        return interpolate_ends(&left, &right, &left_value, &right_value);
+    }
 
     //! @brief Evaluate the curve at x, reporting the status through @p ierr.
     FP_REAL eval(FP_REAL x, FP_FLAG* ierr)

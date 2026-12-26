@@ -286,6 +286,7 @@ module fitpack_parametric_surfaces
         call grow_workspace(this%wrk,this%lwrk,4*(size(u)+size(v)))
         call grow_workspace(this%iwrk,this%liwrk,size(u)+size(v))
 
+        ! There is no spline before the first fit
         ier = FITPACK_INPUT_ERROR
         if (all(this%knots>0)) &
         call surev(idim=this%idim,                  &  ! dimension of the spline surface

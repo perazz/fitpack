@@ -91,6 +91,7 @@ module fitpack_curves
            !> Generate/update fitting curve, with optional smoothing
            procedure :: fit           => curve_fit_automatic_knots
            procedure :: interpolate   => interpolating_curve
+           procedure :: interpolate_ends
            procedure :: least_squares => curve_fit_least_squares
 
            !> Evaluate curve at given coordinates
@@ -416,6 +417,62 @@ module fitpack_curves
 
     end function interpolating_curve
 
+    !> @brief Interpolate the data points with a cubic spline that satisfies a condition at each end.
+    !!
+    !! Each end is not-a-knot (`END_NOT_A_KNOT`, as in `interpolate`), or it has a given first
+    !! (`END_FIRST_DERIVATIVE`) or second (`END_SECOND_DERIVATIVE`) derivative. The weights are not used.
+    !! After an error of the data or of a condition, the curve has no spline.
+    !!
+    !! @param[in,out] this         The curve; its data points come from `new_points`.
+    !! @param[in]     left         Condition at the first point. Default: `END_NOT_A_KNOT`.
+    !! @param[in]     right        Condition at the last point. Default: `END_NOT_A_KNOT`.
+    !! @param[in]     left_value   Derivative at the first point. Default: 0.
+    !! @param[in]     right_value  Derivative at the last point. Default: 0.
+    !! @return Error flag: `FITPACK_INTERPOLATING_OK`, or `FITPACK_INPUT_ERROR` for fewer than 2 points,
+    !!         repeated abscissae, or an unknown condition. Also for a periodic curve, which has no ends,
+    !!         and for a convex curve, whose constraints this spline does not satisfy: these two do not change.
+    !!
+    !! @see cubspl
+    integer(FP_FLAG) function interpolate_ends(this,left,right,left_value,right_value) result(ierr)
+        class(fitpack_curve), intent(inout) :: this
+        integer(FP_FLAG), optional, intent(in) :: left,right
+        real(FP_REAL), optional, intent(in) :: left_value,right_value
+
+        integer(FP_FLAG) :: ends(2)
+        real(FP_REAL)    :: derivative(2)
+
+        ends = END_NOT_A_KNOT
+        if (present(left))  ends(1) = left
+        if (present(right)) ends(2) = right
+
+        derivative = zero
+        if (present(left_value))  derivative(1) = left_value
+        if (present(right_value)) derivative(2) = right_value
+
+        ierr = FITPACK_INPUT_ERROR
+
+        select type (curve => this)
+
+           type is (fitpack_curve)
+
+              ! The next fit starts with new knots
+              curve%knots = 0
+              curve%iopt  = IOPT_NEW_SMOOTHING
+
+              if (curve%m>0) &
+              call cubspl(curve%m,curve%x,curve%y,ends(1),ends(2),derivative(1),derivative(2), &
+                          curve%nest,curve%knots,curve%t,curve%c,curve%wrk,ierr)
+
+              if (FITPACK_SUCCESS(ierr)) then
+                 curve%order     = DEGREE_3
+                 curve%smoothing = zero
+                 curve%fp        = zero
+              end if
+
+        end select
+
+    end function interpolate_ends
+
     !> @brief Fit a least-squares spline with fixed knots.
     integer(FP_FLAG) function curve_fit_least_squares(this,smoothing,reset_knots) result(ierr)
         class(fitpack_curve), intent(inout) :: this
@@ -435,6 +492,9 @@ module fitpack_curves
         ! One pass: the smoothing trajectory of a new fit does not apply
         this%iopt = IOPT_NEW_LEASTSQUARES
         ierr = this%fit((this%smoothing))
+
+        ! After a refused fit, the next one starts with new knots
+        if (.not.FITPACK_SUCCESS(ierr)) this%iopt = IOPT_NEW_SMOOTHING
     end function curve_fit_least_squares
 
     !> @brief Fit a smoothing spline with automatic knot placement (curfit / percur).
@@ -565,6 +625,7 @@ module fitpack_curves
 
        !  subroutine splder evaluates in a number of points x(i),i=1,2,...,m the derivative of
        !  order nu of a spline s(x) of degree k, given in its b-spline representation.
+       ! There is no spline before the first fit
        ierr0 = FITPACK_INPUT_ERROR
        if (this%knots>0) &
        call spalde(this%t,       & ! Position of the knots
@@ -597,6 +658,7 @@ module fitpack_curves
 
        !  subroutine splder evaluates in a number of points x(i),i=1,2,...,m the derivative of
        !  order nu of a spline s(x) of degree k, given in its b-spline representation.
+       ! There is no spline before the first fit
        ierr0 = FITPACK_INPUT_ERROR
        if (this%knots>0) &
        call spalde(this%t,       & ! Position of the knots
@@ -634,13 +696,13 @@ module fitpack_curves
 
     end function curve_derivative
 
-    !> @brief Compute the definite integral \f$ \int_a^b s(x)\,dx \f$ via splint (NaN without a fit).
+    !> @brief Compute the definite integral \f$ \int_a^b s(x)\,dx \f$ via splint (NaN without a spline).
     real(FP_REAL) function integral(this,from,to)
        class(fitpack_curve), intent(inout) :: this
        real(FP_REAL), intent(in) :: from,to
 
        integral = ieee_value(0.0_FP_REAL,ieee_quiet_nan)
-       if (this%knots>0) &
+       if (this%knots>=2*(this%order+1)) &
        integral = splint(this%t, &  ! array of knots
                          this%knots, & ! number of knots
                          this%c    , & ! array of spline coefficients
@@ -674,6 +736,7 @@ module fitpack_curves
 
         integer(FP_FLAG) :: ier
 
+        ! There is no spline before the first fit
         ier = FITPACK_INSUFFICIENT_KNOTS
         if (this%knots>0) &
         call fourco(this%t,this%knots,  & ! Spline knots)
@@ -684,8 +747,10 @@ module fitpack_curves
                     this%wrk_fou(:,2),  & ! Working space
                     ier)
 
-        if (.not.FITPACK_SUCCESS(ier)) A = ieee_value(0.0_FP_REAL,ieee_quiet_nan)
-        if (.not.FITPACK_SUCCESS(ier)) B = ieee_value(0.0_FP_REAL,ieee_quiet_nan)
+        if (.not.FITPACK_SUCCESS(ier)) then
+           A = ieee_value(0.0_FP_REAL,ieee_quiet_nan)
+           B = A
+        end if
 
         call fitpack_error_handling(ier,ierr,'fourier_coefficients')
 

@@ -647,6 +647,12 @@ FP_BOOL test_cpp_ergonomics()
     if (!FITPACK_SUCCESS_c(c.fit(0.1,3)))          FAIL("fit(smoothing,order)")
     if (!FITPACK_SUCCESS_c(c.interpolate(3)))      FAIL("interpolate(order)")
 
+    // Slope one at the first point, no curvature at the last: both hold for the sine
+    if (!FITPACK_SUCCESS_c(c.interpolate_ends(END_FIRST_DERIVATIVE,END_SECOND_DERIVATIVE,one)))
+                                                   FAIL("interpolate_ends(left,right,left_value)")
+    if (abs(c.ddx(0.0,1)-one) > smallnum08 || abs(c.ddx(pi2,2)) > smallnum08)
+                                                   FAIL("interpolate_ends derivatives")
+
     c.set_bc(OUTSIDE_NEAREST_BND);
     if (c.get_bc() != OUTSIDE_NEAREST_BND)         FAIL("set_bc/get_bc round trip")
     c.set_bc(OUTSIDE_EXTRAPOLATE);
