@@ -20,6 +20,7 @@
 module fitpack_curve_tests
     use fitpack
     use fitpack_core
+    use fitpack_fitters, only: grow_workspace
     use fitpack_test_data, only: dapola,dasphe,daregr_x,daregr_y,daregr_z,dapogr, &
                                  daspgr_r,daspgr_u,daspgr_v,dapasu
     use iso_fortran_env, only: output_unit
@@ -61,6 +62,7 @@ module fitpack_curve_tests
     public :: test_outside_support
     public :: test_dfdx_outside_support
     public :: test_eval_order_independent
+    public :: test_grow_workspace
     public :: test_surface_knot_space
     public :: test_fine_grid_evaluation
     public :: test_least_squares_one_pass
@@ -3178,7 +3180,22 @@ module fitpack_curve_tests
           return
        end if
 
+       ! A continued fit of a lower order starts again from the polynomial, also when it needs more
+       ! space: the first pass has replaced fp0 of the previous fit in the workspace
+       z = x**3
+       call surf%new_points(x,y,z)
+       ierr = surf%fit(smoothing=1.0e-3_FP_REAL,order=5)
+       first_nest = surf%nest
+       ierr = surf%fit(smoothing=1.0e-5_FP_REAL,order=1,keep_knots=.true.)
+       if (.not.FITPACK_SUCCESS(ierr) .or. all(surf%nest==first_nest) .or. surf%fp>1.01e-5_FP_REAL) then
+          print *, '[test_surface_knot_space] lower order: ierr=',ierr,' knots=',surf%knots,' fp=',surf%fp
+          return
+       end if
+
        ! A workspace above the largest integer is an error
+       z = sin(40*x)
+       call surf%new_points(x,y,z)
+       ierr = surf%fit(smoothing=one)
        surf%nest = 2*m
        ierr = surf%fit(smoothing=one)
        if (ierr/=FITPACK_INSUFFICIENT_STORAGE) then
@@ -3201,6 +3218,56 @@ module fitpack_curve_tests
           end function same_surface
 
     end function test_surface_knot_space
+
+    ! A workspace grows from its real size, also when the stored length is smaller
+    logical function test_grow_workspace() result(success)
+
+       integer, parameter :: n = 10
+
+       real(FP_REAL),    allocatable :: work(:)
+       integer(FP_SIZE), allocatable :: iwork(:)
+       integer(FP_SIZE) :: lwork,liwork,want
+       integer          :: i,stat(2)
+
+       success = .false.
+
+       allocate(work(n),source=[(real(i,FP_REAL),i=1,n)])
+       allocate(iwork(n),source=[(int(i,FP_SIZE),i=1,n)])
+
+       do want = n/2, 2*n, n/2
+          stat   = -1
+          lwork  = 1
+          liwork = 1
+          if (want<=n) then
+             call grow_workspace(work,lwork,want)
+             call grow_workspace(iwork,liwork,want)
+             stat = 0
+          else
+             call grow_workspace(work,lwork,want,stat(1))
+             call grow_workspace(iwork,liwork,want,stat(2))
+          end if
+          if (any(stat/=0) .or. lwork/=max(want,n) .or. liwork/=max(want,n) &
+                           .or. size(work)/=lwork  .or. size(iwork)/=liwork) then
+             print *, '[test_grow_workspace] want=',want,' stat=',stat,' lengths=',lwork,liwork, &
+                      ' sizes=',size(work),size(iwork)
+             return
+          end if
+          if (any(work(:n)/=[(real(i,FP_REAL),i=1,n)]) .or. any(work(n+1:)/=zero) .or. &
+              any(iwork(:n)/=[(i,i=1,n)])              .or. any(iwork(n+1:)/=0)) then
+             print *, '[test_grow_workspace] want=',want,' contents ',work,iwork
+             return
+          end if
+       end do
+
+       ! An array that is not there, with a stored length
+       deallocate(work)
+       lwork = n
+       call grow_workspace(work,lwork,2)
+       success = allocated(work) .and. lwork==2
+       if (success) success = size(work)==2
+       if (.not.success) print *, '[test_grow_workspace] not allocated: length=',lwork
+
+    end function test_grow_workspace
 
     ! Evaluate every surface type on grids much finer than the data
     logical function test_fine_grid_evaluation() result(success)

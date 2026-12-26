@@ -185,7 +185,8 @@ module fitpack_surfaces
         ierr = FITPACK_INPUT_ERROR
         if (this%m<=0) return
 
-        ! A continued fit starts from its knots, and from fp0 in the first element of the workspace
+        ! A continued fit starts from its knots and from fp0, the first element of the workspace. surfit
+        ! replaces both, fp0 when it starts again from the polynomial (fp0<=s)
         if (this%iopt==IOPT_OLD_FIT) then
             old_knots = this%knots
             old_fp0   = this%wrk(1)
@@ -243,8 +244,9 @@ module fitpack_surfaces
         integer, parameter :: LONG = selected_int_kind(18)
         integer, parameter :: MAX_FIRST_NEST = 100
 
-        integer       :: alloc_err
-        integer(LONG) :: uv(2),panels(2),nc,ib1,ib3,km,lwrk,lwrk2,liwrk
+        integer          :: stat
+        integer(FP_SIZE) :: lc
+        integer(LONG)    :: uv(2),panels(2),nc,ib1,ib3,km,lwrk,lwrk2,liwrk
 
         associate(m=>this%m,nest=>this%nest,nmax=>this%nmax,order=>this%order)
 
@@ -270,42 +272,14 @@ module fitpack_surfaces
         ierr = FITPACK_INSUFFICIENT_STORAGE
         if (max(lwrk,lwrk2,liwrk)>huge(this%lwrk)) return
 
-        ! No size stands for an array that is not there
-        this%lwrk  = 0
-        this%lwrk2 = 0
-        this%liwrk = 0
-
-        call grow(this%c,nc,alloc_err);        if (alloc_err/=0) return
-        call grow(this%wrk,lwrk,alloc_err);    if (alloc_err/=0) return
-        call grow(this%wrk2,lwrk2,alloc_err);  if (alloc_err/=0) return
-
-        if (allocated(this%iwrk)) then
-            if (size(this%iwrk)<liwrk) deallocate(this%iwrk)
-        end if
-        if (.not.allocated(this%iwrk)) allocate(this%iwrk(liwrk),source=0_FP_SIZE,stat=alloc_err)
-        if (alloc_err/=0) return
-
-        this%lwrk  = size(this%wrk,kind=FP_SIZE)
-        this%lwrk2 = size(this%wrk2,kind=FP_SIZE)
-        this%liwrk = size(this%iwrk,kind=FP_SIZE)
+        call grow_workspace(this%c,lc,int(nc,FP_SIZE),stat);                if (stat/=0) return
+        call grow_workspace(this%wrk,this%lwrk,int(lwrk,FP_SIZE),stat);     if (stat/=0) return
+        call grow_workspace(this%wrk2,this%lwrk2,int(lwrk2,FP_SIZE),stat);  if (stat/=0) return
+        call grow_workspace(this%iwrk,this%liwrk,int(liwrk,FP_SIZE),stat);  if (stat/=0) return
 
         ierr = FITPACK_OK
 
         endassociate
-
-        contains
-
-            subroutine grow(array,n,stat)
-                real(FP_REAL), allocatable, intent(inout) :: array(:)
-                integer(LONG), intent(in)  :: n
-                integer      , intent(out) :: stat
-                stat = 0
-                if (allocated(array)) then
-                    if (size(array)>=n) return
-                    deallocate(array)
-                end if
-                allocate(array(n),source=zero,stat=stat)
-            end subroutine grow
 
     end function surface_workspace
 
