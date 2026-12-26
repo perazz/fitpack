@@ -94,6 +94,9 @@ program test
         call add_test(test_end_conditions())
         call add_test(test_end_conditions_polynomial())
         call add_test(test_end_conditions_operations())
+        call add_test(test_taut_spline())
+        call add_test(test_taut_polynomial())
+        call add_test(test_taut_operations())
 
     end subroutine run_interface_tests
 

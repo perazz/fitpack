@@ -50,6 +50,7 @@ module fitpack_curves_c
     public :: fitpack_curve_c_fit
     public :: fitpack_curve_c_interpolate
     public :: fitpack_curve_c_interpolate_ends
+    public :: fitpack_curve_c_interpolate_taut
     public :: fitpack_curve_c_least_squares
     public :: fitpack_curve_c_curve_eval_one
     public :: fitpack_curve_c_curve_eval_one_noerr
@@ -98,6 +99,7 @@ module fitpack_curves_c
     public :: fitpack_periodic_curve_c_fit
     public :: fitpack_periodic_curve_c_interpolate
     public :: fitpack_periodic_curve_c_interpolate_ends
+    public :: fitpack_periodic_curve_c_interpolate_taut
     public :: fitpack_periodic_curve_c_least_squares
     public :: fitpack_periodic_curve_c_curve_eval_one
     public :: fitpack_periodic_curve_c_curve_eval_one_noerr
@@ -335,6 +337,19 @@ contains
             fitpack_curve_c_interpolate_ends = 0
         end if
     end function fitpack_curve_c_interpolate_ends
+
+    integer(c_int32_t) function fitpack_curve_c_interpolate_taut(this, gamma) bind(C, name='fitpack_curve_c_interpolate_taut')
+        type(fitpack_curve_c), intent(in) :: this
+        real(c_double), intent(in), optional :: gamma
+        type(fitpack_curve), pointer :: fthis
+
+        fthis => fitpack_curve_c_get_pointer(this)
+        if (associated(fthis)) then
+            fitpack_curve_c_interpolate_taut = fthis%interpolate_taut(gamma)
+        else
+            fitpack_curve_c_interpolate_taut = 0
+        end if
+    end function fitpack_curve_c_interpolate_taut
 
     integer(c_int32_t) function fitpack_curve_c_least_squares(this, smoothing, reset_knots) bind(C,  &
         & name='fitpack_curve_c_least_squares')
@@ -1127,6 +1142,20 @@ contains
             fitpack_periodic_curve_c_interpolate_ends = 0
         end if
     end function fitpack_periodic_curve_c_interpolate_ends
+
+    integer(c_int32_t) function fitpack_periodic_curve_c_interpolate_taut(this, gamma) bind(C,  &
+        & name='fitpack_periodic_curve_c_interpolate_taut')
+        type(fitpack_periodic_curve_c), intent(in) :: this
+        real(c_double), intent(in), optional :: gamma
+        type(fitpack_periodic_curve), pointer :: fthis
+
+        fthis => fitpack_periodic_curve_c_get_pointer(this)
+        if (associated(fthis)) then
+            fitpack_periodic_curve_c_interpolate_taut = fthis%interpolate_taut(gamma)
+        else
+            fitpack_periodic_curve_c_interpolate_taut = 0
+        end if
+    end function fitpack_periodic_curve_c_interpolate_taut
 
     integer(c_int32_t) function fitpack_periodic_curve_c_least_squares(this, smoothing, reset_knots) bind(C,  &
         & name='fitpack_periodic_curve_c_least_squares')

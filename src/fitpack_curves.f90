@@ -92,6 +92,7 @@ module fitpack_curves
            procedure :: fit           => curve_fit_automatic_knots
            procedure :: interpolate   => interpolating_curve
            procedure :: interpolate_ends
+           procedure :: interpolate_taut
            procedure :: least_squares => curve_fit_least_squares
 
            !> Evaluate curve at given coordinates
@@ -449,6 +450,57 @@ module fitpack_curves
         if (present(left_value))  derivative(1) = left_value
         if (present(right_value)) derivative(2) = right_value
 
+        ierr = start_cubic_interpolant(this)
+        if (.not.FITPACK_SUCCESS(ierr)) return
+
+        call cubspl(this%m,this%x,this%y,ends(1),ends(2),derivative(1),derivative(2), &
+                    this%nest,this%knots,this%t,this%c,this%wrk,ierr)
+        if (FITPACK_SUCCESS(ierr)) call set_cubic_interpolant(this)
+
+    end function interpolate_ends
+
+    !> @brief Interpolate the data points with a taut cubic spline.
+    !!
+    !! Near an abrupt change of the slope of the data, a cubic spline has inflection points that the data
+    !! do not have. The taut spline puts more knots into the intervals next to such a change, and bends
+    !! more sharply there. At a double knot its second derivative can jump, at a triple knot also its first
+    !! derivative; `fourier_coefficients` refuses a spline with such a knot. The weights are not used.
+    !! After an error of the data or of `gamma`, the curve has no spline.
+    !!
+    !! @param[in,out] this   The curve; its data points come from `new_points`.
+    !! @param[in]     gamma  Tautness. 0: the cubic spline of `interpolate`; larger than 0, up to 3: more
+    !!                       knots where they are needed; from 3 to 6: also more knots where a point is
+    !!                       close to an inflection point. Default: 2.5.
+    !! @return Error flag: `FITPACK_INTERPOLATING_OK`, or `FITPACK_INPUT_ERROR` for fewer than 4 points,
+    !!         repeated abscissae, or `gamma` outside 0 to 6. Also for a periodic curve, which has no ends,
+    !!         and for a convex curve, whose constraints this spline does not satisfy: these two do not change.
+    !!
+    !! @see tautsp
+    integer(FP_FLAG) function interpolate_taut(this,gamma) result(ierr)
+        class(fitpack_curve), intent(inout) :: this
+        real(FP_REAL), optional, intent(in) :: gamma
+
+        real(FP_REAL) :: tautness
+
+        tautness = 2.5_FP_REAL; if (present(gamma)) tautness = gamma
+
+        ierr = start_cubic_interpolant(this)
+        if (.not.FITPACK_SUCCESS(ierr)) return
+
+        ! At most one more knot for each interval between the points 2 to m-1
+        if (this%nest<2*this%m+1) call grow_knot_storage(this,2*this%m+1)
+
+        call tautsp(this%m,this%x,this%y,tautness,this%nest,this%knots,this%t,this%c,this%wrk,ierr)
+        if (FITPACK_SUCCESS(ierr)) call set_cubic_interpolant(this)
+
+    end function interpolate_taut
+
+    !> @brief Remove the spline of a curve before `interpolate_ends` or `interpolate_taut`.
+    !!
+    !! Returns an error for a curve without data points, and for the extended types, which do not change.
+    integer(FP_FLAG) function start_cubic_interpolant(this) result(ierr)
+        class(fitpack_curve), intent(inout) :: this
+
         ierr = FITPACK_INPUT_ERROR
 
         select type (curve => this)
@@ -459,19 +511,21 @@ module fitpack_curves
               curve%knots = 0
               curve%iopt  = IOPT_NEW_SMOOTHING
 
-              if (curve%m>0) &
-              call cubspl(curve%m,curve%x,curve%y,ends(1),ends(2),derivative(1),derivative(2), &
-                          curve%nest,curve%knots,curve%t,curve%c,curve%wrk,ierr)
-
-              if (FITPACK_SUCCESS(ierr)) then
-                 curve%order     = DEGREE_3
-                 curve%smoothing = zero
-                 curve%fp        = zero
-              end if
+              if (curve%m>0) ierr = FITPACK_OK
 
         end select
 
-    end function interpolate_ends
+    end function start_cubic_interpolant
+
+    !> @brief The degree, smoothing and residual of a curve after `interpolate_ends` or `interpolate_taut`.
+    elemental subroutine set_cubic_interpolant(this)
+        class(fitpack_curve), intent(inout) :: this
+
+        this%order     = DEGREE_3
+        this%smoothing = zero
+        this%fp        = zero
+
+    end subroutine set_cubic_interpolant
 
     !> @brief Fit a least-squares spline with fixed knots.
     integer(FP_FLAG) function curve_fit_least_squares(this,smoothing,reset_knots) result(ierr)

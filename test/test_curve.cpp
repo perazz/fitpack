@@ -653,6 +653,15 @@ FP_BOOL test_cpp_ergonomics()
     if (abs(c.ddx(0.0,1)-one) > smallnum08 || abs(c.ddx(pi2,2)) > smallnum08)
                                                    FAIL("interpolate_ends derivatives")
 
+    // Taut interpolant: between two lines, one kink and no overshoot
+    vector<FP_REAL> xk = {0.0,1.0,2.0,3.0,4.0,5.0}, yk = {0.0,0.0,0.0,1.0,2.0,3.0};
+    fpCurve kink;
+    kink.new_points(xk,yk);
+    if (!FITPACK_SUCCESS_c(kink.interpolate_taut(2.5))) FAIL("interpolate_taut(gamma)")
+    if (abs(kink.eval(1.5)) > smallnum08 || abs(kink.eval(2.5)-0.5*one) > smallnum08)
+                                                   FAIL("interpolate_taut(gamma) values")
+    if (!FITPACK_SUCCESS_c(kink.interpolate_taut())) FAIL("interpolate_taut()")
+
     c.set_bc(OUTSIDE_NEAREST_BND);
     if (c.get_bc() != OUTSIDE_NEAREST_BND)         FAIL("set_bc/get_bc round trip")
     c.set_bc(OUTSIDE_EXTRAPOLATE);

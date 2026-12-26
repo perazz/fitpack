@@ -219,6 +219,46 @@ bandwidth of four. The Givens rotations of the least-squares fit solve it.
 
 @see de Boor, A Practical Guide to Splines, Ch. IV
 
+## Taut Splines
+
+Near a steep change of the data, an interpolating cubic overshoots and has
+inflection points that the data do not have. A taut spline still passes through
+every point, but it has more knots there, and it bends more sharply. The routine
+`tautsp` offers the taut spline of the routine of the same name in de Boor's
+PPPACK, as an ordinary B-spline.
+
+Let \f$ d_i \f$ be the change of the slope of the data at \f$ x_i \f$, and
+
+\f[
+    z_i = \frac{|d_{i+1}|}{|d_i| + |d_{i+1}|}, \qquad i = 2, \ldots, m-2
+\f]
+
+A value near \f$ 1/2 \f$ means that the data bend evenly at both ends of the
+interval, and one cubic is enough. Outside \f$ [1/3, 2/3] \f$, the interval gets
+one more knot near the end with the sharper bend. The parameter \f$ \gamma \f$
+controls this:
+
+- \f$ \gamma = 0 \f$: no more knots. This is the spline of `curfit` with
+  \f$ S = 0 \f$.
+- \f$ 0 < \gamma \le 3 \f$: more knots, but not in an interval where the data
+  have an inflection (\f$ d_i d_{i+1} < 0 \f$). A typical value is 2.5.
+- \f$ 3 < \gamma \le 6 \f$: also in these intervals, with the bend of
+  \f$ \gamma - 3 \f$. A typical value is 5.5.
+
+The distance of the knot from the near end is
+\f$ \bar\gamma \min(z_i, 1-z_i) \f$ interval lengths, where \f$ \bar\gamma \f$ is
+\f$ \gamma \f$ or \f$ \gamma - 3 \f$. The spline has a continuous second
+derivative as long as this distance is not zero. It is zero where three points
+lie on a line and the next one does not: the two knots become a double knot, and
+\f$ s'' \f$ jumps there. Where two such lines meet, the knot is triple and
+\f$ s' \f$ jumps.
+
+The figure shows a step between two lines. The dotted lines are the double knots.
+
+\image html taut_spline.png "Interpolation of a step with gamma=0 and gamma=2.5"
+
+@see de Boor, A Practical Guide to Splines, Ch. XVI
+
 ## Periodic Splines
 
 When the data represent a function that is periodic on \f$ [x_1, x_m] \f$ (for
@@ -368,6 +408,7 @@ Two routines are provided:
 | Automatic smoothing | `curfit` | `fitpack_curve` | Smoothing factor \f$ S \f$ |
 | Interpolation | `curfit` | `fitpack_curve` | \f$ S = 0 \f$ |
 | Interpolation with end conditions | `cubspl` | `fitpack_curve` | Condition at each end |
+| Taut interpolation | `tautsp` | `fitpack_curve` | Tautness \f$ \gamma \f$ |
 | Fixed-knot least-squares | `curfit` | `fitpack_curve` | User knot vector |
 | Periodic smoothing | `percur` | `fitpack_periodic_curve` | Smoothing factor \f$ S \f$ |
 | Open parametric | `parcur` | `fitpack_parametric_curve` | Smoothing factor \f$ S \f$ |

@@ -21,7 +21,7 @@ plt.rcParams.update({
     "figure.figsize": (6, 4),
     "figure.dpi": 150,
     "savefig.dpi": 150,
-    "savefig.bbox_inches": "tight",
+    "savefig.bbox": "tight",
     "axes.grid": True,
     "grid.alpha": 0.3,
     "font.size": 11,
@@ -632,6 +632,41 @@ def plot_closed_curve():
 
 
 # ---------------------------------------------------------------------------
+# Plot 16: Taut spline
+# ---------------------------------------------------------------------------
+
+def plot_taut_spline():
+    """Taut spline against the plain cubic interpolant, on a step between two lines."""
+    x = np.array([0, 1, 2, 3.5, 4, 5, 5.5, 7, 8, 9])
+    y = np.array([0, 0, 0, 0.1, 1, 2, 2, 2, 2, 2])
+
+    # Knots and coefficients of fitpack_curve%interpolate_taut(gamma)
+    t0 = np.array([0, 0, 0, 0, 2, 3.5, 4, 5, 5.5, 7, 9, 9, 9, 9])
+    c0 = np.array([0, -0.190510, 0.476275, -0.762040, 1.433541, 2.085933,
+                   1.943880, 2.035075, 1.985970, 2])
+    t1 = np.array([0, 0, 0, 0, 2, 2, 3.361111, 3.5, 4, 5, 5, 5.5, 7, 9, 9, 9, 9])
+    c1 = np.array([0, 0, 0, 0, 0.030894, 0.083380, 1.542930, 2, 2, 2, 2, 2, 2])
+
+    x_fine = np.linspace(0, 9, 600, endpoint=False)
+
+    fig, ax = plt.subplots(figsize=(6, 4))
+    for t, c, style, label in [(t0, c0, "r--", r"$\gamma=0$"), (t1, c1, "b-", r"$\gamma=2.5$")]:
+        s = sum(ci * bspline_basis(t, 4, i, x_fine) for i, ci in enumerate(c))
+        ax.plot(x_fine, s, style, linewidth=1.8, label=label)
+    ax.scatter(x, y, s=25, c="k", zorder=3, label="data")
+    for ti in (2, 5):
+        ax.axvline(ti, color="gray", linewidth=0.8, linestyle=":")
+    ax.set_xlabel("x")
+    ax.set_ylabel("y")
+    ax.set_title("Taut Spline Interpolation")
+    ax.legend(fontsize=9)
+    fig.tight_layout()
+    fig.savefig(MEDIA / "taut_spline.png")
+    plt.close(fig)
+    print("  taut_spline.png")
+
+
+# ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
 
@@ -652,4 +687,5 @@ if __name__ == "__main__":
     plot_derivatives()
     plot_knot_placement()
     plot_closed_curve()
+    plot_taut_spline()
     print(f"\nDone. {len(list(MEDIA.glob('*.png')))} plots in {MEDIA}/")
