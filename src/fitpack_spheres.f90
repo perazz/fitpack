@@ -322,6 +322,9 @@ module fitpack_sphere_domains
 
         integer :: ier
 
+        call grow_workspace(this%wrk2,this%lwrk2,4*(size(theta)+size(phi)))
+        call grow_workspace(this%iwrk,this%liwrk,size(theta)+size(phi))
+
         !  evaluation of the spline approximation.
         !  Assume cubic spline in both directions
 

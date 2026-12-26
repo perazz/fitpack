@@ -401,27 +401,11 @@ module fitpack_surfaces
         integer(FP_FLAG), optional, intent(out) :: ierr
 
         integer(FP_FLAG) :: ier
-        integer(FP_SIZE) :: min_lwrk,min_kwrk,m(2)
-        real(FP_REAL), allocatable :: min_wrk(:)
-        integer(FP_SIZE), allocatable :: min_iwrk(:)
+        integer(FP_SIZE) :: m(2)
 
         m = [size(x),size(y)]
-
-        ! Assert real working storage
-        min_lwrk = sum(m*(this%order+1)) + product(this%knots-this%order-1)
-        if (min_lwrk>this%lwrk) then
-            allocate(min_wrk(min_lwrk),source=0.0_FP_REAL)
-            call move_alloc(from=min_wrk,to=this%wrk)
-            this%lwrk = min_lwrk
-        end if
-
-        ! Assert integer working storage
-        min_kwrk = sum(m)
-        if (min_kwrk>this%liwrk) then
-            allocate(min_iwrk(min_kwrk),source=0_FP_SIZE)
-            call move_alloc(from=min_iwrk,to=this%iwrk)
-            this%liwrk = min_kwrk
-        end if
+        call grow_workspace(this%wrk,this%lwrk,sum(m*(this%order+1)))
+        call grow_workspace(this%iwrk,this%liwrk,sum(m))
 
         ! On successful exit f(j,i) contains the value of s(x,y) at point
         ! (x(i),y(j)),i=1,...,mx; j=1,...,my.

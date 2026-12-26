@@ -348,6 +348,9 @@ module fitpack_gridded_polar
 
         integer :: ier
 
+        call grow_workspace(this%wrk,this%lwrk,4*(size(u)+size(v)))
+        call grow_workspace(this%iwrk,this%liwrk,size(u)+size(v))
+
         !  evaluation of the spline approximation.
         !  Assume cubic spline in both directions
 

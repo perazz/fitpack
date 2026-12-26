@@ -28,6 +28,7 @@ module fitpack_fitters
     private
 
     public :: fitpack_fitter
+    public :: grow_workspace
 
     !> @brief Abstract base type for all FITPACK OOP fitters.
     !!
@@ -93,7 +94,48 @@ module fitpack_fitters
         end subroutine
     end interface
 
+    !> @brief Grow a workspace array to at least `min_size` entries.
+    !!
+    !! The present entries are kept: a fit that continues from its knots (`iopt=1`) reads there the
+    !! state that the previous fit left.
+    interface grow_workspace
+        module procedure grow_real_workspace
+        module procedure grow_size_workspace
+    end interface grow_workspace
+
 contains
+
+    !> Grow a real workspace
+    pure subroutine grow_real_workspace(work, lwork, min_size)
+        real(FP_REAL), allocatable, intent(inout) :: work(:)
+        integer(FP_SIZE), intent(inout) :: lwork
+        integer(FP_SIZE), intent(in) :: min_size
+
+        real(FP_REAL), allocatable :: grown(:)
+
+        if (min_size<=lwork) return
+        allocate(grown(min_size),source=zero)
+        if (allocated(work)) grown(1:size(work)) = work
+        call move_alloc(from=grown,to=work)
+        lwork = min_size
+
+    end subroutine grow_real_workspace
+
+    !> Grow an integer workspace
+    pure subroutine grow_size_workspace(work, lwork, min_size)
+        integer(FP_SIZE), allocatable, intent(inout) :: work(:)
+        integer(FP_SIZE), intent(inout) :: lwork
+        integer(FP_SIZE), intent(in) :: min_size
+
+        integer(FP_SIZE), allocatable :: grown(:)
+
+        if (min_size<=lwork) return
+        allocate(grown(min_size),source=0_FP_SIZE)
+        if (allocated(work)) grown(1:size(work)) = work
+        call move_alloc(from=grown,to=work)
+        lwork = min_size
+
+    end subroutine grow_size_workspace
 
     !> Return fitting MSE
     elemental real(FP_REAL) function fitter_mse(this)

@@ -62,6 +62,7 @@ module fitpack_curve_tests
     public :: test_dfdx_outside_support
     public :: test_eval_order_independent
     public :: test_surface_knot_space
+    public :: test_fine_grid_evaluation
 
 
     contains
@@ -3197,6 +3198,98 @@ module fitpack_curve_tests
           end function same_surface
 
     end function test_surface_knot_space
+
+    ! Evaluate every surface type on grids much finer than the data
+    logical function test_fine_grid_evaluation() result(success)
+
+       integer, parameter :: m = 15, nu = 9, nv = 12, ms = 60, mf = 200, ml = 5000
+       real(FP_REAL), parameter :: tol = 1.0e-13_FP_REAL
+
+       type(fitpack_surface)            :: surf,again
+       type(fitpack_grid_surface)       :: grid,grid_again
+       type(fitpack_grid_polar)         :: polar
+       type(fitpack_grid_sphere)        :: sphere
+       type(fitpack_sphere)             :: points
+       type(fitpack_parametric_surface) :: par
+
+       real(FP_REAL)    :: x(m),z(m,m),xs(m*m),ys(m*m),u(nu),v(nv),f(nv,nu),p(m,m,2)
+       real(FP_REAL)    :: th(ms),ph(ms),a(mf),b(mf),fine(mf,mf),fine2(mf,mf,2),one_point(2)
+       real(FP_REAL)    :: long(ml),line(1,ml)
+       integer          :: i,j
+       integer(FP_FLAG) :: ierr(2)
+
+       success = .false.
+
+       x  = [(real(i-1,FP_REAL)/(m-1),i=1,m)]
+       a  = [(real(i-1,FP_REAL)/(mf-1),i=1,mf)]
+       z  = reshape([((sin(6*x(i))*cos(5*x(j)),j=1,m),i=1,m)],[m,m])
+       xs = reshape(spread(x,1,m),[m*m])
+       ys = reshape(spread(x,2,m),[m*m])
+
+       ! Data on a grid. The evaluation leaves the state of the fit alone, so a fit that continues
+       ! from its knots does not see it.
+       ierr(1)    = grid%new_fit(x,x,z,smoothing=1.0e-3_FP_REAL)
+       grid_again = grid
+       fine = grid%eval_ongrid(a,a,ierr(2))
+       if (.not.passed('grid surface',ierr(1:2),abs(fine(37,171)-grid%eval(a(171),a(37))))) return
+       ierr(1) = grid%fit(one,keep_knots=.true.)
+       ierr(2) = grid_again%fit(one,keep_knots=.true.)
+       if (.not.passed('grid surface, continued',ierr(1:2),abs(grid%fp-grid_again%fp))) return
+
+       ! Scattered points
+       ierr(1) = surf%new_fit(xs,ys,reshape(z,[m*m]),smoothing=1.0e-3_FP_REAL)
+       again   = surf
+       long    = [(real(i-1,FP_REAL)/(ml-1),i=1,ml)]
+       line    = surf%eval_ongrid(long,[half],ierr(2))
+       if (.not.passed('surface',ierr(1:2),abs(line(1,411)-surf%eval(long(411),half)))) return
+       ierr(1) = surf%fit(one,keep_knots=.true.)
+       ierr(2) = again%fit(one,keep_knots=.true.)
+       if (.not.passed('surface, continued',ierr(1:2),abs(surf%fp-again%fp))) return
+
+       ! Data on a polar grid
+       u = [(real(i,FP_REAL)/nu,i=1,nu)]
+       v = [(-pi+(j-1)*pi2/nv,j=1,nv)]
+       f = reshape([((one+u(i)**2*cos(2*v(j)),j=1,nv),i=1,nu)],[nv,nu])
+       polar = fitpack_grid_polar(u,v,one,f,one,ierr(1))
+       b     = -pi+pi2*a
+       fine  = polar%eval(a,b,ierr(2))
+       if (.not.passed('grid polar',ierr(1:2),abs(fine(37,171)-polar%eval(a(171),b(37))))) return
+
+       ! Data on a sphere grid
+       u = [(pi*i/(nu+1),i=1,nu)]
+       f = reshape([((one+sin(u(i))**2*cos(2*v(j)),j=1,nv),i=1,nu)],[nv,nu])
+       sphere = fitpack_grid_sphere(u,v,f,ierr(1))
+       fine   = sphere%eval(pi*a,b,ierr(2))
+       if (.not.passed('grid sphere',ierr(1:2),abs(fine(37,171)-sphere%eval(pi*a(171),b(37))))) return
+
+       ! Scattered points on the sphere
+       th = [(acos(one-2*(i-half)/ms),i=1,ms)]
+       ph = [(modulo(i*2.399963229728653_FP_REAL,pi2),i=1,ms)]
+       ierr(1) = points%new_fit(th,ph,one+cos(th),smoothing=0.1_FP_REAL)
+       line    = points%eval(pi*long,[one],ierr(2))
+       if (.not.passed('sphere',ierr(1:2),abs(line(1,411)-points%eval(pi*long(411),one)))) return
+
+       ! Parametric surface
+       p(:,:,1) = z
+       p(:,:,2) = transpose(z)
+       par       = fitpack_parametric_surface(x,x,p,ierr=ierr(1))
+       fine2     = par%eval(a,a,ierr(2))
+       one_point = par%eval(a(171),a(37))
+       if (.not.passed('parametric surface',ierr(1:2),maxval(abs(fine2(37,171,:)-one_point)))) return
+
+       success = .true.
+
+       contains
+
+          logical function passed(what,ierr,error)
+             character(*),     intent(in) :: what
+             integer(FP_FLAG), intent(in) :: ierr(:)
+             real(FP_REAL),    intent(in) :: error
+             passed = all(FITPACK_SUCCESS(ierr)) .and. error<=tol
+             if (.not.passed) print *, '[test_fine_grid_evaluation] ',what,': ierr=',ierr,' error=',error
+          end function passed
+
+    end function test_fine_grid_evaluation
 
     ! Cubic knots on [0,3] for the splev/splder tests. The short vector has 7 intervals, so every
     ! knot search takes the linear path; the long one (step 0.1, a double knot at 1 and a triple

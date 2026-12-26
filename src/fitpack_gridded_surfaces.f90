@@ -432,6 +432,11 @@ module fitpack_gridded_surfaces
         integer(FP_FLAG), optional, intent(out) :: ierr ! Optional error flag
 
         integer(FP_FLAG) :: ier
+        integer(FP_SIZE) :: m(2)
+
+        m = [size(x),size(y)]
+        call grow_workspace(this%wrk,this%lwrk,sum(m*(this%order+1)))
+        call grow_workspace(this%iwrk,this%liwrk,sum(m))
 
         !  evaluation of the spline approximation.
         !  Assume cubic spline in both directions

@@ -282,6 +282,9 @@ module fitpack_parametric_surfaces
 
         integer :: ier
 
+        call grow_workspace(this%wrk,this%lwrk,4*(size(u)+size(v)))
+        call grow_workspace(this%iwrk,this%liwrk,size(u)+size(v))
+
         call surev(idim=this%idim,                  &  ! dimension of the spline surface
                    tu=this%t(:,1),nu=this%knots(1), &  ! knots in the u-direction
                    tv=this%t(:,2),nv=this%knots(2), &  ! knots in the v-direction
