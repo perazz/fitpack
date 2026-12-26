@@ -233,6 +233,20 @@ module fitpack_convex_curves
 
     end function remap_concon_error
 
+    !> @brief Grow the constraint flags and the workspace after knot insertion has grown the knot storage.
+    subroutine grow_constraint_storage(this)
+        class(fitpack_convex_curve), intent(inout) :: this
+
+        if (.not.allocated(this%bind)) return
+        if (size(this%bind,kind=FP_SIZE)>=this%nest) return
+
+        deallocate(this%bind)
+        allocate(this%bind(this%nest),source=FP_FALSE)
+        call grow_workspace(this%wrk,this%lwrk, &
+                            this%m*4 + this%nest*8 + this%maxbin*(this%maxbin+this%nest+1))
+
+    end subroutine grow_constraint_storage
+
     !> @brief Fit a smoothing spline with convexity constraints and automatic knot placement.
     !!
     !! Uses the concon core routine which solves a constrained quadratic programming problem
@@ -252,6 +266,11 @@ module fitpack_convex_curves
         logical, optional, intent(in) :: keep_knots
 
         logical :: do_keep
+
+        ierr = FITPACK_INPUT_ERROR
+        if (this%m<=0) return
+
+        call grow_constraint_storage(this)
 
         ! Set smoothing if provided
         if (present(smoothing)) this%smoothing = smoothing
@@ -295,12 +314,17 @@ module fitpack_convex_curves
         integer(FP_SIZE) :: j, n6
         real(FP_REAL) :: e(this%nest)
 
+        ierr = FITPACK_INPUT_ERROR
+        if (this%m<=0) return
+
         ! Optionally recompute knots via concon first
         do_reset = .false.; if (present(reset_knots)) do_reset = reset_knots
         if (do_reset) then
             ierr = this%fit(smoothing)
             if (.not.FITPACK_SUCCESS(ierr)) return
         end if
+
+        call grow_constraint_storage(this)
 
         ! Derive constraint values e(j) at interior knots from v(i) at data points.
         ! For each interior knot t(j+3), find the nearest data point and use its v value.

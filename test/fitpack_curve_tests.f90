@@ -60,6 +60,8 @@ module fitpack_curve_tests
     public :: test_convex_least_squares
     public :: test_insert_knot
     public :: test_insert_knot_periodic
+    public :: test_insert_many_knots
+    public :: test_cross_section_operations
     public :: test_surface_integral
     public :: test_cross_section
     public :: test_derivative_spline
@@ -90,6 +92,9 @@ module fitpack_curve_tests
     public :: test_end_conditions
     public :: test_end_conditions_polynomial
     public :: test_end_conditions_operations
+    public :: test_taut_spline
+    public :: test_taut_polynomial
+    public :: test_taut_operations
 
 
     contains
@@ -2470,6 +2475,195 @@ module fitpack_curve_tests
         success = .true.
 
     end function test_insert_knot_periodic
+
+    !> More insertions than new_points has storage for: all operations and a later fit still work
+    logical function test_insert_many_knots() result(success)
+
+        integer, parameter :: N = 21
+
+        type(fitpack_curve)          :: curve
+        type(fitpack_periodic_curve) :: periodic
+        type(fitpack_convex_curve)   :: convex
+        real(FP_REAL) :: x(N)
+
+        success = .true.
+
+        x = linspace(zero,pi2,N)
+        call insert_many(curve,sin(x),'curve')
+        call insert_many(periodic,sin(x),'periodic curve')
+        call insert_many(convex,exp(half*x),'convex curve')
+
+        contains
+
+            subroutine insert_many(spline,y,name)
+                class(fitpack_curve), intent(inout) :: spline
+                real(FP_REAL), intent(in) :: y(N)
+                character(*), intent(in) :: name
+
+                integer(FP_FLAG) :: ierr,ierr1
+                integer(FP_SIZE) :: nest,knots
+                real(FP_REAL)    :: xe(50),ye(50),sine(2),cosine(2),sine1(2),cosine1(2),area
+                logical          :: ok
+
+                xe = linspace(0.01_FP_REAL,6.2_FP_REAL,50)
+
+                call spline%new_points(x,y)
+                nest  = spline%nest
+                ierr  = spline%fit(smoothing=1.0e-6_FP_REAL)
+                knots = spline%knots
+                ye    = spline%eval(xe)
+                area  = spline%integral(zero,pi2)
+                call spline%fourier_coefficients([one,two],sine,cosine,ierr1)
+                ok    = FITPACK_SUCCESS(ierr) .and. FITPACK_SUCCESS(ierr1)
+
+                call spline%insert_knot(linspace(0.02_FP_REAL,6.0_FP_REAL,int(nest)),ierr)
+                ok = ok .and. FITPACK_SUCCESS(ierr) .and. spline%knots==knots+nest
+                ok = ok .and. all(abs(spline%eval(xe)-ye)<1.0e-12_FP_REAL)
+                ok = ok .and. abs(spline%integral(zero,pi2)-area)<1.0e-12_FP_REAL
+
+                call spline%fourier_coefficients([one,two],sine1,cosine1,ierr)
+                ok = ok .and. FITPACK_SUCCESS(ierr) .and. all(abs([sine1-sine,cosine1-cosine])<1.0e-10_FP_REAL)
+
+                ierr = spline%fit(smoothing=1.0e-6_FP_REAL)
+                ok   = ok .and. FITPACK_SUCCESS(ierr) .and. spline%knots==knots
+                ok   = ok .and. all(abs(spline%eval(xe)-ye)<1.0e-12_FP_REAL)
+
+                if (ok) return
+                print *, '[test_insert_many_knots] ',name,': ierr=',ierr,ierr1,' knots=',knots,spline%knots, &
+                         ' error=',maxval(abs(spline%eval(xe)-ye)),abs([sine1-sine,cosine1-cosine])
+                success = .false.
+
+            end subroutine insert_many
+
+    end function test_insert_many_knots
+
+    !> The curve of a surface cross-section has a spline, and no data points: all operations on the spline
+    !> give the values of the surface, also after many knot insertions; a fit is refused and changes nothing
+    logical function test_cross_section_operations() result(success)
+
+        integer, parameter :: N = 12, M = 25, PANELS = 500
+        real(FP_REAL), parameter :: TOL = 1.0e-12_FP_REAL
+
+        type(fitpack_surface)      :: surf
+        type(fitpack_grid_surface) :: gsurf
+        type(fitpack_curve)        :: section
+        real(FP_REAL), dimension(N*N) :: xs,ys
+        real(FP_REAL), dimension(M)   :: xe,fixed
+        real(FP_REAL)    :: xg(N),zg(N,N)
+        integer(FP_FLAG) :: ierr(2)
+
+        success = .true.
+
+        xg = linspace(zero,one,N)
+        call meshgrid(xg,xg,ys,xs)
+        zg = reshape(sin(three*xs+one)*cos(two*ys),[N,N])
+
+        xe    = linspace(zero,one,M)
+        fixed = 0.4_FP_REAL
+
+        ierr(1) = surf%new_fit(xs,ys,reshape(zg,[N*N]),smoothing=1.0e-6_FP_REAL)
+        section = surf%cross_section(fixed(1),along_y=.true.,ierr=ierr(2))
+        call check(logical(all(FITPACK_SUCCESS(ierr))),'surface','fit')
+        call operations('surface',section,surf%eval(fixed,xe),surf%dfdx(fixed,xe,0,1))
+
+        ierr(1) = gsurf%new_fit(xg,xg,zg,smoothing=zero)
+        section = gsurf%cross_section(fixed(1),along_y=.false.,ierr=ierr(2))
+        call check(logical(all(FITPACK_SUCCESS(ierr))),'grid surface','fit')
+        call operations('grid surface',section,gsurf%eval(xe,fixed),gsurf%dfdx(xe,fixed,1,0))
+
+        contains
+
+            subroutine operations(name,curve,value,slope)
+                character(*), intent(in) :: name
+                type(fitpack_curve), intent(inout) :: curve
+                real(FP_REAL), dimension(M), intent(in) :: value,slope
+
+                type(fitpack_curve) :: received
+                real(FP_COMM), allocatable :: buffer(:)
+                integer(FP_SIZE) :: knots,nest
+                integer(FP_FLAG) :: ierr
+                integer          :: i,growths
+
+                knots = curve%knots
+                call check(curve%m==0 .and. knots>=10,name,'section')
+                call spline_values(name,curve,value,slope)
+
+                call check(all([curve%fit(),curve%fit(smoothing=one,order=DEGREE_5), &
+                                curve%interpolate(),curve%interpolate(order=DEGREE_5), &
+                                curve%interpolate_ends(),curve%interpolate_taut(), &
+                                curve%least_squares(),curve%least_squares(reset_knots=.true.)] &
+                               ==FITPACK_INPUT_ERROR),name,'fit without data points')
+                call check(curve%knots==knots .and. curve%order==DEGREE_3,name,'spline after a refused fit')
+                call spline_values(name//', refused fit',curve,value,slope)
+
+                allocate(buffer(curve%comm_size()))
+                call curve%comm_pack(buffer)
+                call received%comm_expand(buffer)
+                call received%insert_knot([0.23_FP_REAL,0.57_FP_REAL],ierr)
+                call check(FITPACK_SUCCESS(ierr) .and. received%knots==knots+2,name,'insertion after expand')
+                call spline_values(name//', expanded',received,value,slope)
+
+                ! Different positions, that are not knots, until the storage has grown twice
+                growths = 0
+                do i=1,1000
+                    nest = curve%nest
+                    call curve%insert_knot(modulo(i*0.618033988749895_FP_REAL,one),ierr)
+                    if (curve%nest>nest) growths = growths+1
+                    if (growths==2 .or. .not.FITPACK_SUCCESS(ierr)) exit
+                end do
+                call check(growths==2 .and. curve%knots==knots+i,name,'insertions')
+                call spline_values(name//', more knots',curve,value,slope)
+
+                call curve%destroy()
+                call check(curve%knots==0 .and. .not.allocated(curve%t),name,'destroy')
+
+            end subroutine operations
+
+            !> All values of the spline; its integrals are compared with those of the Simpson rule
+            subroutine spline_values(name,curve,value,slope)
+                character(*), intent(in) :: name
+                type(fitpack_curve), intent(inout) :: curve
+                real(FP_REAL), dimension(M), intent(in) :: value,slope
+
+                real(FP_REAL), parameter   :: alpha(3) = [zero,one,four]
+                real(FP_REAL), allocatable :: roots(:)
+                real(FP_REAL)    :: x(0:2*PANELS),weighted(0:2*PANELS),sine(3),cosine(3),taylor(4)
+                integer(FP_FLAG) :: ierr
+                integer          :: i
+
+                call check(all(abs(curve%eval(xe)-value)<TOL),name,'values')
+                call check(all(abs(curve%dfdx(xe,1)-slope)<100*TOL),name,'slopes')
+
+                taylor = curve%dfdx_all(xe(2),ierr)
+                call check(all(abs(taylor(1:2)-[value(2),slope(2)])<100*TOL),name,'all derivatives')
+
+                roots = curve%zeros(ierr)
+                call check(FITPACK_SUCCESS(ierr) .and. size(roots)==1,name,'number of zeros')
+                call check(all(abs(curve%eval(roots))<TOL),name,'zeros')
+
+                x = linspace(zero,one,2*PANELS+1)
+                weighted = curve%eval(x)*merge(four,two,mod([(i,i=0,2*PANELS)],2)==1)/(6*PANELS)
+                weighted([0,2*PANELS]) = half*weighted([0,2*PANELS])
+                call check(abs(curve%integral(zero,one)-sum(weighted))<100*TOL,name,'integral')
+
+                call curve%fourier_coefficients(alpha,sine,cosine,ierr)
+                call check(logical(FITPACK_SUCCESS(ierr)),name,'Fourier coefficients')
+                do i=1,3
+                    call check(abs(sine(i)-sum(weighted*sin(alpha(i)*x)))<100*TOL .and. &
+                               abs(cosine(i)-sum(weighted*cos(alpha(i)*x)))<100*TOL,name,'Fourier integrals')
+                end do
+
+            end subroutine spline_values
+
+            subroutine check(ok,name,what)
+                logical, intent(in) :: ok
+                character(*), intent(in) :: name,what
+                if (ok) return
+                print *, '[test_cross_section_operations] ',name,': ',what
+                success = .false.
+            end subroutine check
+
+    end function test_cross_section_operations
 
     !> Test double integration of surface over rectangular domain
     logical function test_surface_integral() result(success)
@@ -4896,6 +5090,294 @@ module fitpack_curve_tests
           end subroutine check
 
     end function test_end_conditions_operations
+
+    ! Taut spline against the routine tautsp of de Boor's PPPACK (https://www.netlib.org/pppack/tautsp.f).
+    ! The reference values are those of its result (break, coef) at x(i)+h/3 and x(i)+2*h/3 in each interval
+    ! of length h. It was compiled in double precision, and called with gamma = 0, 2.5 and 5.5. The titanium
+    ! data are 12 of the 49 points of its routine titand.
+    logical function test_taut_spline() result(success)
+
+       real(FP_REAL), parameter :: GAMMAS(3) = [0.0_FP_REAL,2.5_FP_REAL,5.5_FP_REAL]
+
+       real(FP_REAL), parameter :: X_TITAN(12) = [real(FP_REAL) :: 595,635,695,795,855,875,895,915,935,985,1035,1075]
+       real(FP_REAL), parameter :: Y_TITAN(12) = [ &
+          0.644_FP_REAL,0.652_FP_REAL,0.644_FP_REAL,0.694_FP_REAL,0.907_FP_REAL,1.336_FP_REAL, &
+          2.169_FP_REAL,1.598_FP_REAL,0.916_FP_REAL,0.607_FP_REAL,0.603_FP_REAL,0.608_FP_REAL]
+
+       ! A steep step between two lines
+       real(FP_REAL), parameter :: X_STEP(10) = [real(FP_REAL) :: 0.0,1.0,2.0,3.5,4.0,5.0,5.5,7.0,8.0,9.0]
+       real(FP_REAL), parameter :: Y_STEP(10) = [zero,zero,zero,0.1_FP_REAL,one,two,two,two,two,two]
+
+       ! values(2*(m-1),gamma)
+       real(FP_REAL), parameter :: TITAN(22,3) = reshape([ &
+          6.4990188761164736E-01_FP_REAL, 6.5225316416142243E-01_FP_REAL, 6.4880667506647249E-01_FP_REAL, &
+          6.4507556675529665E-01_FP_REAL, 6.5321805514523190E-01_FP_REAL, 6.7208428177140567E-01_FP_REAL, &
+          7.1279146846658203E-01_FP_REAL, 7.7041990863837850E-01_FP_REAL, 9.8342541277601192E-01_FP_REAL, &
+          1.1130891640443066E+00_FP_REAL, 1.6627110195070041E+00_FP_REAL, 1.9859527321043897E+00_FP_REAL, &
+          2.1154342128996686E+00_FP_REAL, 1.8900628705011038E+00_FP_REAL, 1.3274410177832141E+00_FP_REAL, &
+          1.0989068970023006E+00_FP_REAL, 6.5402275405186383E-01_FP_REAL, 5.8819967087942615E-01_FP_REAL, &
+          6.1915839995708533E-01_FP_REAL, 6.1447116539893742E-01_FP_REAL, 5.9570010234470772E-01_FP_REAL, &
+          5.9564957158426934E-01_FP_REAL, &
+          6.4934093208971222E-01_FP_REAL, 6.5177850948901572E-01_FP_REAL, 6.4968047116794836E-01_FP_REAL, &
+          6.4624062822393114E-01_FP_REAL, 6.4716857144030349E-01_FP_REAL, 6.5867891766329678E-01_FP_REAL, &
+          7.4229493910473243E-01_FP_REAL, 8.0871254791260028E-01_FP_REAL, 9.6761845391396772E-01_FP_REAL, &
+          1.0930122359410985E+00_FP_REAL, 1.7075591509887873E+00_FP_REAL, 2.0513020977235850E+00_FP_REAL, &
+          2.0097186872084083E+00_FP_REAL, 1.8156589350462737E+00_FP_REAL, 1.3546207984918985E+00_FP_REAL, &
+          1.1148785382902875E+00_FP_REAL, 6.8892498617385134E-01_FP_REAL, 6.2948718954196259E-01_FP_REAL, &
+          6.0484382428862926E-01_FP_REAL, 6.0347735995396568E-01_FP_REAL, 6.0354105049756990E-01_FP_REAL, &
+          6.0513589918159782E-01_FP_REAL, &
+          6.4942472798259299E-01_FP_REAL, 6.5184941370606875E-01_FP_REAL, 6.4954994295019175E-01_FP_REAL, &
+          6.4606659060025562E-01_FP_REAL, 6.4809309125077530E-01_FP_REAL, 6.6084179904388973E-01_FP_REAL, &
+          7.3647618130941206E-01_FP_REAL, 7.9559235619079205E-01_FP_REAL, 9.8553546617379428E-01_FP_REAL, &
+          1.1181820129897753E+00_FP_REAL, 1.6538289305115133E+00_FP_REAL, 2.0082349671434376E+00_FP_REAL, &
+          2.0064798675387538E+00_FP_REAL, 1.8090551929286283E+00_FP_REAL, 1.3708166363921468E+00_FP_REAL, &
+          1.1335992433522579E+00_FP_REAL, 6.7432663724182929E-01_FP_REAL, 6.2420504274106914E-01_FP_REAL, &
+          6.0491191510186759E-01_FP_REAL, 6.0350912144942870E-01_FP_REAL, 6.0352539755762580E-01_FP_REAL, &
+          6.0511860372118098E-01_FP_REAL],[22,3])
+       real(FP_REAL), parameter :: STEP(18,3) = reshape([real(FP_REAL) :: &
+          -5.2919465786064435E-02_FP_REAL, -4.2335572628851549E-02_FP_REAL, 4.2335572628851542E-02_FP_REAL, &
+          5.2919465786064442E-02_FP_REAL, -1.9474429299403795E-01_FP_REAL, -2.7201132535093764E-01_FP_REAL, &
+          3.7181801533108316E-01_FP_REAL, 6.8646917068548052E-01_FP_REAL, 1.5072844447932741E+00_FP_REAL, &
+          1.8390317638885258E+00_FP_REAL, 2.0204603394698362E+00_FP_REAL, 2.0151991093204500E+00_FP_REAL, &
+          1.9777859171470349E+00_FP_REAL, 1.9853854718072597E+00_FP_REAL, 2.0038972075180639E+00_FP_REAL, &
+          2.0031177660144515E+00_FP_REAL, 1.9968822339855488E+00_FP_REAL, 1.9961027924819359E+00_FP_REAL, &
+          0.0, 0.0, 0.0, &
+          0.0, 1.0304880956491867E-02_FP_REAL, 3.7043833728802170E-02_FP_REAL, &
+          3.0366610265087390E-01_FP_REAL, 6.3595197808395798E-01_FP_REAL, 1.5682754545698705E+00_FP_REAL, &
+          1.8952488383960466E+00_FP_REAL, 2.0, 2.0, &
+          2.0, 2.0, 2.0, &
+          2.0, 2.0, 2.0, &
+          0.0, 0.0, 0.0, &
+          0.0, 1.0210581241157963E-02_FP_REAL, 3.6734207925513310E-02_FP_REAL, &
+          3.0687300784130822E-01_FP_REAL, 6.4083637097227608E-01_FP_REAL, 1.5626673016439958E+00_FP_REAL, &
+          1.8924447619331093E+00_FP_REAL, 2.0, 2.0, &
+          2.0, 2.0, 2.0, &
+          2.0, 2.0, 2.0],[18,3])
+
+       type(fitpack_curve) :: curve
+       real(FP_REAL)       :: xe(500),ye(500),overshoot(3)
+       integer             :: i
+
+       success = .true.
+
+       do i=1,size(GAMMAS)
+          call same_as_tautsp('titanium',X_TITAN,Y_TITAN,GAMMAS(i),TITAN(:,i))
+          call same_as_tautsp('step',X_STEP,Y_STEP,GAMMAS(i),STEP(:,i))
+
+          ! The step increases from 0 to 2
+          xe = linspace(X_STEP(1),X_STEP(10),size(xe))
+          ye = curve%eval(xe)
+          overshoot(i) = max(maxval(ye)-two,-minval(ye))
+       end do
+
+       if (.not.(overshoot(1)>0.1_FP_REAL .and. all(overshoot(2:3)<=10*epsilon(one)))) then
+          print *, '[test_taut_spline] overshoot: ',overshoot
+          success = .false.
+       end if
+
+       contains
+
+          subroutine same_as_tautsp(name,x,y,gamma,values)
+             character(*), intent(in) :: name
+             real(FP_REAL), intent(in) :: x(:),y(:),gamma,values(:)
+
+             integer(FP_FLAG) :: ierr
+             integer          :: j
+             real(FP_REAL)    :: xp(2,size(x)-1),error
+
+             do j=1,size(x)-1
+                xp(:,j) = x(j)+[one,two]*(x(j+1)-x(j))/three
+             end do
+
+             call curve%new_points(x,y)
+             ierr  = curve%interpolate_taut(gamma)
+             error = max(maxval(abs(curve%eval(reshape(xp,[size(xp)]))-values)),maxval(abs(curve%eval(x)-y)))
+
+             if (ierr/=FITPACK_INTERPOLATING_OK .or. .not.error<=100*epsilon(one)) then
+                print *, '[test_taut_spline] ',name,' gamma=',gamma,' ierr=',ierr,' error=',error
+                success = .false.
+             end if
+
+          end subroutine same_as_tautsp
+
+    end function test_taut_spline
+
+    ! With gamma=0, a cubic polynomial is reproduced, and the curve is that of interpolate
+    logical function test_taut_polynomial() result(success)
+
+       real(FP_REAL), parameter :: XP(*) = [-one,-0.9_FP_REAL,-half,zero,0.1_FP_REAL,one,1.2_FP_REAL,two]
+
+       type(fitpack_curve) :: curve,same
+       real(FP_REAL)       :: xe(31),ye(31)
+       integer(FP_FLAG)    :: ierr,ierr1
+       integer(FP_SIZE)    :: m,n
+
+       success = .true.
+
+       do m=4,size(XP)
+
+          xe = linspace(XP(1),XP(m),31)
+          ye = -one+xe*(three-xe*(one-two*xe))
+          call curve%new_points(XP(1:m),-one+XP(1:m)*(three-XP(1:m)*(one-two*XP(1:m))))
+          ierr = curve%interpolate_taut(zero)
+
+          if (ierr/=FITPACK_INTERPOLATING_OK .or. curve%knots/=m+4 .or. &
+              .not.all(abs(curve%eval(xe)-ye)<=1.0e-14_FP_REAL)) then
+             print *, '[test_taut_polynomial] m=',m,' ierr=',ierr,' error=',maxval(abs(curve%eval(xe)-ye))
+             success = .false.
+          end if
+
+       end do
+
+       call curve%new_points(XP,sin(3*XP))
+       same  = curve
+       ierr  = curve%interpolate()
+       ierr1 = same%interpolate_taut(zero)
+       n     = curve%knots
+       if (.not.(FITPACK_SUCCESS(ierr) .and. ierr1==ierr .and. same%knots==n)) then
+          print *, '[test_taut_polynomial] interpolate, ierr=',ierr,ierr1,' knots=',n,same%knots
+          success = .false.
+       else if (.not.(all(equal(same%t(1:n),curve%t(1:n))) .and. &
+                      all(abs(same%c(1:n-4)-curve%c(1:n-4))<=100*epsilon(one)))) then
+          print *, '[test_taut_polynomial] not the curve of interpolate'
+          success = .false.
+       end if
+
+    end function test_taut_polynomial
+
+    ! A taut curve is an ordinary spline with multiple knots: the operations of a curve work on it
+    logical function test_taut_operations() result(success)
+
+       integer, parameter :: M = 6
+
+       type(fitpack_curve) :: curve,copy
+       type(fitpack_periodic_curve) :: periodic
+       type(fitpack_convex_curve) :: convex
+       real(FP_REAL) :: x(M),y(M),xe(41),ye(41),bend(3),a(1),b(1)
+       real(FP_REAL), allocatable :: roots(:),xm(:),ym(:)
+       real(FP_COMM), allocatable :: buffer(:)
+       integer(FP_FLAG) :: ierr
+       integer(FP_SIZE) :: n
+       integer :: i
+
+       success = .true.
+
+       ! Two lines, y = 1-x and y = x/2-2: the slope jumps at a triple knot at x=2
+       x  = [zero,one,two,three,four,five]
+       y  = [one,zero,-one,-half,zero,half]
+       xe = linspace(zero,five,41)
+       ye = max(one-xe,half*xe-two)
+       call curve%new_points(x,y)
+       ierr = curve%interpolate_taut()
+       n    = curve%knots
+       call check(ierr==FITPACK_INTERPOLATING_OK .and. n==12 .and. count(equal(curve%t(1:n),two))==3,'fit')
+       call check(all(abs(curve%eval(xe)-ye)<1.0e-14_FP_REAL),'values')
+
+       bend = curve%dfdx([1.5_FP_REAL,two,2.5_FP_REAL],1)
+       call check(all(abs(bend-[-one,half,half])<1.0e-14_FP_REAL),'slopes')
+       bend = curve%dfdx([1.5_FP_REAL,two,2.5_FP_REAL],2)
+       call check(all(abs(bend)<1.0e-13_FP_REAL),'second derivatives')
+       call check(abs(curve%integral(zero,five)+0.75_FP_REAL)<1.0e-14_FP_REAL,'integral')
+       call check(abs(curve%integral(1.5_FP_REAL,2.5_FP_REAL)+0.8125_FP_REAL)<1.0e-14_FP_REAL,'integral over the bend')
+
+       ! Its zeros, and one zero at the bend itself
+       roots = curve%zeros(ierr)
+       call check(FITPACK_SUCCESS(ierr) .and. size(roots)==2,'number of zeros')
+       if (size(roots)==2) call check(all(abs(roots-[one,four])<1.0e-14_FP_REAL),'zeros')
+       call copy%new_points(x,y+one)
+       ierr  = copy%interpolate_taut()
+       roots = copy%zeros(ierr)
+       call check(FITPACK_SUCCESS(ierr) .and. size(roots)==1,'one zero at the bend')
+       if (size(roots)==1) call check(abs(roots(1)-two)<1.0e-14_FP_REAL,'zero at the bend')
+
+       ! The Fourier coefficients are not available with a multiple knot
+       call curve%fourier_coefficients([one],a,b,ierr)
+       call check(ierr==FITPACK_INPUT_ERROR .and. ieee_is_nan(a(1)) .and. ieee_is_nan(b(1)),'Fourier coefficients')
+
+       ! Communication, then knot insertion in the copy
+       allocate(buffer(curve%comm_size()))
+       call curve%comm_pack(buffer)
+       call copy%comm_expand(buffer)
+       call check(copy%knots==n .and. all(abs(copy%eval(xe)-curve%eval(xe))<=zero),'communication')
+       call copy%insert_knot([half,two,2.25_FP_REAL,four],ierr)
+       call check(FITPACK_SUCCESS(ierr) .and. copy%knots==n+4,'knot insertion')
+       call check(all(abs(copy%eval(xe)-ye)<1.0e-14_FP_REAL),'values after a knot insertion')
+       call check(size(copy%zeros())==2,'zeros after a knot insertion')
+
+       ! More coefficients than data: no least-squares fit on these knots
+       call check(curve%least_squares()==FITPACK_INPUT_ERROR,'least squares on too many knots')
+       call check(all(abs(curve%eval(xe)-ye)<1.0e-14_FP_REAL),'values after a refused least-squares fit')
+       ierr = curve%fit(smoothing=zero)
+       call check(ierr==FITPACK_INTERPOLATING_OK .and. curve%knots==M+4,'later fit')
+
+       ! The largest number of knots: the slopes of the data change by 1,3,1,3...
+       allocate(xm(150),ym(150))
+       xm = [(i,i=0,149)]
+       ym(1) = zero
+       ym(2) = -150*one
+       do i=3,size(ym)
+          ym(i) = 2*ym(i-1)-ym(i-2)+merge(three,one,mod(i,2)==0)
+       end do
+       call curve%new_points(xm,ym)
+       ierr = curve%interpolate_taut()
+       call check(ierr==FITPACK_INTERPOLATING_OK .and. curve%knots==2*size(xm)+1,'largest number of knots')
+       call check(all(abs(curve%eval(xm)-ym)<1.0e-11_FP_REAL),'data with the largest number of knots')
+       call check(all(curve%dfdx(linspace(xm(1),xm(150),700),2)>=zero),'convex data give a convex curve')
+       ierr = curve%fit(smoothing=zero)
+       call check(ierr==FITPACK_INTERPOLATING_OK .and. all(abs(curve%eval(xm)-ym)<1.0e-9_FP_REAL),'fit after it')
+
+       ! Errors leave no spline
+       call curve%new_points(x,y)
+       ierr = curve%interpolate_taut(-0.1_FP_REAL)
+       call check(ierr==FITPACK_INPUT_ERROR .and. all(ieee_is_nan(curve%eval(x))),'negative gamma')
+       ierr = curve%interpolate_taut(6.1_FP_REAL)
+       call check(ierr==FITPACK_INPUT_ERROR .and. all(ieee_is_nan(curve%eval(x))),'gamma larger than 6')
+       a    = curve%eval(one)
+       ierr = curve%interpolate_taut(a(1))
+       call check(ierr==FITPACK_INPUT_ERROR .and. all(ieee_is_nan(curve%eval(x))),'NaN gamma')
+       call curve%insert_knot(half,ierr)
+       call check(ierr==FITPACK_INPUT_ERROR .and. curve%knots==0,'knot insertion without a spline')
+       y(3) = a(1)
+       call curve%new_points(x,y)
+       ierr = curve%interpolate_taut()
+       call check(ierr==FITPACK_INPUT_ERROR .and. all(ieee_is_nan(curve%eval(x))),'NaN data')
+       y(3) = -one
+       call curve%new_points(x(1:3),y(1:3))
+       call check(curve%interpolate_taut()==FITPACK_INPUT_ERROR,'three points')
+       x(4) = x(3)
+       call curve%new_points(x,y)
+       call check(curve%interpolate_taut()==FITPACK_INPUT_ERROR,'repeated abscissae')
+       call curve%destroy()
+       call check(curve%interpolate_taut()==FITPACK_INPUT_ERROR,'no points')
+
+       ! The degree is that of the last fit
+       x(4) = three
+       ierr = curve%new_fit(x,y,order=5_FP_SIZE)
+       call check(FITPACK_SUCCESS(ierr) .and. curve%order==5,'quintic fit')
+       ierr = curve%interpolate_taut(-one)
+       call check(ierr==FITPACK_INPUT_ERROR .and. curve%order==5,'degree after a negative gamma')
+
+       ! A curve of another type keeps its fit
+       call convex%new_points(x,y)
+       ierr = convex%interpolate_taut()
+       call check(ierr==FITPACK_INPUT_ERROR .and. convex%knots==0,'convex curve')
+       ierr = periodic%new_fit(x,y,smoothing=one)
+       call check(FITPACK_SUCCESS(ierr) .and. periodic%knots>0,'periodic fit')
+       ye   = periodic%eval(xe)
+       ierr = periodic%interpolate_taut()
+       call check(ierr==FITPACK_INPUT_ERROR .and. all(equal(periodic%eval(xe),ye)),'periodic curve')
+
+       contains
+
+          subroutine check(ok,what)
+             logical, intent(in) :: ok
+             character(*), intent(in) :: what
+             if (ok) return
+             print *, '[test_taut_operations] ',what
+             success = .false.
+          end subroutine check
+
+    end function test_taut_operations
 
     ! ODE-style reciprocal error weight
     elemental real(FP_REAL) function rewt(RTOL,ATOL,x)

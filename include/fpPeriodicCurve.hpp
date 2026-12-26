@@ -234,6 +234,10 @@ public:
         return fitpack_periodic_curve_c_interpolate_ends(as<fitpack_periodic_curve_c>(), left, right, left_value, right_value);
     }
 
+    int32_t interpolate_taut(double* gamma = nullptr) override {
+        return fitpack_periodic_curve_c_interpolate_taut(as<fitpack_periodic_curve_c>(), gamma);
+    }
+
     int32_t least_squares(double* smoothing = nullptr, bool* reset_knots = nullptr) override {
         return fitpack_periodic_curve_c_least_squares(as<fitpack_periodic_curve_c>(), smoothing, reset_knots);
     }

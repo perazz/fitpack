@@ -143,6 +143,13 @@ FITPACK_CAPI_EXPORT int32_t fitpack_curve_c_interpolate(fitpack_curve_c* self, i
 FITPACK_CAPI_EXPORT int32_t fitpack_curve_c_interpolate_ends(fitpack_curve_c* self, int32_t* left, int32_t* right, double* left_value, double* right_value);
 
 /**
+ * @brief interpolate_taut
+ * @param gamma 
+ * @return Result value
+ */
+FITPACK_CAPI_EXPORT int32_t fitpack_curve_c_interpolate_taut(fitpack_curve_c* self, double* gamma);
+
+/**
  * @brief least_squares
  * @param smoothing 
  * @param reset_knots 

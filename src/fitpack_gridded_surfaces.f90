@@ -638,6 +638,7 @@ module fitpack_gridded_surfaces
     !> @brief Extract a 1D cross-section curve from the grid surface.
     !!
     !! If `along_y=.true.`, returns \f$ f(y) = s(u, y) \f$; otherwise \f$ g(x) = s(x, u) \f$.
+    !! The curve has no data points: its fits and interpolations return `FITPACK_INPUT_ERROR`.
     !!
     !! @see profil
     function gridsurf_cross_section(this, u, along_y, ierr) result(curve)
