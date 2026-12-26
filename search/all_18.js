@@ -4,7 +4,7 @@ var searchData=
   ['u_5fvector_1',['u_vector',['../classfp_grid_polar.html#abfa7daa416ed0823dfd2f7fd38158789',1,'fpGridPolar::u_vector()'],['../classfp_grid_sphere.html#a427d63b62021279e6f37c886542d6084',1,'fpGridSphere::u_vector()'],['../classfp_parametric_curve.html#a347c17bd38ae2ef8d48414b74185f52f',1,'fpParametricCurve::u_vector()'],['../classfp_parametric_surface.html#a12e848e481cc7a19bfb527364ce9b6bd',1,'fpParametricSurface::u_vector()'],['../classfp_polar.html#a5eacbd4df8349d0b2e3eb5b0609cb978',1,'fpPolar::u_vector()']]],
   ['ubegin_2',['ubegin',['../structfitpack__parametric__curves_1_1fitpack__parametric__curve.html#a276e0df7c4b4348d1ef6406fb8e1ed51',1,'fitpack_parametric_curves::fitpack_parametric_curve::ubegin'],['../classfp_parametric_curve.html#a8c50396c8ad2037fbf29c3ac0a218ae5',1,'fpParametricCurve::ubegin()'],['../classfp_parametric_curve.html#a0044b6190e55847195475da4ee0c7cb4',1,'fpParametricCurve::ubegin() const']]],
   ['uend_3',['uend',['../structfitpack__parametric__curves_1_1fitpack__parametric__curve.html#a442c8456b7146153ddb30ab09de900b4',1,'fitpack_parametric_curves::fitpack_parametric_curve::uend'],['../classfp_parametric_curve.html#a4217dfe394be4279a2acb89d84584508',1,'fpParametricCurve::uend()'],['../classfp_parametric_curve.html#afcec8196fcd45e1e353155e8daff3c78',1,'fpParametricCurve::uend() const']]],
-  ['unconstrained_4',['Comparing Constrained vs Unconstrained',['../tutorial_convex_curve.html#autotoc_md129',1,'']]],
-  ['unit_20disc_5',['Example: smooth function on a unit disc',['../tutorial_polar.html#autotoc_md166',1,'']]],
+  ['unconstrained_4',['Comparing Constrained vs Unconstrained',['../tutorial_convex_curve.html#autotoc_md131',1,'']]],
+  ['unit_20disc_5',['Example: smooth function on a unit disc',['../tutorial_polar.html#autotoc_md168',1,'']]],
   ['univariate_20curve_20fitting_20with_20fitpack_5fcurve_6',['Univariate Curve Fitting with fitpack_curve',['../tutorial_curve.html',1,'']]]
 ];

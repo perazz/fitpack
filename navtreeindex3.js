@@ -1,5 +1,8 @@
 var NAVTREEINDEX3 =
 {
+"classfp_sphere.html#a078a9c7bb0296ebc949430f1cf3702f5":[15,0,53,26],
+"classfp_sphere.html#a087c9bf77115cb58a6110fc2e6fedbdf":[15,0,53,39],
+"classfp_sphere.html#a0bfa3a771368b642304719b46b62a326":[15,0,53,51],
 "classfp_sphere.html#a0d1c435e7d34553a2cad3da5be17e58d":[15,0,53,28],
 "classfp_sphere.html#a1a9f9e9310d0acb1d861d58f89a25899":[15,0,53,46],
 "classfp_sphere.html#a1dadcf41c16c3f5c9b6c799086cbc90b":[15,0,53,40],
@@ -123,8 +126,9 @@ var NAVTREEINDEX3 =
 "fitpack__convex__curves__c_8f90.html":[16,0,2,0,0],
 "fitpack__convex__curves__c__types_8f90.html":[16,0,2,0,1],
 "fitpack__core_8_f90.html":[16,0,2,3],
-"fitpack__core_8_f90.html#a6e2d25f0c47b08f7fced619525b1a825":[16,0,2,3,146],
-"fitpack__core_8_f90.html#aa91d9195d5c1268da8985c5f63cde0aa":[16,0,2,3,134],
+"fitpack__core_8_f90.html#a6e2d25f0c47b08f7fced619525b1a825":[16,0,2,3,148],
+"fitpack__core_8_f90.html#a81703b7f1d1774c5f23f873c29c587a4":[16,0,2,3,15],
+"fitpack__core_8_f90.html#aa91d9195d5c1268da8985c5f63cde0aa":[16,0,2,3,136],
 "fitpack__core__c_8f90.html":[16,0,2,0,2],
 "fitpack__curves_8f90.html":[16,0,2,4],
 "fitpack__curves__c_8f90.html":[16,0,2,0,3],
@@ -245,9 +249,5 @@ var NAVTREEINDEX3 =
 "functions_k.html":[15,3,0,9],
 "functions_l.html":[15,3,0,10],
 "functions_m.html":[15,3,0,11],
-"functions_n.html":[15,3,0,12],
-"functions_o.html":[15,3,0,13],
-"functions_p.html":[15,3,0,14],
-"functions_r.html":[15,3,0,15],
-"functions_s.html":[15,3,0,16]
+"functions_n.html":[15,3,0,12]
 };

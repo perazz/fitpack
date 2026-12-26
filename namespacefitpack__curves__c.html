@@ -151,6 +151,8 @@ Functions/Subroutines</h2></td></tr>
 <tr class="separator:aeb0881de900f83e508d3813d18dee4d8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abc8df27999b5dc43f638278c2ad48d21" id="r_abc8df27999b5dc43f638278c2ad48d21"><td class="memItemLeft" align="right" valign="top">integer(c_int32_t) function, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abc8df27999b5dc43f638278c2ad48d21">fitpack_curve_c_interpolate</a> (this, order, reset_knots)</td></tr>
 <tr class="separator:abc8df27999b5dc43f638278c2ad48d21"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4b06097606bf6fbd23b3188eb6a6c43c" id="r_a4b06097606bf6fbd23b3188eb6a6c43c"><td class="memItemLeft" align="right" valign="top">integer(c_int32_t) function, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4b06097606bf6fbd23b3188eb6a6c43c">fitpack_curve_c_interpolate_ends</a> (this, left, right, left_value, right_value)</td></tr>
+<tr class="separator:a4b06097606bf6fbd23b3188eb6a6c43c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac0679a4e03986140fffaa4dd81308454" id="r_ac0679a4e03986140fffaa4dd81308454"><td class="memItemLeft" align="right" valign="top">integer(c_int32_t) function, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac0679a4e03986140fffaa4dd81308454">fitpack_curve_c_least_squares</a> (this, smoothing, reset_knots)</td></tr>
 <tr class="separator:ac0679a4e03986140fffaa4dd81308454"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac0326c7499269d988dee71a85e09f1ea" id="r_ac0326c7499269d988dee71a85e09f1ea"><td class="memItemLeft" align="right" valign="top">real(c_double) function, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac0326c7499269d988dee71a85e09f1ea">fitpack_curve_c_curve_eval_one</a> (this, x, ierr)</td></tr>
@@ -259,6 +261,8 @@ Functions/Subroutines</h2></td></tr>
 <tr class="separator:a679abcce347f892cf39730762714cc70"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:acf38f3dd2034e4875ec88195fc80f7fc" id="r_acf38f3dd2034e4875ec88195fc80f7fc"><td class="memItemLeft" align="right" valign="top">integer(c_int32_t) function, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acf38f3dd2034e4875ec88195fc80f7fc">fitpack_periodic_curve_c_interpolate</a> (this, order, reset_knots)</td></tr>
 <tr class="separator:acf38f3dd2034e4875ec88195fc80f7fc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1635df996d896e1f94ff98148f8f0e37" id="r_a1635df996d896e1f94ff98148f8f0e37"><td class="memItemLeft" align="right" valign="top">integer(c_int32_t) function, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1635df996d896e1f94ff98148f8f0e37">fitpack_periodic_curve_c_interpolate_ends</a> (this, left, right, left_value, right_value)</td></tr>
+<tr class="separator:a1635df996d896e1f94ff98148f8f0e37"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7e7cb826c282433cc14741958ef70169" id="r_a7e7cb826c282433cc14741958ef70169"><td class="memItemLeft" align="right" valign="top">integer(c_int32_t) function, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7e7cb826c282433cc14741958ef70169">fitpack_periodic_curve_c_least_squares</a> (this, smoothing, reset_knots)</td></tr>
 <tr class="separator:a7e7cb826c282433cc14741958ef70169"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac6d85c2445eae4b7d42531c0603dd499" id="r_ac6d85c2445eae4b7d42531c0603dd499"><td class="memItemLeft" align="right" valign="top">real(c_double) function, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac6d85c2445eae4b7d42531c0603dd499">fitpack_periodic_curve_c_curve_eval_one</a> (this, x, ierr)</td></tr>
@@ -1568,6 +1572,53 @@ Here is the call graph for this function:</div>
 
 </div>
 </div>
+<a id="a4b06097606bf6fbd23b3188eb6a6c43c" name="a4b06097606bf6fbd23b3188eb6a6c43c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b06097606bf6fbd23b3188eb6a6c43c">&#9670;&#160;</a></span>fitpack_curve_c_interpolate_ends()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">integer(c_int32_t) function, public fitpack_curves_c::fitpack_curve_c_interpolate_ends </td>
+          <td>(</td>
+          <td class="paramtype">type(<a class="el" href="structfitpack__curves__c__types_1_1fitpack__curve__c.html">fitpack_curve_c</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer(c_int32_t), intent(in), optional</td>          <td class="paramname"><span class="paramname"><em>left</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer(c_int32_t), intent(in), optional</td>          <td class="paramname"><span class="paramname"><em>right</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(c_double), intent(in), optional</td>          <td class="paramname"><span class="paramname"><em>left_value</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(c_double), intent(in), optional</td>          <td class="paramname"><span class="paramname"><em>right_value</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="namespacefitpack__curves__c_a4b06097606bf6fbd23b3188eb6a6c43c_cgraph.png" border="0" usemap="#anamespacefitpack__curves__c_a4b06097606bf6fbd23b3188eb6a6c43c_cgraph" alt=""/></div>
+<map name="anamespacefitpack__curves__c_a4b06097606bf6fbd23b3188eb6a6c43c_cgraph" id="anamespacefitpack__curves__c_a4b06097606bf6fbd23b3188eb6a6c43c_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,200,74"/>
+<area shape="poly" title=" " alt="" coords="58,28,56,19,64,10,79,5,103,3,128,5,145,14,139,14,127,10,102,8,80,10,67,15,61,21,63,29"/>
+<area shape="rect" href="namespacefitpack__curves__c.html#a7063355eb9a4d79e8011630724323c48" title=" " alt="" coords="248,29,429,74"/>
+<area shape="poly" title=" " alt="" coords="200,49,234,51,229,52,200,54"/>
+</map>
+</div>
+
+</div>
+</div>
 <a id="a5ab39748174455c7c75e281711e04a04" name="a5ab39748174455c7c75e281711e04a04"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5ab39748174455c7c75e281711e04a04">&#9670;&#160;</a></span>fitpack_curve_c_is_same()</h2>
 
@@ -2120,11 +2171,15 @@ Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="namespacefitpack__curves__c_a8f029cb1dc35c3185f1acda14f4d4bfe_cgraph.png" border="0" usemap="#anamespacefitpack__curves__c_a8f029cb1dc35c3185f1acda14f4d4bfe_cgraph" alt=""/></div>
 <map name="anamespacefitpack__curves__c_a8f029cb1dc35c3185f1acda14f4d4bfe_cgraph" id="anamespacefitpack__curves__c_a8f029cb1dc35c3185f1acda14f4d4bfe_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,202,50"/>
+<area shape="rect" title=" " alt="" coords="5,40,202,85"/>
 <area shape="rect" href="namespacefitpack__curves__c.html#a1a8832812044caa3d71494823d2d4d92" title=" " alt="" coords="250,5,440,50"/>
-<area shape="poly" title=" " alt="" coords="202,25,236,27,231,28,202,30"/>
+<area shape="poly" title=" " alt="" coords="202,46,237,43,232,44,203,51"/>
+<area shape="rect" href="namespacefitpack__fx__status.html#a18e0081cb8307059e79bb94ecfdcd68e" title="Copy the local status to the caller&#39;s optional out&#45;argument, or stop on error." alt="" coords="275,75,415,119"/>
+<area shape="poly" title=" " alt="" coords="202,74,262,84,256,85,202,79"/>
 <area shape="rect" href="namespacefitpack__curves__c.html#a5672efc8010449b3ba95ce451c23ec52" title=" " alt="" coords="488,5,706,50"/>
-<area shape="poly" title=" " alt="" coords="440,25,475,28,470,28,441,30"/>
+<area shape="poly" title=" " alt="" coords="440,25,475,27,470,28,441,30"/>
+<area shape="rect" href="namespacefitpack__fx__status.html#a6bf6369bff98ee7dd5b87215abd05f5d" title="Read a status message back as a Fortran string." alt="" coords="524,75,671,119"/>
+<area shape="poly" title=" " alt="" coords="415,94,511,97,505,97,415,100"/>
 </map>
 </div>
 
@@ -2158,11 +2213,16 @@ Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="namespacefitpack__curves__c_a7d1f57bafd0620b86156f543f8a7b306_cgraph.png" border="0" usemap="#anamespacefitpack__curves__c_a7d1f57bafd0620b86156f543f8a7b306_cgraph" alt=""/></div>
 <map name="anamespacefitpack__curves__c_a7d1f57bafd0620b86156f543f8a7b306_cgraph" id="anamespacefitpack__curves__c_a7d1f57bafd0620b86156f543f8a7b306_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,212,50"/>
-<area shape="rect" href="namespacefitpack__curves__c.html#a54753451dfa3ef65990124a5dfb764bd" title=" " alt="" coords="260,5,453,50"/>
-<area shape="poly" title=" " alt="" coords="212,25,247,27,242,28,212,30"/>
+<area shape="rect" title=" " alt="" coords="5,45,212,90"/>
+<area shape="rect" href="namespacefitpack__curves__c.html#a54753451dfa3ef65990124a5dfb764bd" title=" " alt="" coords="260,15,453,59"/>
+<area shape="poly" title=" " alt="" coords="212,52,247,50,242,51,213,58"/>
+<area shape="rect" href="namespacefitpack__fx__status.html#a18e0081cb8307059e79bb94ecfdcd68e" title="Copy the local status to the caller&#39;s optional out&#45;argument, or stop on error." alt="" coords="540,75,680,119"/>
+<area shape="poly" title=" " alt="" coords="212,71,525,90,524,95,212,76"/>
 <area shape="rect" href="namespacefitpack__curves__c.html#a5672efc8010449b3ba95ce451c23ec52" title=" " alt="" coords="501,5,719,50"/>
-<area shape="poly" title=" " alt="" coords="453,25,488,28,483,28,453,30"/>
+<area shape="poly" title=" " alt="" coords="453,31,488,32,483,33,454,36"/>
+<area shape="poly" title=" " alt="" coords="454,57,528,77,522,77,453,63"/>
+<area shape="rect" href="namespacefitpack__fx__status.html#a6bf6369bff98ee7dd5b87215abd05f5d" title="Read a status message back as a Fortran string." alt="" coords="767,75,915,119"/>
+<area shape="poly" title=" " alt="" coords="681,94,754,97,749,97,681,100"/>
 </map>
 </div>
 
@@ -2301,15 +2361,20 @@ Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="namespacefitpack__curves__c_aa695bfe3a575c15d4a3c11dc99f7b5eb_cgraph.png" border="0" usemap="#anamespacefitpack__curves__c_aa695bfe3a575c15d4a3c11dc99f7b5eb_cgraph" alt=""/></div>
 <map name="anamespacefitpack__curves__c_aa695bfe3a575c15d4a3c11dc99f7b5eb_cgraph" id="anamespacefitpack__curves__c_aa695bfe3a575c15d4a3c11dc99f7b5eb_cgraph">
-<area shape="rect" title=" " alt="" coords="5,65,187,110"/>
-<area shape="rect" href="namespacefitpack__curves__c.html#a54753451dfa3ef65990124a5dfb764bd" title=" " alt="" coords="235,5,428,50"/>
-<area shape="poly" title=" " alt="" coords="185,62,229,53,224,55,187,67"/>
-<area shape="rect" href="namespacefitpack__curves__c.html#a5672efc8010449b3ba95ce451c23ec52" title=" " alt="" coords="476,65,694,110"/>
-<area shape="poly" title=" " alt="" coords="187,85,461,85,459,90,187,90"/>
-<area shape="rect" href="namespacefitpack__curves__c.html#a1a8832812044caa3d71494823d2d4d92" title=" " alt="" coords="236,125,426,170"/>
-<area shape="poly" title=" " alt="" coords="186,108,229,121,224,121,186,113"/>
-<area shape="poly" title=" " alt="" coords="428,48,476,61,470,61,428,53"/>
-<area shape="poly" title=" " alt="" coords="426,123,471,115,476,114,427,128"/>
+<area shape="rect" title=" " alt="" coords="5,63,187,108"/>
+<area shape="rect" href="namespacefitpack__curves__c.html#a54753451dfa3ef65990124a5dfb764bd" title=" " alt="" coords="235,98,428,142"/>
+<area shape="poly" title=" " alt="" coords="187,96,222,103,216,104,187,101"/>
+<area shape="rect" href="namespacefitpack__curves__c.html#a5672efc8010449b3ba95ce451c23ec52" title=" " alt="" coords="476,28,694,73"/>
+<area shape="poly" title=" " alt="" coords="130,60,178,34,234,13,300,4,367,4,431,11,491,24,486,25,430,16,366,10,300,9,235,19,180,39,133,65"/>
+<area shape="rect" href="namespacefitpack__fx__status.html#a18e0081cb8307059e79bb94ecfdcd68e" title="Copy the local status to the caller&#39;s optional out&#45;argument, or stop on error." alt="" coords="515,127,655,172"/>
+<area shape="poly" title=" " alt="" coords="132,106,180,132,235,152,304,163,373,167,440,165,497,162,502,162,440,170,373,172,303,169,234,157,178,137,131,111"/>
+<area shape="rect" href="namespacefitpack__curves__c.html#a1a8832812044caa3d71494823d2d4d92" title=" " alt="" coords="236,28,426,73"/>
+<area shape="poly" title=" " alt="" coords="187,69,223,66,218,68,188,75"/>
+<area shape="poly" title=" " alt="" coords="415,94,484,78,489,77,417,100"/>
+<area shape="poly" title=" " alt="" coords="428,129,503,140,497,140,428,134"/>
+<area shape="rect" href="namespacefitpack__fx__status.html#a6bf6369bff98ee7dd5b87215abd05f5d" title="Read a status message back as a Fortran string." alt="" coords="742,127,890,172"/>
+<area shape="poly" title=" " alt="" coords="656,147,729,149,724,149,656,152"/>
+<area shape="poly" title=" " alt="" coords="427,48,463,50,458,51,427,53"/>
 </map>
 </div>
 
@@ -2881,9 +2946,13 @@ Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="namespacefitpack__curves__c_a54753451dfa3ef65990124a5dfb764bd_cgraph.png" border="0" usemap="#anamespacefitpack__curves__c_a54753451dfa3ef65990124a5dfb764bd_cgraph" alt=""/></div>
 <map name="anamespacefitpack__curves__c_a54753451dfa3ef65990124a5dfb764bd_cgraph" id="anamespacefitpack__curves__c_a54753451dfa3ef65990124a5dfb764bd_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,199,50"/>
+<area shape="rect" title=" " alt="" coords="5,40,199,85"/>
 <area shape="rect" href="namespacefitpack__curves__c.html#a5672efc8010449b3ba95ce451c23ec52" title=" " alt="" coords="247,5,465,50"/>
-<area shape="poly" title=" " alt="" coords="199,25,234,27,228,28,199,30"/>
+<area shape="poly" title=" " alt="" coords="198,47,234,44,228,45,200,52"/>
+<area shape="rect" href="namespacefitpack__fx__status.html#a18e0081cb8307059e79bb94ecfdcd68e" title="Copy the local status to the caller&#39;s optional out&#45;argument, or stop on error." alt="" coords="286,75,426,119"/>
+<area shape="poly" title=" " alt="" coords="199,73,273,85,268,86,199,78"/>
+<area shape="rect" href="namespacefitpack__fx__status.html#a6bf6369bff98ee7dd5b87215abd05f5d" title="Read a status message back as a Fortran string." alt="" coords="513,75,660,119"/>
+<area shape="poly" title=" " alt="" coords="426,94,500,97,495,97,426,100"/>
 </map>
 </div>
 
@@ -3108,6 +3177,53 @@ Here is the call graph for this function:</div>
 
 </div>
 </div>
+<a id="a1635df996d896e1f94ff98148f8f0e37" name="a1635df996d896e1f94ff98148f8f0e37"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1635df996d896e1f94ff98148f8f0e37">&#9670;&#160;</a></span>fitpack_periodic_curve_c_interpolate_ends()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">integer(c_int32_t) function, public fitpack_curves_c::fitpack_periodic_curve_c_interpolate_ends </td>
+          <td>(</td>
+          <td class="paramtype">type(<a class="el" href="structfitpack__curves__c__types_1_1fitpack__periodic__curve__c.html">fitpack_periodic_curve_c</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer(c_int32_t), intent(in), optional</td>          <td class="paramname"><span class="paramname"><em>left</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer(c_int32_t), intent(in), optional</td>          <td class="paramname"><span class="paramname"><em>right</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(c_double), intent(in), optional</td>          <td class="paramname"><span class="paramname"><em>left_value</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(c_double), intent(in), optional</td>          <td class="paramname"><span class="paramname"><em>right_value</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="namespacefitpack__curves__c_a1635df996d896e1f94ff98148f8f0e37_cgraph.png" border="0" usemap="#anamespacefitpack__curves__c_a1635df996d896e1f94ff98148f8f0e37_cgraph" alt=""/></div>
+<map name="anamespacefitpack__curves__c_a1635df996d896e1f94ff98148f8f0e37_cgraph" id="anamespacefitpack__curves__c_a1635df996d896e1f94ff98148f8f0e37_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,259,74"/>
+<area shape="poly" title=" " alt="" coords="78,28,77,19,86,10,104,5,132,3,162,5,182,14,177,14,161,10,132,8,105,10,89,15,82,21,83,30"/>
+<area shape="rect" href="namespacefitpack__curves__c.html#a5672efc8010449b3ba95ce451c23ec52" title=" " alt="" coords="307,29,525,74"/>
+<area shape="poly" title=" " alt="" coords="259,49,293,52,288,52,259,54"/>
+</map>
+</div>
+
+</div>
+</div>
 <a id="a1a8eb8a5ed8229d5dd35ace2645d1af4" name="a1a8eb8a5ed8229d5dd35ace2645d1af4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1a8eb8a5ed8229d5dd35ace2645d1af4">&#9670;&#160;</a></span>fitpack_periodic_curve_c_is_same()</h2>
 
@@ -3196,11 +3312,16 @@ Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="namespacefitpack__curves__c_aaf28847715ebdc76b3c59df995770340_cgraph.png" border="0" usemap="#anamespacefitpack__curves__c_aaf28847715ebdc76b3c59df995770340_cgraph" alt=""/></div>
 <map name="anamespacefitpack__curves__c_aaf28847715ebdc76b3c59df995770340_cgraph" id="anamespacefitpack__curves__c_aaf28847715ebdc76b3c59df995770340_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,225,50"/>
-<area shape="rect" href="namespacefitpack__curves__c.html#a54753451dfa3ef65990124a5dfb764bd" title=" " alt="" coords="273,5,466,50"/>
-<area shape="poly" title=" " alt="" coords="225,25,260,28,254,28,225,30"/>
+<area shape="rect" title=" " alt="" coords="5,45,225,90"/>
+<area shape="rect" href="namespacefitpack__curves__c.html#a54753451dfa3ef65990124a5dfb764bd" title=" " alt="" coords="273,15,466,59"/>
+<area shape="poly" title=" " alt="" coords="225,52,260,50,255,51,226,57"/>
+<area shape="rect" href="namespacefitpack__fx__status.html#a18e0081cb8307059e79bb94ecfdcd68e" title="Copy the local status to the caller&#39;s optional out&#45;argument, or stop on error." alt="" coords="553,75,693,119"/>
+<area shape="poly" title=" " alt="" coords="225,71,538,90,537,95,225,77"/>
 <area shape="rect" href="namespacefitpack__curves__c.html#a5672efc8010449b3ba95ce451c23ec52" title=" " alt="" coords="514,5,732,50"/>
-<area shape="poly" title=" " alt="" coords="466,25,501,28,496,28,466,30"/>
+<area shape="poly" title=" " alt="" coords="466,31,501,32,496,33,467,36"/>
+<area shape="poly" title=" " alt="" coords="467,57,541,77,535,77,466,63"/>
+<area shape="rect" href="namespacefitpack__fx__status.html#a6bf6369bff98ee7dd5b87215abd05f5d" title="Read a status message back as a Fortran string." alt="" coords="780,75,928,119"/>
+<area shape="poly" title=" " alt="" coords="694,94,767,97,762,97,694,100"/>
 </map>
 </div>
 

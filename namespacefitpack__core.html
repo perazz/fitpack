@@ -184,6 +184,9 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memitem:ac65af4d46ed853e0bfe2274ea2660b0f" id="r_ac65af4d46ed853e0bfe2274ea2660b0f"><td class="memItemLeft" align="right" valign="top">pure subroutine, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac65af4d46ed853e0bfe2274ea2660b0f">curfit</a> (iopt, m, x, y, w, xb, xe, k, s, nest, n, t, c, fp, wrk, lwrk, iwrk, ier)</td></tr>
 <tr class="memdesc:ac65af4d46ed853e0bfe2274ea2660b0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Determine a smooth spline approximation of degree \( k \) to a set of data points.  <br /></td></tr>
 <tr class="separator:ac65af4d46ed853e0bfe2274ea2660b0f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac3fa9e2b509d743e412cc2473a38e694" id="r_ac3fa9e2b509d743e412cc2473a38e694"><td class="memItemLeft" align="right" valign="top">pure subroutine, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac3fa9e2b509d743e412cc2473a38e694">cubspl</a> (m, x, y, left, right, dleft, dright, nest, n, t, c, wrk, ier)</td></tr>
+<tr class="memdesc:ac3fa9e2b509d743e412cc2473a38e694"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interpolating cubic spline with one condition at each end.  <br /></td></tr>
+<tr class="separator:ac3fa9e2b509d743e412cc2473a38e694"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a47a39601be6f179193f5d0a7fa3ef571" id="r_a47a39601be6f179193f5d0a7fa3ef571"><td class="memItemLeft" align="right" valign="top">pure real(<a class="el" href="#ae6ce471487dec031d833fc0e5dfdb065">fp_real</a>) function, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a47a39601be6f179193f5d0a7fa3ef571">dblint</a> (dims, t, n, c, k, xb, xe)</td></tr>
 <tr class="memdesc:a47a39601be6f179193f5d0a7fa3ef571"><td class="mdescLeft">&#160;</td><td class="mdescRight">Integral of a tensor-product spline over an axis-aligned box (any dimension).  <br /></td></tr>
 <tr class="separator:a47a39601be6f179193f5d0a7fa3ef571"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -582,6 +585,12 @@ Variables</h2></td></tr>
 <tr class="separator:a90b449513694a8a6e8dd2e0893e9c044"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa89341217e078cc2593242b8a4184ff6" id="r_aa89341217e078cc2593242b8a4184ff6"><td class="memItemLeft" align="right" valign="top">integer(<a class="el" href="#ab2b42bf8ab592eaa2ea37a333fd10f54">fp_flag</a>), parameter, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa89341217e078cc2593242b8a4184ff6">outside_nearest_bnd</a> = 3</td></tr>
 <tr class="separator:aa89341217e078cc2593242b8a4184ff6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa81666a2aa7a6d434146c23a6c317ff7" id="r_aa81666a2aa7a6d434146c23a6c317ff7"><td class="memItemLeft" align="right" valign="top">integer(<a class="el" href="#ab2b42bf8ab592eaa2ea37a333fd10f54">fp_flag</a>), parameter, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa81666a2aa7a6d434146c23a6c317ff7">end_not_a_knot</a> = 0</td></tr>
+<tr class="separator:aa81666a2aa7a6d434146c23a6c317ff7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adfe7821ffafd718356ee8c183c5caba8" id="r_adfe7821ffafd718356ee8c183c5caba8"><td class="memItemLeft" align="right" valign="top">integer(<a class="el" href="#ab2b42bf8ab592eaa2ea37a333fd10f54">fp_flag</a>), parameter, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adfe7821ffafd718356ee8c183c5caba8">end_first_derivative</a> = 1</td></tr>
+<tr class="separator:adfe7821ffafd718356ee8c183c5caba8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aba7c7e3d5f9dca04bedf05cab4a6e608" id="r_aba7c7e3d5f9dca04bedf05cab4a6e608"><td class="memItemLeft" align="right" valign="top">integer(<a class="el" href="#ab2b42bf8ab592eaa2ea37a333fd10f54">fp_flag</a>), parameter, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aba7c7e3d5f9dca04bedf05cab4a6e608">end_second_derivative</a> = 2</td></tr>
+<tr class="separator:aba7c7e3d5f9dca04bedf05cab4a6e608"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aeaae5211a1438087b7d98f9648255e63" id="r_aeaae5211a1438087b7d98f9648255e63"><td class="memItemLeft" align="right" valign="top">integer(<a class="el" href="#ab2b42bf8ab592eaa2ea37a333fd10f54">fp_flag</a>), parameter, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeaae5211a1438087b7d98f9648255e63">iopt_new_leastsquares</a> = -1</td></tr>
 <tr class="separator:aeaae5211a1438087b7d98f9648255e63"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9aeb0ab003e1195670a39f28dd36e5d4" id="r_a9aeb0ab003e1195670a39f28dd36e5d4"><td class="memItemLeft" align="right" valign="top">integer(<a class="el" href="#ab2b42bf8ab592eaa2ea37a333fd10f54">fp_flag</a>), parameter, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9aeb0ab003e1195670a39f28dd36e5d4">iopt_new_smoothing</a> = 0</td></tr>
@@ -1719,6 +1728,150 @@ Here is the call graph for this function:</div>
 <area shape="poly" title=" " alt="" coords="157,44,192,41,187,43,158,49"/>
 <area shape="rect" href="namespacefitpack__core.html#ab6b368d82e72f0bde7c8a9cc60eb76f2" title="Evaluate all derivatives of a spline at a single point." alt="" coords="208,74,358,102"/>
 <area shape="poly" title=" " alt="" coords="157,67,196,74,190,75,157,72"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ac3fa9e2b509d743e412cc2473a38e694" name="ac3fa9e2b509d743e412cc2473a38e694"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac3fa9e2b509d743e412cc2473a38e694">&#9670;&#160;</a></span>cubspl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">pure subroutine, public fitpack_core::cubspl </td>
+          <td>(</td>
+          <td class="paramtype">integer(<a class="el" href="#a813df3760ab07292679bf3d7384ddcb7">fp_size</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>m</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="#ae6ce471487dec031d833fc0e5dfdb065">fp_real</a>), dimension(m), intent(in)</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="#ae6ce471487dec031d833fc0e5dfdb065">fp_real</a>), dimension(m), intent(in)</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer(<a class="el" href="#ab2b42bf8ab592eaa2ea37a333fd10f54">fp_flag</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>left</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer(<a class="el" href="#ab2b42bf8ab592eaa2ea37a333fd10f54">fp_flag</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>right</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="#ae6ce471487dec031d833fc0e5dfdb065">fp_real</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>dleft</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="#ae6ce471487dec031d833fc0e5dfdb065">fp_real</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>dright</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer(<a class="el" href="#a813df3760ab07292679bf3d7384ddcb7">fp_size</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>nest</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer(<a class="el" href="#a813df3760ab07292679bf3d7384ddcb7">fp_size</a>), intent(out)</td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="#ae6ce471487dec031d833fc0e5dfdb065">fp_real</a>), dimension(nest), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>t</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="#ae6ce471487dec031d833fc0e5dfdb065">fp_real</a>), dimension(nest), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>c</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="#ae6ce471487dec031d833fc0e5dfdb065">fp_real</a>), dimension(m+2,4), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>wrk</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer(<a class="el" href="#ab2b42bf8ab592eaa2ea37a333fd10f54">fp_flag</a>), intent(out)</td>          <td class="paramname"><span class="paramname"><em>ier</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Interpolating cubic spline with one condition at each end. </p>
+<p>Determines the cubic spline \( s(x) \) on \( [x_1, x_m] \) with \( s(x_i) = y_i \) and, at each end, one of the conditions:</p>
+<ul>
+<li><code>END_NOT_A_KNOT</code>: \( s&#39;&#39;&#39; \) is continuous at the data point next to the end.</li>
+<li><code>END_FIRST_DERIVATIVE</code>: \( s&#39; \) has a given value at the end.</li>
+<li><code>END_SECOND_DERIVATIVE</code>: \( s&#39;&#39; \) has a given value at the end (0: natural spline).</li>
+</ul>
+<p>These are the conditions of <code>cubspl</code> in de Boor's PPPACK. The spline is computed in its B-spline representation. The interior knots are the interior data points, without the point next to a not-a-knot end. The coefficients solve one banded system with a row per data point, and a row per given derivative: with \( h_1 = t_5-t_4 \) and \( h_2 = t_6-t_4 \), the rows at the left end are    </p><p class="formulaDsp">
+\[             c_2 - c_1 = \frac{h_1}{3}\,s&#39;(x_1), \qquad
+             c_1 - \left(1+\frac{h_1}{h_2}\right) c_2 + \frac{h_1}{h_2}\,c_3 = \frac{h_1^2}{6}\,s&#39;&#39;(x_1)
+\]
+</p>
+<p>Fewer than 4 data and given derivatives do not determine a cubic. The spline is then the parabola (3 of them) or the straight line (2 of them) that satisfies them.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">m</td><td>Number of data points, \( m \ge 2 \). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>Abscissae \( x_1 &lt; x_2 &lt; \cdots &lt; x_m \). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">y</td><td>Ordinates \( y_1, y_2, \ldots, y_m \). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">left</td><td>Condition at \( x_1 \), one of the <code>END_*</code> flags. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">right</td><td>Condition at \( x_m \), one of the <code>END_*</code> flags. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">dleft</td><td>Derivative at \( x_1 \). Not used at a not-a-knot end. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">dright</td><td>Derivative at \( x_m \). Not used at a not-a-knot end. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">nest</td><td>Dimension of <code>t</code> and <code>c</code>; <code>nest=max(8,m+6)</code> always suffices. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">n</td><td>Total number of knots; 0 on error. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">t</td><td>Knot positions (length <code>nest</code>). On exit: <code>t(1:n)</code>. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">c</td><td>B-spline coefficients (length <code>nest</code>). On exit: <code>c(1:n-4)</code>. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">wrk</td><td>Real workspace, length \( \ge 4(m+2) \). </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">ier</td><td>Error flag:<ul>
+<li><code>-1</code>: normal return.</li>
+<li><code>1</code>: <code>nest</code> too small.</li>
+<li><code>10</code>: invalid input data.</li>
+</ul>
+</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section see"><dt>See also</dt><dd>de Boor, A Practical Guide to Splines, Ch. IV (end conditions); <a class="el" href="#ac65af4d46ed853e0bfe2274ea2660b0f" title="Determine a smooth spline approximation of degree  to a set of data points.">curfit</a> </dd></dl>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="namespacefitpack__core_ac3fa9e2b509d743e412cc2473a38e694_cgraph.png" border="0" usemap="#anamespacefitpack__core_ac3fa9e2b509d743e412cc2473a38e694_cgraph" alt=""/></div>
+<map name="anamespacefitpack__core_ac3fa9e2b509d743e412cc2473a38e694_cgraph" id="anamespacefitpack__core_ac3fa9e2b509d743e412cc2473a38e694_cgraph">
+<area shape="rect" title="Interpolating cubic spline with one condition at each end." alt="" coords="5,125,156,153"/>
+<area shape="rect" href="fitpack__core_8_f90.html#a81703b7f1d1774c5f23f873c29c587a4" title="Row of a derivative at the left end, scaled to coefficients of order one." alt="" coords="265,5,341,33"/>
+<area shape="poly" title=" " alt="" coords="94,123,140,83,170,61,203,42,251,27,247,30,205,47,173,65,143,87,98,127"/>
+<area shape="rect" href="namespacefitpack__core.html#ab8705afed0d461ae20bf35a10b0579f5" title="Find knot interval index l such that t(l) &lt;= x &lt; t(l+1). Uses hybrid search: linear for small ranges,..." alt="" coords="224,57,382,102"/>
+<area shape="poly" title=" " alt="" coords="133,122,211,103,207,106,136,127"/>
+<area shape="rect" href="namespacefitpack__core.html#ab4ec4c90b00749bb021a6ec2f3433781" title="Rotate an observation row into the upper triangular band matrix." alt="" coords="204,125,402,153"/>
+<area shape="poly" title=" " alt="" coords="155,137,190,138,185,140,157,142"/>
+<area shape="rect" href="namespacefitpack__core.html#ae590b9ba81851ee9d9c76e1fe127c0d1" title="Solve an upper triangular banded system by back&#45;substitution." alt="" coords="460,177,612,205"/>
+<area shape="poly" title=" " alt="" coords="143,151,204,162,330,176,447,186,442,187,329,181,203,167,144,156"/>
+<area shape="rect" href="namespacefitpack__core.html#ac5fb8acceffae7a31a838c1d7ff97d31" title="Evaluate the non&#45;zero B&#45;splines at a given point." alt="" coords="229,240,377,268"/>
+<area shape="poly" title=" " alt="" coords="105,151,205,207,256,233,250,233,202,212,104,156"/>
+<area shape="rect" href="namespacefitpack__core.html#a44e0185b61cf87f55a1a6ffb9f10fb98" title="Test whether two reals are equal within machine precision." alt="" coords="670,177,815,205"/>
+<area shape="poly" title=" " alt="" coords="378,122,401,112,415,99,423,85,432,71,449,59,496,42,536,36,576,42,623,59,657,80,686,107,728,165,723,163,682,111,654,84,621,64,575,47,536,41,497,47,451,64,436,75,428,88,419,102,403,116,380,127"/>
+<area shape="rect" href="namespacefitpack__core.html#aee86d7e7c8bbb38a98dd2dff92861293" title="Compute parameters of a Givens plane rotation." alt="" coords="462,73,610,101"/>
+<area shape="poly" title=" " alt="" coords="368,122,458,104,453,106,369,127"/>
+<area shape="rect" href="namespacefitpack__core.html#a3804afa034c5c78f99a71f867d53de7c" title="Apply a Givens plane rotation to two scalars." alt="" coords="462,125,610,153"/>
+<area shape="poly" title=" " alt="" coords="402,137,450,139,445,140,403,142"/>
+<area shape="poly" title=" " alt="" coords="707,176,701,168,706,159,720,153,743,151,767,153,781,162,776,162,765,158,742,156,721,158,709,163,707,168,712,178"/>
+<area shape="poly" title=" " alt="" coords="613,189,658,191,652,191,613,194"/>
+<area shape="rect" href="namespacefitpack__core.html#a2509dd629f972935555488cd2db1bff2" title="Test whether two reals differ beyond machine precision." alt="" coords="450,253,622,281"/>
+<area shape="poly" title=" " alt="" coords="377,255,437,261,432,261,377,261"/>
+<area shape="poly" title=" " alt="" coords="576,250,686,211,691,210,577,255"/>
+<area shape="poly" title=" " alt="" coords="501,252,495,244,499,235,513,229,536,227,561,229,575,238,570,238,559,234,536,232,515,234,503,239,500,244,505,254"/>
 </map>
 </div>
 
@@ -17242,6 +17395,48 @@ Here is the call graph for this function:</div>
       <table class="memname">
         <tr>
           <td class="memname">integer(<a class="el" href="#a813df3760ab07292679bf3d7384ddcb7">fp_size</a>), parameter, public fitpack_core::degree_5 = 5</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="adfe7821ffafd718356ee8c183c5caba8" name="adfe7821ffafd718356ee8c183c5caba8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adfe7821ffafd718356ee8c183c5caba8">&#9670;&#160;</a></span>end_first_derivative</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">integer(<a class="el" href="#ab2b42bf8ab592eaa2ea37a333fd10f54">fp_flag</a>), parameter, public fitpack_core::end_first_derivative = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa81666a2aa7a6d434146c23a6c317ff7" name="aa81666a2aa7a6d434146c23a6c317ff7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa81666a2aa7a6d434146c23a6c317ff7">&#9670;&#160;</a></span>end_not_a_knot</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">integer(<a class="el" href="#ab2b42bf8ab592eaa2ea37a333fd10f54">fp_flag</a>), parameter, public fitpack_core::end_not_a_knot = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aba7c7e3d5f9dca04bedf05cab4a6e608" name="aba7c7e3d5f9dca04bedf05cab4a6e608"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba7c7e3d5f9dca04bedf05cab4a6e608">&#9670;&#160;</a></span>end_second_derivative</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">integer(<a class="el" href="#ab2b42bf8ab592eaa2ea37a333fd10f54">fp_flag</a>), parameter, public fitpack_core::end_second_derivative = 2</td>
         </tr>
       </table>
 </div><div class="memdoc">

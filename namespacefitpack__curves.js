@@ -21,6 +21,7 @@ var namespacefitpack__curves =
     [ "fourier_coefficients", "namespacefitpack__curves.html#a8547123979b6f1542dd27c80173c6fd1", null ],
     [ "grow_knot_storage", "namespacefitpack__curves.html#a0b26792808063c7ee78d2666d04e690b", null ],
     [ "integral", "namespacefitpack__curves.html#a907da13d1bdf6c330e21ca96c4b1b7b0", null ],
+    [ "interpolate_ends", "namespacefitpack__curves.html#a10edc6e7b69dfd31a18e39efa699ecd9", null ],
     [ "interpolating_curve", "namespacefitpack__curves.html#a6aaf1708839635bd3a9d692dd9c3cde4", null ],
     [ "new_fit", "namespacefitpack__curves.html#ab9238428a925c15fff13da1cbfe3089b", null ],
     [ "new_from_points", "namespacefitpack__curves.html#a66a6d351e3d9165fdcf83b726947c5e9", null ],

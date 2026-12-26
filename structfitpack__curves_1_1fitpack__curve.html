@@ -163,6 +163,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a1d554a2d443d5fa50669b549eb8873a6" id="r_a1d554a2d443d5fa50669b549eb8873a6"><td class="memItemLeft" align="right" valign="top">procedure&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1d554a2d443d5fa50669b549eb8873a6">interpolate</a> (this, <a class="el" href="#a03d0f2b1596577c156de28b8a34b6339">order</a>, reset_knots)</td></tr>
 <tr class="memdesc:a1d554a2d443d5fa50669b549eb8873a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fit an interpolating spline ( \( s = 0 \)) through the data points.  <br /></td></tr>
 <tr class="separator:a1d554a2d443d5fa50669b549eb8873a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a674f857742f051a827e883f04b194350" id="r_a674f857742f051a827e883f04b194350"><td class="memItemLeft" align="right" valign="top">procedure&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a674f857742f051a827e883f04b194350">interpolate_ends</a> (this, left, right, left_value, right_value)</td></tr>
+<tr class="memdesc:a674f857742f051a827e883f04b194350"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interpolate the data points with a cubic spline that satisfies a condition at each end.  <br /></td></tr>
+<tr class="separator:a674f857742f051a827e883f04b194350"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a70130ea325c5433afb81b230111a2e59" id="r_a70130ea325c5433afb81b230111a2e59"><td class="memItemLeft" align="right" valign="top">procedure&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a70130ea325c5433afb81b230111a2e59">least_squares</a> (this, <a class="el" href="structfitpack__fitters_1_1fitpack__fitter.html#a2ef622360564515e14a40a24a1896163">smoothing</a>, reset_knots)</td></tr>
 <tr class="memdesc:a70130ea325c5433afb81b230111a2e59"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fit a least-squares spline with fixed knots.  <br /></td></tr>
 <tr class="separator:a70130ea325c5433afb81b230111a2e59"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -1409,6 +1412,57 @@ Here is the call graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Fit an interpolating spline ( \( s = 0 \)) through the data points. </p>
+
+</div>
+</div>
+<a id="a674f857742f051a827e883f04b194350" name="a674f857742f051a827e883f04b194350"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a674f857742f051a827e883f04b194350">&#9670;&#160;</a></span>interpolate_ends()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">procedure fitpack_curves::fitpack_curve::interpolate_ends </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structfitpack__curves_1_1fitpack__curve.html">fitpack_curve</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer(<a class="el" href="namespacefitpack__core.html#ab2b42bf8ab592eaa2ea37a333fd10f54">fp_flag</a>), intent(in), optional</td>          <td class="paramname"><span class="paramname"><em>left</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer(<a class="el" href="namespacefitpack__core.html#ab2b42bf8ab592eaa2ea37a333fd10f54">fp_flag</a>), intent(in), optional</td>          <td class="paramname"><span class="paramname"><em>right</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacefitpack__core.html#ae6ce471487dec031d833fc0e5dfdb065">fp_real</a>), intent(in), optional</td>          <td class="paramname"><span class="paramname"><em>left_value</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacefitpack__core.html#ae6ce471487dec031d833fc0e5dfdb065">fp_real</a>), intent(in), optional</td>          <td class="paramname"><span class="paramname"><em>right_value</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Interpolate the data points with a cubic spline that satisfies a condition at each end. </p>
+<p>Each end is not-a-knot (<code>END_NOT_A_KNOT</code>, as in <code>interpolate</code>), or it has a given first (<code>END_FIRST_DERIVATIVE</code>) or second (<code>END_SECOND_DERIVATIVE</code>) derivative. The weights are not used. After an error of the data or of a condition, the curve has no spline.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">this</td><td>The curve; its data points come from <code>new_points</code>. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">left</td><td>Condition at the first point. Default: <code>END_NOT_A_KNOT</code>. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">right</td><td>Condition at the last point. Default: <code>END_NOT_A_KNOT</code>. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">left_value</td><td>Derivative at the first point. Default: 0. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">right_value</td><td>Derivative at the last point. Default: 0. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Error flag: <code>FITPACK_INTERPOLATING_OK</code>, or <code>FITPACK_INPUT_ERROR</code> for fewer than 2 points, repeated abscissae, or an unknown condition. Also for a periodic curve, which has no ends, and for a convex curve, whose constraints this spline does not satisfy: these two do not change.</dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="namespacefitpack__core.html#ac3fa9e2b509d743e412cc2473a38e694" title="Interpolating cubic spline with one condition at each end.">cubspl</a> </dd></dl>
 
 </div>
 </div>

@@ -1,7 +1,12 @@
 <map id="fitpack_curves_c::fitpack_periodic_curve_c_associate" name="fitpack_curves_c::fitpack_periodic_curve_c_associate">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,212,50"/>
-<area shape="rect" id="Node000002" href="$namespacefitpack__curves__c.html#a54753451dfa3ef65990124a5dfb764bd" title=" " alt="" coords="260,5,453,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="212,25,247,27,242,28,212,30"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,45,212,90"/>
+<area shape="rect" id="Node000002" href="$namespacefitpack__curves__c.html#a54753451dfa3ef65990124a5dfb764bd" title=" " alt="" coords="260,15,453,59"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="212,52,247,50,242,51,213,58"/>
+<area shape="rect" id="Node000004" href="$namespacefitpack__fx__status.html#a18e0081cb8307059e79bb94ecfdcd68e" title="Copy the local status to the caller&#39;s optional out&#45;argument, or stop on error." alt="" coords="540,75,680,119"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="212,71,525,90,524,95,212,76"/>
 <area shape="rect" id="Node000003" href="$namespacefitpack__curves__c.html#a5672efc8010449b3ba95ce451c23ec52" title=" " alt="" coords="501,5,719,50"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="453,25,488,28,483,28,453,30"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="453,31,488,32,483,33,454,36"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="454,57,528,77,522,77,453,63"/>
+<area shape="rect" id="Node000005" href="$namespacefitpack__fx__status.html#a6bf6369bff98ee7dd5b87215abd05f5d" title="Read a status message back as a Fortran string." alt="" coords="767,75,915,119"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="681,94,754,97,749,97,681,100"/>
 </map>

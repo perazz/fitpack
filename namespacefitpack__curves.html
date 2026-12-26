@@ -159,6 +159,9 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memitem:a6aaf1708839635bd3a9d692dd9c3cde4" id="r_a6aaf1708839635bd3a9d692dd9c3cde4"><td class="memItemLeft" align="right" valign="top">integer(<a class="el" href="namespacefitpack__core.html#ab2b42bf8ab592eaa2ea37a333fd10f54">fp_flag</a>) function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6aaf1708839635bd3a9d692dd9c3cde4">interpolating_curve</a> (this, order, reset_knots)</td></tr>
 <tr class="memdesc:a6aaf1708839635bd3a9d692dd9c3cde4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fit an interpolating spline ( \( s = 0 \)) through the data points.  <br /></td></tr>
 <tr class="separator:a6aaf1708839635bd3a9d692dd9c3cde4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a10edc6e7b69dfd31a18e39efa699ecd9" id="r_a10edc6e7b69dfd31a18e39efa699ecd9"><td class="memItemLeft" align="right" valign="top">integer(<a class="el" href="namespacefitpack__core.html#ab2b42bf8ab592eaa2ea37a333fd10f54">fp_flag</a>) function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a10edc6e7b69dfd31a18e39efa699ecd9">interpolate_ends</a> (this, left, right, left_value, right_value)</td></tr>
+<tr class="memdesc:a10edc6e7b69dfd31a18e39efa699ecd9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interpolate the data points with a cubic spline that satisfies a condition at each end.  <br /></td></tr>
+<tr class="separator:a10edc6e7b69dfd31a18e39efa699ecd9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a21c5b5409e2b402cee4be0a039c247bc" id="r_a21c5b5409e2b402cee4be0a039c247bc"><td class="memItemLeft" align="right" valign="top">integer(<a class="el" href="namespacefitpack__core.html#ab2b42bf8ab592eaa2ea37a333fd10f54">fp_flag</a>) function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a21c5b5409e2b402cee4be0a039c247bc">curve_fit_least_squares</a> (this, smoothing, reset_knots)</td></tr>
 <tr class="memdesc:a21c5b5409e2b402cee4be0a039c247bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fit a least-squares spline with fixed knots.  <br /></td></tr>
 <tr class="separator:a21c5b5409e2b402cee4be0a039c247bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -178,7 +181,7 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memdesc:a6b8995b3b8d6a21d541a77388c4e3917"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluate the k-th derivative at a single point (with optional error flag).  <br /></td></tr>
 <tr class="separator:a6b8995b3b8d6a21d541a77388c4e3917"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a907da13d1bdf6c330e21ca96c4b1b7b0" id="r_a907da13d1bdf6c330e21ca96c4b1b7b0"><td class="memItemLeft" align="right" valign="top">real(<a class="el" href="namespacefitpack__core.html#ae6ce471487dec031d833fc0e5dfdb065">fp_real</a>) function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a907da13d1bdf6c330e21ca96c4b1b7b0">integral</a> (this, from, to)</td></tr>
-<tr class="memdesc:a907da13d1bdf6c330e21ca96c4b1b7b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the definite integral \( \int_a^b s(x)\,dx \) via splint.  <br /></td></tr>
+<tr class="memdesc:a907da13d1bdf6c330e21ca96c4b1b7b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the definite integral \( \int_a^b s(x)\,dx \) via splint (NaN without a spline).  <br /></td></tr>
 <tr class="separator:a907da13d1bdf6c330e21ca96c4b1b7b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8547123979b6f1542dd27c80173c6fd1" id="r_a8547123979b6f1542dd27c80173c6fd1"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8547123979b6f1542dd27c80173c6fd1">fourier_coefficients</a> (this, alpha, a, b, ierr)</td></tr>
 <tr class="memdesc:a8547123979b6f1542dd27c80173c6fd1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute Fourier sine and cosine coefficients of the spline.  <br /></td></tr>
@@ -1016,16 +1019,75 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Compute the definite integral \( \int_a^b s(x)\,dx \) via splint. </p>
+<p>Compute the definite integral \( \int_a^b s(x)\,dx \) via splint (NaN without a spline). </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="namespacefitpack__curves_a907da13d1bdf6c330e21ca96c4b1b7b0_cgraph.png" border="0" usemap="#anamespacefitpack__curves_a907da13d1bdf6c330e21ca96c4b1b7b0_cgraph" alt=""/></div>
 <map name="anamespacefitpack__curves_a907da13d1bdf6c330e21ca96c4b1b7b0_cgraph" id="anamespacefitpack__curves_a907da13d1bdf6c330e21ca96c4b1b7b0_cgraph">
-<area shape="rect" title="Compute the definite integral &#160;via splint." alt="" coords="5,29,179,57"/>
+<area shape="rect" title="Compute the definite integral &#160;via splint (NaN without a spline)." alt="" coords="5,29,179,57"/>
 <area shape="poly" title=" " alt="" coords="61,28,57,20,61,11,73,5,92,3,113,5,125,14,120,14,111,10,92,8,74,10,65,15,62,20,67,29"/>
 </map>
 </div>
+
+</div>
+</div>
+<a id="a10edc6e7b69dfd31a18e39efa699ecd9" name="a10edc6e7b69dfd31a18e39efa699ecd9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a10edc6e7b69dfd31a18e39efa699ecd9">&#9670;&#160;</a></span>interpolate_ends()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">integer(<a class="el" href="namespacefitpack__core.html#ab2b42bf8ab592eaa2ea37a333fd10f54">fp_flag</a>) function fitpack_curves::interpolate_ends </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structfitpack__curves_1_1fitpack__curve.html">fitpack_curve</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer(<a class="el" href="namespacefitpack__core.html#ab2b42bf8ab592eaa2ea37a333fd10f54">fp_flag</a>), intent(in), optional</td>          <td class="paramname"><span class="paramname"><em>left</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer(<a class="el" href="namespacefitpack__core.html#ab2b42bf8ab592eaa2ea37a333fd10f54">fp_flag</a>), intent(in), optional</td>          <td class="paramname"><span class="paramname"><em>right</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacefitpack__core.html#ae6ce471487dec031d833fc0e5dfdb065">fp_real</a>), intent(in), optional</td>          <td class="paramname"><span class="paramname"><em>left_value</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacefitpack__core.html#ae6ce471487dec031d833fc0e5dfdb065">fp_real</a>), intent(in), optional</td>          <td class="paramname"><span class="paramname"><em>right_value</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Interpolate the data points with a cubic spline that satisfies a condition at each end. </p>
+<p>Each end is not-a-knot (<code>END_NOT_A_KNOT</code>, as in <code>interpolate</code>), or it has a given first (<code>END_FIRST_DERIVATIVE</code>) or second (<code>END_SECOND_DERIVATIVE</code>) derivative. The weights are not used. After an error of the data or of a condition, the curve has no spline.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">this</td><td>The curve; its data points come from <code>new_points</code>. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">left</td><td>Condition at the first point. Default: <code>END_NOT_A_KNOT</code>. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">right</td><td>Condition at the last point. Default: <code>END_NOT_A_KNOT</code>. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">left_value</td><td>Derivative at the first point. Default: 0. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">right_value</td><td>Derivative at the last point. Default: 0. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Error flag: <code>FITPACK_INTERPOLATING_OK</code>, or <code>FITPACK_INPUT_ERROR</code> for fewer than 2 points, repeated abscissae, or an unknown condition. Also for a periodic curve, which has no ends, and for a convex curve, whose constraints this spline does not satisfy: these two do not change.</dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="namespacefitpack__core.html#ac3fa9e2b509d743e412cc2473a38e694" title="Interpolating cubic spline with one condition at each end.">cubspl</a> </dd></dl>
 
 </div>
 </div>

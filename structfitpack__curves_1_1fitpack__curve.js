@@ -28,6 +28,7 @@ var structfitpack__curves_1_1fitpack__curve =
     [ "insert_knot", "structfitpack__curves_1_1fitpack__curve.html#abf4fdd3063be4a628762a14a59141d73", null ],
     [ "integral", "structfitpack__curves_1_1fitpack__curve.html#a8c1ac9d541bce3498510b43fd6dba6ac", null ],
     [ "interpolate", "structfitpack__curves_1_1fitpack__curve.html#a1d554a2d443d5fa50669b549eb8873a6", null ],
+    [ "interpolate_ends", "structfitpack__curves_1_1fitpack__curve.html#a674f857742f051a827e883f04b194350", null ],
     [ "least_squares", "structfitpack__curves_1_1fitpack__curve.html#a70130ea325c5433afb81b230111a2e59", null ],
     [ "new_fit", "structfitpack__curves_1_1fitpack__curve.html#a4abb623b94b599e30c29cf576d5e6cec", null ],
     [ "new_from_points", "structfitpack__curves_1_1fitpack__curve.html#a78e13992ec8ec1195b7fbdbf3b90d065", null ],

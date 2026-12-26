@@ -1,0 +1,7 @@
+<map id="fpCurve::interpolate_ends" name="fpCurve::interpolate_ends">
+<area shape="rect" id="Node000001" title="Interpolating cubic with a condition at each end (one of the END_* flags), and the value of the deriv..." alt="" coords="5,5,195,33"/>
+<area shape="rect" id="Node000002" href="$classfp_curve.html#a6af94901320adbc606c48eef092584e2" title=" " alt="" coords="243,5,432,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="195,17,230,19,224,19,195,22"/>
+<area shape="rect" id="Node000003" href="$classfp_fitter.html#a7b0d94b1de2ff002624656ef4fb8d8c0" title=" " alt="" coords="480,5,571,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="433,17,467,19,462,19,433,22"/>
+</map>

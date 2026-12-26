@@ -48,6 +48,8 @@ var classfp_curve =
     [ "integral", "classfp_curve.html#a08b13d3b003652efaada2d501fcb3edf", null ],
     [ "interpolate", "classfp_curve.html#a9126ff83ea52ab58791f919cb05efab8", null ],
     [ "interpolate", "classfp_curve.html#a7f4aa1232ebbef1a36004fed4c791de2", null ],
+    [ "interpolate_ends", "classfp_curve.html#a83b727d2c118c4e7b279b0e51a56aaf7", null ],
+    [ "interpolate_ends", "classfp_curve.html#a6af94901320adbc606c48eef092584e2", null ],
     [ "is_allocated", "classfp_curve.html#ac04d9026eedf6e2a50c5b04e88dac775", null ],
     [ "is_pointer", "classfp_curve.html#a5a87c449b0d41bd85d08a68bdf6805ce", null ],
     [ "knots", "classfp_curve.html#a254ca2681f2dffd4e38e7db4c5f5ea35", null ],

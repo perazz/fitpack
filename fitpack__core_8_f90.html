@@ -190,6 +190,12 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memitem:ac65af4d46ed853e0bfe2274ea2660b0f" id="r_ac65af4d46ed853e0bfe2274ea2660b0f"><td class="memItemLeft" align="right" valign="top">pure subroutine, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacefitpack__core.html#ac65af4d46ed853e0bfe2274ea2660b0f">fitpack_core::curfit</a> (iopt, m, x, y, w, xb, xe, k, s, nest, n, t, c, fp, wrk, lwrk, iwrk, ier)</td></tr>
 <tr class="memdesc:ac65af4d46ed853e0bfe2274ea2660b0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Determine a smooth spline approximation of degree \( k \) to a set of data points.  <br /></td></tr>
 <tr class="separator:ac65af4d46ed853e0bfe2274ea2660b0f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac3fa9e2b509d743e412cc2473a38e694" id="r_ac3fa9e2b509d743e412cc2473a38e694"><td class="memItemLeft" align="right" valign="top">pure subroutine, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacefitpack__core.html#ac3fa9e2b509d743e412cc2473a38e694">fitpack_core::cubspl</a> (m, x, y, left, right, dleft, dright, nest, n, t, c, wrk, ier)</td></tr>
+<tr class="memdesc:ac3fa9e2b509d743e412cc2473a38e694"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interpolating cubic spline with one condition at each end.  <br /></td></tr>
+<tr class="separator:ac3fa9e2b509d743e412cc2473a38e694"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a81703b7f1d1774c5f23f873c29c587a4" id="r_a81703b7f1d1774c5f23f873c29c587a4"><td class="memItemLeft" align="right" valign="top">pure subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a81703b7f1d1774c5f23f873c29c587a4">end_row</a> (condition, derivative, h1, h2, row, rhs)</td></tr>
+<tr class="memdesc:a81703b7f1d1774c5f23f873c29c587a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Row of a derivative at the left end, scaled to coefficients of order one.  <br /></td></tr>
+<tr class="separator:a81703b7f1d1774c5f23f873c29c587a4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a47a39601be6f179193f5d0a7fa3ef571" id="r_a47a39601be6f179193f5d0a7fa3ef571"><td class="memItemLeft" align="right" valign="top">pure real(<a class="el" href="namespacefitpack__core.html#ae6ce471487dec031d833fc0e5dfdb065">fp_real</a>) function, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacefitpack__core.html#a47a39601be6f179193f5d0a7fa3ef571">fitpack_core::dblint</a> (dims, t, n, c, k, xb, xe)</td></tr>
 <tr class="memdesc:a47a39601be6f179193f5d0a7fa3ef571"><td class="mdescLeft">&#160;</td><td class="mdescRight">Integral of a tensor-product spline over an axis-aligned box (any dimension).  <br /></td></tr>
 <tr class="separator:a47a39601be6f179193f5d0a7fa3ef571"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -593,6 +599,12 @@ Variables</h2></td></tr>
 <tr class="separator:a90b449513694a8a6e8dd2e0893e9c044"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa89341217e078cc2593242b8a4184ff6" id="r_aa89341217e078cc2593242b8a4184ff6"><td class="memItemLeft" align="right" valign="top">integer(<a class="el" href="namespacefitpack__core.html#ab2b42bf8ab592eaa2ea37a333fd10f54">fp_flag</a>), parameter, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacefitpack__core.html#aa89341217e078cc2593242b8a4184ff6">fitpack_core::outside_nearest_bnd</a> = 3</td></tr>
 <tr class="separator:aa89341217e078cc2593242b8a4184ff6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa81666a2aa7a6d434146c23a6c317ff7" id="r_aa81666a2aa7a6d434146c23a6c317ff7"><td class="memItemLeft" align="right" valign="top">integer(<a class="el" href="namespacefitpack__core.html#ab2b42bf8ab592eaa2ea37a333fd10f54">fp_flag</a>), parameter, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacefitpack__core.html#aa81666a2aa7a6d434146c23a6c317ff7">fitpack_core::end_not_a_knot</a> = 0</td></tr>
+<tr class="separator:aa81666a2aa7a6d434146c23a6c317ff7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adfe7821ffafd718356ee8c183c5caba8" id="r_adfe7821ffafd718356ee8c183c5caba8"><td class="memItemLeft" align="right" valign="top">integer(<a class="el" href="namespacefitpack__core.html#ab2b42bf8ab592eaa2ea37a333fd10f54">fp_flag</a>), parameter, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacefitpack__core.html#adfe7821ffafd718356ee8c183c5caba8">fitpack_core::end_first_derivative</a> = 1</td></tr>
+<tr class="separator:adfe7821ffafd718356ee8c183c5caba8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aba7c7e3d5f9dca04bedf05cab4a6e608" id="r_aba7c7e3d5f9dca04bedf05cab4a6e608"><td class="memItemLeft" align="right" valign="top">integer(<a class="el" href="namespacefitpack__core.html#ab2b42bf8ab592eaa2ea37a333fd10f54">fp_flag</a>), parameter, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacefitpack__core.html#aba7c7e3d5f9dca04bedf05cab4a6e608">fitpack_core::end_second_derivative</a> = 2</td></tr>
+<tr class="separator:aba7c7e3d5f9dca04bedf05cab4a6e608"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aeaae5211a1438087b7d98f9648255e63" id="r_aeaae5211a1438087b7d98f9648255e63"><td class="memItemLeft" align="right" valign="top">integer(<a class="el" href="namespacefitpack__core.html#ab2b42bf8ab592eaa2ea37a333fd10f54">fp_flag</a>), parameter, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacefitpack__core.html#aeaae5211a1438087b7d98f9648255e63">fitpack_core::iopt_new_leastsquares</a> = -1</td></tr>
 <tr class="separator:aeaae5211a1438087b7d98f9648255e63"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9aeb0ab003e1195670a39f28dd36e5d4" id="r_a9aeb0ab003e1195670a39f28dd36e5d4"><td class="memItemLeft" align="right" valign="top">integer(<a class="el" href="namespacefitpack__core.html#ab2b42bf8ab592eaa2ea37a333fd10f54">fp_flag</a>), parameter, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacefitpack__core.html#a9aeb0ab003e1195670a39f28dd36e5d4">fitpack_core::iopt_new_smoothing</a> = 0</td></tr>
@@ -715,6 +727,57 @@ Variables</h2></td></tr>
 <tr class="separator:ab1ef41e135e2b19a4fef06743624081d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Function/Subroutine Documentation</h2>
+<a id="a81703b7f1d1774c5f23f873c29c587a4" name="a81703b7f1d1774c5f23f873c29c587a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a81703b7f1d1774c5f23f873c29c587a4">&#9670;&#160;</a></span>end_row()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">pure subroutine cubspl::end_row </td>
+          <td>(</td>
+          <td class="paramtype">integer(fp_flag), intent(in)</td>          <td class="paramname"><span class="paramname"><em>condition</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(fp_real), intent(in)</td>          <td class="paramname"><span class="paramname"><em>derivative</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(fp_real), intent(in)</td>          <td class="paramname"><span class="paramname"><em>h1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(fp_real), intent(in)</td>          <td class="paramname"><span class="paramname"><em>h2</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(fp_real), dimension(:), intent(out)</td>          <td class="paramname"><span class="paramname"><em>row</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(fp_real), intent(out)</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Row of a derivative at the left end, scaled to coefficients of order one. </p>
+
+</div>
+</div>
 <a id="aa91d9195d5c1268da8985c5f63cde0aa" name="aa91d9195d5c1268da8985c5f63cde0aa"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa91d9195d5c1268da8985c5f63cde0aa">&#9670;&#160;</a></span>sort_xy()</h2>
 
