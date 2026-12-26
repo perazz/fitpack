@@ -760,7 +760,7 @@ var searchData=
   ['flags_757',['Flags',['../theory_curve_fitting.html#autotoc_md50',1,'Per-Interval Convexity Flags'],['../tutorial_convex_curve.html#autotoc_md130',1,'Step 1 — Load Data and Set Convexity Flags']]],
   ['flat_5frow_5fmajor_758',['flat_row_major',['../namespacefitpack__gridded__splines.html#ab80f648e673b3bde31f34de75b5c2dce',1,'fitpack_gridded_splines']]],
   ['for_20bivariate_20splines_759',['Tensor Products for Bivariate Splines',['../theory_bsplines.html#autotoc_md31',1,'']]],
-  ['for_20degree_20_5fform_20598_760',['Recurrence for degree  \_form#598',['../theory_bsplines.html#autotoc_md24',1,'']]],
+  ['for_20degree_20_5fform_20596_760',['Recurrence for degree  \_form#596',['../theory_bsplines.html#autotoc_md24',1,'']]],
   ['for_20gridded_20spheres_761',['Pole boundary conditions for gridded spheres',['../theory_special_domains.html#autotoc_md90',1,'']]],
   ['formulation_762',['Formulation',['../theory_surface_fitting.html#autotoc_md56',1,'Least-Squares Formulation'],['../theory_curve_fitting.html#autotoc_md51',1,'Quadratic Programming Formulation'],['../theory_surface_fitting.html#autotoc_md57',1,'Smoothing Formulation']]],
   ['fortran_20spline_20fitting_763',['fitpack — Modern Fortran Spline Fitting',['../index.html',1,'']]],

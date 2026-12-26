@@ -222,7 +222,8 @@ Pole Boundary Conditions</h2>
 <div class="fragment"><div class="line"><span class="keyword">call </span>gsph%BC_north_pole(z0=z_north, exact=.true., differentiable=.true.)</div>
 <div class="line"><span class="keyword">call </span>gsph%BC_south_pole(z0=z_south, exact=.true., differentiable=.true.)</div>
 <div class="line">ierr = gsph%fit(smoothing=zero)  ! re-fit to apply new bcs</div>
-</div><!-- fragment --><table class="markdownTable">
+</div><!-- fragment --><p>With <code>differentiable=.true.</code>, these calls also set the gradient at the pole to zero: give <code>zero_grad=.false.</code> when the gradient of the function is not zero there.</p>
+<table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Argument   </th><th class="markdownTableHeadNone">Type   </th><th class="markdownTableHeadNone">Effect    </th></tr>
 <tr class="markdownTableRowOdd">
@@ -232,7 +233,7 @@ Pole Boundary Conditions</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>differentiable</code>   </td><td class="markdownTableBodyNone"><code>logical</code>   </td><td class="markdownTableBodyNone"><code>.true.</code>: enforce \( C^1 \) continuity at the pole    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code>zero_grad</code>   </td><td class="markdownTableBodyNone"><code>logical</code>   </td><td class="markdownTableBodyNone"><code>.true.</code>: enforce \( \nabla s = 0 \) at the pole   </td></tr>
+<td class="markdownTableBodyNone"><code>zero_grad</code>   </td><td class="markdownTableBodyNone"><code>logical</code>   </td><td class="markdownTableBodyNone"><code>.true.</code> (default): enforce \( \nabla s = 0 \) at the pole   </td></tr>
 </table>
 <p>When <code>z0</code> is omitted, no function-value constraint is imposed at that pole.</p>
 <h2><a class="anchor" id="autotoc_md188"></a>

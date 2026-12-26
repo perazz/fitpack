@@ -232,7 +232,7 @@ Public Attributes</h2></td></tr>
 <tr class="separator:a2eca3477e4672bb09654ccb27c5167da"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8d65b426b1f21bc89e9f4c90f680d010" id="r_a8d65b426b1f21bc89e9f4c90f680d010"><td class="memItemLeft" align="right" valign="top">integer, dimension(2)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8d65b426b1f21bc89e9f4c90f680d010">pole_continuity</a> = 1</td></tr>
 <tr class="separator:a8d65b426b1f21bc89e9f4c90f680d010"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a13d28d6cc4278abd301ecc2a7435c547" id="r_a13d28d6cc4278abd301ecc2a7435c547"><td class="memItemLeft" align="right" valign="top">logical, dimension(2)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a13d28d6cc4278abd301ecc2a7435c547">pole_zero_grad</a> = .true.</td></tr>
+<tr class="memitem:a13d28d6cc4278abd301ecc2a7435c547" id="r_a13d28d6cc4278abd301ecc2a7435c547"><td class="memItemLeft" align="right" valign="top">logical, dimension(2)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a13d28d6cc4278abd301ecc2a7435c547">pole_zero_grad</a> = .false.</td></tr>
 <tr class="separator:a13d28d6cc4278abd301ecc2a7435c547"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a63ab52d71373542b61f6c86d453fc814" id="r_a63ab52d71373542b61f6c86d453fc814"><td class="memItemLeft" align="right" valign="top">integer, dimension(2)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a63ab52d71373542b61f6c86d453fc814">nest</a> = 0</td></tr>
 <tr class="memdesc:a63ab52d71373542b61f6c86d453fc814"><td class="mdescLeft">&#160;</td><td class="mdescRight">Node weights are not allowed.  <br /></td></tr>
@@ -316,6 +316,7 @@ Private Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Set pole BCs. </p>
+<p>With <code>differentiable=.true.</code>, the gradient at the pole is set to zero by default: give <code>zero_grad=.false.</code> when it is not zero there. </p>
 
 </div>
 </div>
@@ -354,6 +355,7 @@ Private Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Set boundary conditions at the south pole ( \( u = \pi \)). </p>
+<p>With <code>differentiable=.true.</code>, the gradient at the pole is set to zero by default: give <code>zero_grad=.false.</code> when it is not zero there. </p>
 
 </div>
 </div>
@@ -1049,7 +1051,7 @@ Here is the call graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">logical, dimension(2) fitpack_gridded_sphere::fitpack_grid_sphere::pole_zero_grad = .true.</td>
+          <td class="memname">logical, dimension(2) fitpack_gridded_sphere::fitpack_grid_sphere::pole_zero_grad = .false.</td>
         </tr>
       </table>
 </div><div class="memdoc">

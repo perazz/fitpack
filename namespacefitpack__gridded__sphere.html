@@ -225,6 +225,7 @@ Functions/Subroutines</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Set boundary conditions at the north pole ( \( u = 0 \)). </p>
+<p>With <code>differentiable=.true.</code>, the gradient at the pole is set to zero by default: give <code>zero_grad=.false.</code> when it is not zero there. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -281,6 +282,7 @@ Here is the call graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Set boundary conditions at the south pole ( \( u = \pi \)). </p>
+<p>With <code>differentiable=.true.</code>, the gradient at the pole is set to zero by default: give <code>zero_grad=.false.</code> when it is not zero there. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -612,7 +614,7 @@ Here is the call graph for this function:</div>
     <tr><td class="paramdir">[in]</td><td class="paramname">z0</td><td>Optional function value at the pole. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">exact</td><td>Treat z0 as an exact constraint. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">differentiable</td><td>Require C1 continuity at the pole. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">zero_grad</td><td>Require vanishing gradient at the pole. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">zero_grad</td><td>Require vanishing gradient at the pole (default <code>.true.</code>). It applies with <code>differentiable=.true.</code>: give <code>.false.</code> when the gradient is not zero there. </td></tr>
   </table>
   </dd>
 </dl>
