@@ -84,6 +84,7 @@ module fitpack_curve_tests
     public :: test_least_squares_pole_flags
     public :: test_grid_class_pole_values
     public :: test_pole_residuals
+    public :: test_refused_least_squares
     public :: test_end_conditions
     public :: test_end_conditions_polynomial
     public :: test_end_conditions_operations
@@ -4380,6 +4381,78 @@ module fitpack_curve_tests
           end function passed
 
     end function test_pole_residuals
+
+    ! A refused least-squares fit leaves the next fit as it would be without it
+    logical function test_refused_least_squares() result(success)
+
+       integer, parameter       :: m = 12, ms = 200
+       real(FP_REAL), parameter :: s = 0.5_FP_REAL
+
+       type(fitpack_curve)              :: curve(0:1)
+       type(fitpack_parametric_curve)   :: pcurve(0:1)
+       type(fitpack_surface)            :: surf(0:1)
+       type(fitpack_grid_surface)       :: grid(0:1)
+       type(fitpack_gridded_spline)     :: nd(0:1)
+       type(fitpack_polar)              :: disk(0:1)
+       type(fitpack_grid_polar)         :: grid_disk(0:1)
+       type(fitpack_sphere)             :: ball(0:1)
+       type(fitpack_grid_sphere)        :: grid_ball(0:1)
+       type(fitpack_parametric_surface) :: psurf(0:1)
+
+       real(FP_REAL)    :: x(m),u(m),v(m),z(m,m),r(ms),a(ms),fp(10,0:1)
+       integer(FP_FLAG) :: ierr(10,0:1),refused(10)
+       integer          :: i,j
+
+       x = linspace(zero,one,m)
+       v = [(-pi+(j-1)*pi2/m,j=1,m)]
+       u = [(pi*i/(m+1),i=1,m)]
+       z = reshape([((sin(6*x(i))*cos(5*x(j)),j=1,m),i=1,m)],[m,m])
+       r = [(sqrt((i-half)/ms),i=1,ms)]
+       a = [(modulo(i*2.399963229728653_FP_REAL,pi2),i=1,ms)]
+
+       do i=0,1
+
+          call curve(i)%new_points(x,z(1,:))
+          call pcurve(i)%new_points(z(1:2,:))
+          call surf(i)%new_points([spread(x,1,m)],[spread(x,2,m)],[z])
+          call grid(i)%new_points(x,x,z)
+          call nd(i)%new_points(spread(x,2,2),z)
+          call disk(i)%new_points(r*cos(a),r*sin(a),r**2*sin(3*a),unit_disk)
+          call grid_disk(i)%new_points(u/pi,v,one,spread(cos(2*v),2,m)*spread(u**2,1,m)/pi**2)
+          call ball(i)%new_points(acos(one-2*r**2),a,r**2*sin(3*a))
+          call grid_ball(i)%new_points(u,v,spread(cos(2*v),2,m)*spread(sin(u)**2,1,m))
+          call psurf(i)%new_points(x,x,reshape(z,[m,m,1]))
+
+          ! There are no knots yet
+          if (i==1) &
+          refused   = [curve(i)%least_squares(),pcurve(i)%least_squares(),surf(i)%least_squares(), &
+                       grid(i)%least_squares(),nd(i)%least_squares(),disk(i)%least_squares(), &
+                       grid_disk(i)%least_squares(),ball(i)%least_squares(),grid_ball(i)%least_squares(), &
+                       psurf(i)%least_squares()]
+
+          ierr(:,i) = [curve(i)%fit(s),pcurve(i)%fit(s),surf(i)%fit(s),grid(i)%fit(s),nd(i)%fit(s),disk(i)%fit(s), &
+                       grid_disk(i)%fit(s),ball(i)%fit(s),grid_ball(i)%fit(s),psurf(i)%fit(s)]
+          fp(:,i)   = [curve(i)%mse(),pcurve(i)%mse(),surf(i)%mse(),grid(i)%mse(),nd(i)%mse(),disk(i)%mse(), &
+                       grid_disk(i)%mse(),ball(i)%mse(),grid_ball(i)%mse(),psurf(i)%mse()]
+
+       end do
+
+       success = all(refused==FITPACK_INPUT_ERROR) .and. all(FITPACK_SUCCESS(ierr)) &
+                 .and. all(abs(fp(:,0)-fp(:,1))<=zero)
+       if (.not.success) then
+          print *, '[test_refused_least_squares] refused =',refused
+          print *, '[test_refused_least_squares] ierr    =',ierr
+          print *, '[test_refused_least_squares] fp      =',fp
+       end if
+
+       contains
+
+          pure real(FP_REAL) function unit_disk(v)
+             real(FP_REAL), intent(in) :: v
+             unit_disk = one
+          end function unit_disk
+
+    end function test_refused_least_squares
 
     ! Cubic knots on [0,3] for the splev/splder tests. The short vector has 7 intervals, so every
     ! knot search takes the linear path; the long one (step 0.1, a double knot at 1 and a triple

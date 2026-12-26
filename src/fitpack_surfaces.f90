@@ -319,6 +319,9 @@ module fitpack_surfaces
        ! One pass: the smoothing trajectory of a new fit does not apply
        this%iopt = IOPT_NEW_LEASTSQUARES
        ierr = this%fit((this%smoothing))
+
+       ! After a refused fit, the next one starts with new knots
+       if (.not.FITPACK_SUCCESS(ierr)) this%iopt = IOPT_NEW_SMOOTHING
     end function surface_fit_least_squares
 
     !> @brief Evaluate the surface at a list of scattered \f$ (x_i, y_i) \f$ points.
