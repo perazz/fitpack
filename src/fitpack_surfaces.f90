@@ -246,7 +246,7 @@ module fitpack_surfaces
 
         integer          :: stat
         integer(FP_SIZE) :: lc
-        integer(LONG)    :: uv(2),panels(2),nc,ib1,ib3,km,lwrk,lwrk2,liwrk
+        integer(LONG)    :: uv(2),panels(2),band(2),nc,ib1,ib3,km,lwrk,lwrk2,liwrk
 
         associate(m=>this%m,nest=>this%nest,nmax=>this%nmax,order=>this%order)
 
@@ -255,16 +255,14 @@ module fitpack_surfaces
         if (this%iopt/=IOPT_NEW_SMOOTHING) nest = max(nest,this%knots)
         nest = min(nest,nmax)
 
-        ! With two different orders, the bandwidth that surfit takes is safe for equal spaces only
-        if (order(1)/=order(2)) nest = maxval(nest)
-
-        ! The sizes that surfit uses: one more word of wrk than it tests
+        ! The sizes that surfit asks for
         uv     = nest-order-1
         panels = nest-2*order-1
         km     = maxval(order)+1
         nc     = product(uv)
-        ib1    = min(order(1)*uv(2)+order(2),order(2)*uv(1)+order(1))+1
-        ib3    = (order(1)+1)*uv(2)+1
+        band   = order*uv([2,1])+order([2,1])+1
+        ib1    = minval(band)
+        ib3    = merge((order(1)+1)*uv(2),(order(2)+1)*uv(1),band(1)<=band(2))+1
         lwrk   = nc*(2+ib1+ib3)+2*(sum(panels)+maxval(nest)*(km+1)+m*km)+ib3+1
         lwrk2  = nc*(ib3+1)+ib3
         liwrk  = m+product(panels)

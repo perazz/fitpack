@@ -86,6 +86,7 @@ module fitpack_curve_tests
     public :: test_pole_residuals
     public :: test_refused_least_squares
     public :: test_evaluation_keeps_fit_state
+    public :: test_surfit_workspace
     public :: test_end_conditions
     public :: test_end_conditions_polynomial
     public :: test_end_conditions_operations
@@ -4527,6 +4528,83 @@ module fitpack_curve_tests
        end if
 
     end function test_evaluation_keeps_fit_state
+
+    ! surfit asks for the workspace that its documentation gives, and stays inside it
+    logical function test_surfit_workspace() result(success)
+
+       integer, parameter       :: m = 2000
+       real(FP_REAL), parameter :: s = 2.8_FP_REAL,guard = -12345.0_FP_REAL
+
+       ! Orders and knot spaces: the second and the fourth case are the others with x and y interchanged
+       integer, parameter :: order(2,4) = reshape([3,3, 3,3, 5,1, 1,5],[2,4])
+       integer, parameter :: nest (2,4) = reshape([40,16, 16,40, 36,8, 8,36],[2,4])
+
+       real(FP_REAL)    :: xy(m,2),z(m),w(m),fp,t(40,2)
+       real(FP_REAL), allocatable :: c(:),wrk1(:),wrk2(:)
+       integer(FP_SIZE), allocatable :: iwrk(:)
+       integer(FP_FLAG) :: ierr,refused
+       integer(FP_SIZE) :: n(2)
+       logical          :: ok
+       integer          :: i,ic,u,v,km,ne,bx,by,b1,b2,lwrk1,lwrk2,kwrk
+
+       success = .true.
+       xy(:,1) = [(modulo(i*0.618033988749895_FP_REAL,one),i=1,m)]
+       xy(:,2) = [((i-half)/m,i=1,m)]
+       z       = sin(30*xy(:,1))*(1+abs(2*xy(:,2)-0.7_FP_REAL))
+       w       = one
+
+       do ic=1,4
+
+          ! The sizes in the documentation of surfit
+          associate(kx=>order(1,ic),ky=>order(2,ic),nxest=>nest(1,ic),nyest=>nest(2,ic))
+             u  = nxest-kx-1
+             v  = nyest-ky-1
+             km = max(kx,ky)+1
+             ne = max(nxest,nyest)
+             bx = kx*v+ky+1
+             by = ky*u+kx+1
+             b1 = min(bx,by)
+             b2 = merge(b1+v-ky,b1+u-kx,bx<=by)
+             lwrk1 = u*v*(2+b1+b2)+2*(u+v+km*(m+ne)+ne-kx-ky)+b2+1
+             lwrk2 = u*v*(b2+1)+b2
+             kwrk  = m+(nxest-2*kx-1)*(nyest-2*ky-1)
+          end associate
+
+          allocate(c(u*v),wrk1(lwrk1+1),wrk2(lwrk2),iwrk(kwrk))
+          wrk1 = guard
+
+          call fit_with(lwrk1-1,refused)
+          ok = refused==FITPACK_INPUT_ERROR .and. all(equal(wrk1,guard))
+
+          call fit_with(lwrk1,ierr)
+          ok = ok .and. ierr==FITPACK_OK .and. abs(fp-s)<=0.001_FP_REAL*s .and. equal(wrk1(lwrk1+1),guard)
+          success = success .and. ok
+
+          if (.not.ok) &
+          print *, '[test_surfit_workspace] orders =',order(:,ic),' knots =',n,' refused =',refused, &
+                   ' ierr =',ierr,' fp =',fp,' guard =',wrk1(lwrk1+1)
+
+          deallocate(c,wrk1,wrk2,iwrk)
+
+          ! Next: the same data, or the same data with x and y interchanged
+          xy = xy(:,[2,1])
+
+       end do
+
+       contains
+
+          subroutine fit_with(lwork,ier)
+             integer,          intent(in)  :: lwork
+             integer(FP_FLAG), intent(out) :: ier
+             n  = 0
+             fp = zero
+             t  = zero
+             call surfit(IOPT_NEW_SMOOTHING,m,xy(:,1),xy(:,2),z,w,zero,one,zero,one,order(1,ic),order(2,ic),s, &
+                         nest(1,ic),nest(2,ic),size(t,1),epsilon(zero),n(1),t(:,1),n(2),t(:,2),c,fp, &
+                         wrk1,lwork,wrk2,lwrk2,iwrk,kwrk,ier)
+          end subroutine fit_with
+
+    end function test_surfit_workspace
 
     ! Cubic knots on [0,3] for the splev/splder tests. The short vector has 7 intervals, so every
     ! knot search takes the linear path; the long one (step 0.1, a double knot at 1 and a triple
