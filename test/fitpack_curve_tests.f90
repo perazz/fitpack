@@ -3364,7 +3364,8 @@ module fitpack_curve_tests
                        ball%mse(),grid_ball%mse(),psurf%mse()]
        end do
 
-       success = all(FITPACK_SUCCESS(ierr)) .and. all(fp(1,:)==fp(2,:))
+       ! The pole derivatives of the spherical grid start from the last pass: equal up to rounding
+       success = all(FITPACK_SUCCESS(ierr)) .and. all(abs(fp(1,:)-fp(2,:))<=1.0e-10_FP_REAL*fp(2,:))
        if (.not.success) then
           print *, '[test_least_squares_one_pass] ierr  =',ierr
           print *, '[test_least_squares_one_pass] fp(1) =',fp(1,:)
