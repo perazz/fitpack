@@ -251,8 +251,8 @@ module fitpack_gridded_sphere
     !! @param[in] z  Function values \f$ z(j, i) \f$, dimensioned `(size(v), size(u))`.
     subroutine spgrid_new_points(this,u,v,z)
         class(fitpack_grid_sphere), intent(inout) :: this
-        real(FP_REAL), intent(in) :: u(:),v(:) ! sphere domain
-        real(FP_REAL), intent(in) :: z(size(v),size(u)) ! Gridded values
+        real(FP_REAL), intent(in) :: z(:,:) ! Gridded values, z(j,i) at (u(i),v(j))
+        real(FP_REAL), intent(in) :: u(:),v(size(z,1)) ! sphere domain
 
         integer :: clen,m(2),q
         integer, parameter :: SAFE = 2
@@ -328,8 +328,8 @@ module fitpack_gridded_sphere
     !! @see spgrid
     integer function spgrid_new_fit(this,u,v,z,smoothing)
         class(fitpack_grid_sphere), intent(inout) :: this
-        real(FP_REAL), intent(in) :: u(:),v(:) ! sphere domain
-        real(FP_REAL), intent(in) :: z(size(v),size(u)) ! Gridded values
+        real(FP_REAL), intent(in) :: z(:,:) ! Gridded values, z(j,i) at (u(i),v(j))
+        real(FP_REAL), intent(in) :: u(:),v(size(z,1)) ! sphere domain
         real(FP_REAL), optional, intent(in) :: smoothing
 
         call this%new_points(u,v,z)

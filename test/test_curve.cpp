@@ -11,6 +11,10 @@
 #include "../include/fpClosedCurve.hpp"
 #include "../include/fpConstrainedCurve.hpp"
 #include "../include/fpGridSpline.hpp"
+#include "../include/fpGridSurface.hpp"
+#include "../include/fpGridPolar.hpp"
+#include "../include/fpGridSphere.hpp"
+#include "../include/fpConvexCurve.hpp"
 
 // Every curve in this file is planar, so its points are fpPoint<2>.
 typedef fpPoint<2> fpPoint2;
@@ -760,6 +764,68 @@ FP_BOOL test_cpp_ergonomics()
     fpPoint<3> q3 = {0.0, 0.0, 0.0};
     (void) gs.eval(q3,&ierr);
     if (ierr != FITPACK_INPUT_ERROR)                       FAIL("grid spline dimension guard")
+
+    return FP_TRUE;
+}
+
+#undef FAIL
+
+#define FAIL(what) { std::cout << "[test_new_fit] " << what << std::endl; return FP_FALSE; }
+
+// new_fit of the classes on a grid with two different sizes, and of the convex curve
+FP_BOOL test_cpp_new_fit()
+{
+    // An interpolating surface returns the data at the grid points; z holds the values of the
+    // second axis next to each other
+    for (FP_SIZE na : {20,14})
+    {
+        const FP_SIZE nb = 34-na;
+        vector<FP_REAL> x(na), y(nb), u(na), v(nb), t(na), z(na*nb);
+        for (FP_SIZE i=0; i<na; i++) { x[i] = i/(na-one); u[i] = (i+one)/na; t[i] = pi*(i+one)/(na+one); }
+        for (FP_SIZE j=0; j<nb; j++) { y[j] = j/(nb-one); v[j] = -pi+pi2*j/nb; }
+        const FP_SIZE i = 5, j = 9, n = i*nb+j;
+        FP_REAL s = 0.0;
+
+        for (FP_SIZE a=0; a<na; a++) for (FP_SIZE b=0; b<nb; b++) z[a*nb+b] = x[a]+10*y[b];
+        fpGridSurface g,h;
+        if (!FITPACK_SUCCESS_c(g.new_fit(x,y,nb,na,z,&s)))    FAIL("grid surface new_fit")
+        if (abs(g.eval(x[i],y[j])-z[n]) > smallnum08)         FAIL("grid surface new_fit value")
+        h.new_points(x,y,nb,na,z);
+        if (!FITPACK_SUCCESS_c(h.fit(&s)))                    FAIL("grid surface new_points")
+        if (h.eval(x[i],y[j]) != g.eval(x[i],y[j]))           FAIL("grid surface new_points value")
+
+        for (FP_SIZE a=0; a<na; a++) for (FP_SIZE b=0; b<nb; b++) z[a*nb+b] = one+u[a]*u[a]*cos(2*v[b]);
+        fpGridPolar p,q;
+        if (!FITPACK_SUCCESS_c(p.new_fit(u,v,one,nb,na,z,nullptr,&s))) FAIL("grid polar new_fit")
+        if (abs(p.eval(u[i],v[j])-z[n]) > smallnum08)         FAIL("grid polar new_fit value")
+        q.new_points(u,v,one,nb,na,z);
+        if (!FITPACK_SUCCESS_c(q.fit(&s)))                    FAIL("grid polar new_points")
+        if (q.eval(u[i],v[j]) != p.eval(u[i],v[j]))           FAIL("grid polar new_points value")
+
+        for (FP_SIZE a=0; a<na; a++) for (FP_SIZE b=0; b<nb; b++) z[a*nb+b] = one+sin(t[a])*cos(v[b]);
+        fpGridSphere k,l;
+        if (!FITPACK_SUCCESS_c(k.new_fit(t,v,nb,na,z,&s)))    FAIL("grid sphere new_fit")
+        if (abs(k.eval(t[i],v[j])-z[n]) > smallnum08)         FAIL("grid sphere new_fit value")
+        l.new_points(t,v,nb,na,z);
+        if (!FITPACK_SUCCESS_c(l.fit(&s)))                    FAIL("grid sphere new_points")
+        if (l.eval(t[i],v[j]) != k.eval(t[i],v[j]))           FAIL("grid sphere new_points value")
+    }
+
+    // The convex curve is always cubic, and new_fit is new_points and fit
+    static const FP_SIZE N = 21;
+    vector<FP_REAL> x(N), y(N), convex(N,-one);
+    for (FP_SIZE i=0; i<N; i++) { x[i] = i/(N-one); y[i] = x[i]*x[i]+((i%2) ? 0.05 : -0.05); }
+    FP_REAL s = 0.1, looser = 0.2;
+    FP_SIZE order = 5;
+
+    fpConvexCurve c,d,e;
+    if (!FITPACK_SUCCESS_c(c.new_fit(x,y,nullptr,&s,&order))) FAIL("convex new_fit")
+    d.new_points(x,y);
+    if (!FITPACK_SUCCESS_c(d.fit(&s)))                        FAIL("convex fit")
+    if (c.order()!=3 || c.knots()!=d.knots() || c.mse()!=d.mse()) FAIL("convex new_fit differs from new_points and fit")
+    if (!FITPACK_SUCCESS_c(e.new_fit(x,y,s)) || e.mse()!=d.mse()) FAIL("convex new_fit(x,y,smoothing)")
+    if (!FITPACK_SUCCESS_c(c.set_convexity(convex)))          FAIL("set_convexity after new_fit")
+    if (!FITPACK_SUCCESS_c(c.fit(&looser)))                   FAIL("convex fit after new_fit")
 
     return FP_TRUE;
 }

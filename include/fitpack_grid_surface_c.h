@@ -11,7 +11,7 @@
 !> @brief Standalone C interface to fitpack_grid_surface (no fortran-arrays dependency)
 !
 !   @author Federico Perini
-!   @date   2026-08-27
+!   @date   2026-12-26
 !
 !   References :
 !     - C. De Boor, "On calculating with b-splines", J Approx Theory 6 (1972) 50-62
@@ -211,7 +211,7 @@ FITPACK_CAPI_EXPORT void fitpack_grid_surface_c_destroy_base(fitpack_grid_surfac
 /**
  * @brief new_points
  * @param x 
- * @param y 
+ * @param y length = z_n1
  * @param z column-major (Fortran order) buffer of z_n1 x z_n2 elements; z_n1 is the leading (first) extent
  */
 FITPACK_CAPI_EXPORT void fitpack_grid_surface_c_new_points(fitpack_grid_surface_c* self, int32_t n, const double* x, const double* y, int32_t z_n1, int32_t z_n2, const double* z);
@@ -219,7 +219,7 @@ FITPACK_CAPI_EXPORT void fitpack_grid_surface_c_new_points(fitpack_grid_surface_
 /**
  * @brief new_fit
  * @param x 
- * @param y 
+ * @param y length = z_n1
  * @param z column-major (Fortran order) buffer of z_n1 x z_n2 elements; z_n1 is the leading (first) extent
  * @param smoothing 
  * @param order 

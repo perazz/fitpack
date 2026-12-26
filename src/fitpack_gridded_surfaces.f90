@@ -260,7 +260,7 @@ module fitpack_gridded_surfaces
     !! @see regrid
     subroutine surf_new_points(this,x,y,z)
         class(fitpack_grid_surface), intent(inout) :: this
-        real(FP_REAL), intent(in) :: x(:),y(:),z(size(y),size(x))
+        real(FP_REAL), intent(in) :: x(:),z(:,:),y(size(z,1))  ! z(j,i) at (x(i),y(j))
 
         integer(FP_SIZE) :: clen,m(2)
         integer(FP_SIZE), parameter :: SAFE = 2
@@ -368,7 +368,7 @@ module fitpack_gridded_surfaces
     !! @see regrid
     integer function surf_new_fit(this,x,y,z,smoothing,order)
         class(fitpack_grid_surface), intent(inout) :: this
-        real(FP_REAL), intent(in) :: x(:),y(:),z(size(y),size(x))
+        real(FP_REAL), intent(in) :: x(:),z(:,:),y(size(z,1))  ! z(j,i) at (x(i),y(j))
         real(FP_REAL), optional, intent(in) :: smoothing
         integer    , optional, intent(in) :: order
 

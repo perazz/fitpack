@@ -11,7 +11,7 @@
 !> @brief C interface to fitpack_grid_polar
 !
 !   @author Federico Perini
-!   @date   2026-08-27
+!   @date   2026-12-26
 !
 !   References :
 !     - C. De Boor, "On calculating with b-splines", J Approx Theory 6 (1972) 50-62
@@ -538,7 +538,7 @@ contains
         type(fitpack_grid_polar_c), intent(inout) :: this
         integer(c_int32_t), intent(in), value :: n, z_n1, z_n2
         real(c_double), intent(in) :: u(n)
-        real(c_double), intent(in) :: v(n)
+        real(c_double), intent(in) :: v(z_n1)
         real(c_double), intent(in), value :: r
         real(c_double), intent(in) :: z(z_n1, z_n2)
         real(c_double), intent(in), optional :: z0
@@ -556,7 +556,7 @@ contains
         type(fitpack_grid_polar_c), intent(in) :: this
         integer(c_int32_t), intent(in), value :: n, z_n1, z_n2
         real(c_double), intent(in) :: u(n)
-        real(c_double), intent(in) :: v(n)
+        real(c_double), intent(in) :: v(z_n1)
         real(c_double), intent(in), value :: r
         real(c_double), intent(in) :: z(z_n1, z_n2)
         real(c_double), intent(in), optional :: z0, smoothing

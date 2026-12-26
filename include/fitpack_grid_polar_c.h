@@ -11,7 +11,7 @@
 !> @brief Standalone C interface to fitpack_grid_polar (no fortran-arrays dependency)
 !
 !   @author Federico Perini
-!   @date   2026-08-27
+!   @date   2026-12-26
 !
 !   References :
 !     - C. De Boor, "On calculating with b-splines", J Approx Theory 6 (1972) 50-62
@@ -187,7 +187,7 @@ FITPACK_CAPI_EXPORT void fitpack_grid_polar_c_destroy_base(fitpack_grid_polar_c*
 /**
  * @brief new_points
  * @param u 
- * @param v 
+ * @param v length = z_n1
  * @param r 
  * @param z column-major (Fortran order) buffer of z_n1 x z_n2 elements; z_n1 is the leading (first) extent
  * @param z0 
@@ -197,7 +197,7 @@ FITPACK_CAPI_EXPORT void fitpack_grid_polar_c_new_points(fitpack_grid_polar_c* s
 /**
  * @brief new_fit
  * @param u 
- * @param v 
+ * @param v length = z_n1
  * @param r 
  * @param z column-major (Fortran order) buffer of z_n1 x z_n2 elements; z_n1 is the leading (first) extent
  * @param z0 

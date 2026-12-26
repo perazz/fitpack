@@ -11,7 +11,7 @@
 !> @brief C interface to fitpack_grid_surface
 !
 !   @author Federico Perini
-!   @date   2026-08-27
+!   @date   2026-12-26
 !
 !   References :
 !     - C. De Boor, "On calculating with b-splines", J Approx Theory 6 (1972) 50-62
@@ -506,7 +506,7 @@ contains
         type(fitpack_grid_surface_c), intent(inout) :: this
         integer(c_int32_t), intent(in), value :: n, z_n1, z_n2
         real(c_double), intent(in) :: x(n)
-        real(c_double), intent(in) :: y(n)
+        real(c_double), intent(in) :: y(z_n1)
         real(c_double), intent(in) :: z(z_n1, z_n2)
         type(fitpack_grid_surface), pointer :: fthis
 
@@ -522,7 +522,7 @@ contains
         type(fitpack_grid_surface_c), intent(in) :: this
         integer(c_int32_t), intent(in), value :: n, z_n1, z_n2
         real(c_double), intent(in) :: x(n)
-        real(c_double), intent(in) :: y(n)
+        real(c_double), intent(in) :: y(z_n1)
         real(c_double), intent(in) :: z(z_n1, z_n2)
         real(c_double), intent(in), optional :: smoothing
         integer(c_int32_t), intent(in), optional :: order

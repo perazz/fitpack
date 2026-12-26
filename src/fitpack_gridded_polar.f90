@@ -251,8 +251,8 @@ module fitpack_gridded_polar
     !! @see pogrid
     subroutine surf_new_points(this,u,v,r,z,z0)
         class(fitpack_grid_polar), intent(inout) :: this
-        real(FP_REAL), intent(in) :: u(:),v(:),r ! polar domain
-        real(FP_REAL), intent(in) :: z(size(v),size(u)) ! Gridded values
+        real(FP_REAL), intent(in) :: z(:,:) ! Gridded values, z(j,i) at (u(i),v(j))
+        real(FP_REAL), intent(in) :: u(:),v(size(z,1)),r ! polar domain
         real(FP_REAL), optional, intent(in) :: z0 ! Origin value (optional)
 
         integer :: clen,m(2),q
@@ -325,8 +325,8 @@ module fitpack_gridded_polar
     !! @see pogrid
     integer function surf_new_fit(this,u,v,r,z,z0,smoothing)
         class(fitpack_grid_polar), intent(inout) :: this
-        real(FP_REAL), intent(in) :: u(:),v(:),r ! polar domain
-        real(FP_REAL), intent(in) :: z(size(v),size(u)) ! Gridded values
+        real(FP_REAL), intent(in) :: z(:,:) ! Gridded values, z(j,i) at (u(i),v(j))
+        real(FP_REAL), intent(in) :: u(:),v(size(z,1)),r ! polar domain
         real(FP_REAL), optional, intent(in) :: z0 ! Origin value (optional)
         real(FP_REAL), optional, intent(in) :: smoothing
 

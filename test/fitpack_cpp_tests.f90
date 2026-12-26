@@ -31,6 +31,7 @@ module fitpack_cpp_tests
     public :: test_cpp_closed_fit
     public :: test_cpp_constrained_fit
     public :: test_cpp_ergonomics
+    public :: test_cpp_new_fit
 
     interface
         logical(FP_BOOL) function test_cpp_sine_fit() bind(C,name="test_cpp_sine_fit")
@@ -51,6 +52,9 @@ module fitpack_cpp_tests
         logical(FP_BOOL) function test_cpp_ergonomics() bind(C,name="test_cpp_ergonomics")
            import FP_BOOL
         end function test_cpp_ergonomics
+        logical(FP_BOOL) function test_cpp_new_fit() bind(C,name="test_cpp_new_fit")
+           import FP_BOOL
+        end function test_cpp_new_fit
     end interface
 
     contains
