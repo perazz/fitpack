@@ -17843,7 +17843,7 @@ module fitpack_core
       !! spline whose B-spline coefficients are computed via the de Boor recurrence.
       !!
       !! @param[in]     t    Knot positions (length \f$ n \f$).
-      !! @param[in]     n    Total number of knots.
+      !! @param[in]     n    Total number of knots, \f$ n \ge 2(k+1) \f$.
       !! @param[in]     c    B-spline coefficients (length \f$ n \f$).
       !! @param[in]     k    Degree of the spline.
       !! @param[in]     nu   Order of derivative, \f$ \nu \ge 0 \f$. For \f$ \nu > k \f$ the derivative
@@ -17883,7 +17883,7 @@ module fitpack_core
       !  are invalid control is immediately repassed to the calling program.
       ier = FITPACK_INPUT_ERROR
       if (nu<0) return
-      if (m<1) return
+      if (m<1 .or. n<2*(k+1)) return
 
       ier = FITPACK_OK
 
@@ -17965,7 +17965,7 @@ module fitpack_core
       !! degree \f$ k \f$), evaluates \f$ s(x_i) \f$ for \f$ i = 1,\ldots,m \f$.
       !!
       !! @param[in]  t    Knot positions (length \f$ n \f$).
-      !! @param[in]  n    Total number of knots.
+      !! @param[in]  n    Total number of knots. Must satisfy \f$ n \ge 2(k+1) \f$.
       !! @param[in]  c    B-spline coefficients (length \f$ n \f$).
       !! @param[in]  k    Degree of the spline.
       !! @param[in]  x    Evaluation points (length \f$ m \f$).
@@ -18000,7 +18000,7 @@ module fitpack_core
       !  before starting computations a data check is made. if the input data
       !  are invalid control is immediately repassed to the calling program.
       ier = FITPACK_INPUT_ERROR
-      if (m<1) return
+      if (m<1 .or. n<2*(k+1)) return
 
       ier = FITPACK_OK
       !  fetch tb and te, the boundaries of the approximation interval.
@@ -18935,6 +18935,8 @@ module fitpack_core
 
         integer(FP_SIZE) :: bnd(2), ndoubles
         integer(FP_SIZE), parameter :: header = 1
+        integer(FP_SIZE), parameter :: per_slot = storage_size(0.0_FP_COMM)/storage_size(0_FP_SIZE)
+        integer(FP_SIZE), parameter :: padding(per_slot) = IZERO
 
         if (allocated(array)) then
             bnd = [lbound(array, 1, FP_SIZE), ubound(array, 1, FP_SIZE)]
@@ -18947,6 +18949,8 @@ module fitpack_core
         if (all(bnd /= FP_NOT_ALLOC)) then
             ndoubles = FP_RCOMMS_PER_BITS(size(array, kind=FP_SIZE) * storage_size(array))
             buffer(header+1:header+ndoubles) = transfer(array, buffer(header+1:header+ndoubles), int(ndoubles))
+            ! The array may end inside the last slot: zeros fill the rest
+            if (ndoubles>0) buffer(header+ndoubles) = transfer([array(bnd(1)+per_slot*(ndoubles-1):),padding], buffer(1))
         end if
     end subroutine FP_SIZE_COMM_PACK_1D
 
@@ -19032,11 +19036,7 @@ module fitpack_core
         if (all(bnd /= FP_NOT_ALLOC)) then
             allocate(array(bnd(1):bnd(2)))
             ndoubles = FP_RCOMMS_PER_BITS(size(array, kind=FP_SIZE) * storage_size(array))
-#if defined(__INTEL_COMPILER) || defined(__INTEL_LLVM_COMPILER)
             array(:) = transfer(buffer(header+1:header+ndoubles), 0_FP_SIZE, size(array))
-#else
-            array = transfer(buffer(header+1:header+ndoubles), array)
-#endif
         end if
     end subroutine FP_SIZE_COMM_EXPAND_1D
 
@@ -19059,6 +19059,8 @@ module fitpack_core
 
         integer(FP_SIZE) :: bnd(2), ndoubles
         integer(FP_SIZE), parameter :: header = 1
+        integer(FP_SIZE), parameter :: per_slot = storage_size(0.0_FP_COMM)/storage_size(FP_FALSE)
+        logical(FP_BOOL), parameter :: padding(per_slot) = FP_FALSE
 
         if (allocated(array)) then
             bnd = [lbound(array, 1, FP_SIZE), ubound(array, 1, FP_SIZE)]
@@ -19071,6 +19073,8 @@ module fitpack_core
         if (all(bnd /= FP_NOT_ALLOC)) then
             ndoubles = FP_RCOMMS_PER_BITS(size(array, kind=FP_SIZE) * storage_size(array))
             buffer(header+1:header+ndoubles) = transfer(array, buffer(header+1:header+ndoubles), int(ndoubles))
+            ! The array may end inside the last slot: zeros fill the rest
+            if (ndoubles>0) buffer(header+ndoubles) = transfer([array(bnd(1)+per_slot*(ndoubles-1):),padding], buffer(1))
         end if
     end subroutine FP_BOOL_COMM_PACK_1D
 
@@ -19087,11 +19091,7 @@ module fitpack_core
         if (all(bnd /= FP_NOT_ALLOC)) then
             allocate(array(bnd(1):bnd(2)))
             ndoubles = FP_RCOMMS_PER_BITS(size(array, kind=FP_SIZE) * storage_size(array))
-#if defined(__INTEL_COMPILER) || defined(__INTEL_LLVM_COMPILER)
             array(:) = transfer(buffer(header+1:header+ndoubles), FP_FALSE, size(array))
-#else
-            array = transfer(buffer(header+1:header+ndoubles), array)
-#endif
         end if
     end subroutine FP_BOOL_COMM_EXPAND_1D
 

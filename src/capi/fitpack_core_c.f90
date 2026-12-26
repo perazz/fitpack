@@ -37,6 +37,19 @@ module fitpack_core_c
     public :: curev_c
     public :: cualde_c
     public :: insert_c
+    public :: splint_c
+    public :: fourco_c
+    public :: sproot_c
+    public :: surfit_c
+    public :: regrid_c
+    public :: polar_c
+    public :: pogrid_c
+    public :: sphere_c
+    public :: spgrid_c
+    public :: parsur_c
+    public :: bispeu_c
+    public :: bispev_c
+    public :: parder_c
 
     contains
 

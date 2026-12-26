@@ -249,14 +249,15 @@ module fitpack_curves
         ! Reset estimated knots
         nest = max(SAFE*2*MAX_K+2,ceiling(1.4*this%m))
         this%liwrk = nest
-        allocate(this%iwrk(nest),this%t(nest),this%c(nest))
+        allocate(this%iwrk(nest),source=0_FP_SIZE)
+        allocate(this%t(nest),this%c(nest),source=zero)
 
         ! Setup working space.
         ! percur needs m*(k+1)+nest*(8+5*k), curfit needs m*(k+1)+nest*(7+3*k).
         ! Use the larger (percur) formula to support both periodic and non-periodic curves.
         lwrk = (m*(MAX_K+1)+nest*(8+5*MAX_K))
         allocate(this%wrk(lwrk),source=0.0_FP_REAL)
-        allocate(this%wrk_fou(nest,2))
+        allocate(this%wrk_fou(nest,2),source=zero)
 
         endassociate
 
@@ -300,7 +301,7 @@ module fitpack_curves
 
     end function curve_eval_one_noerr
 
-    !> @brief Evaluate the spline at multiple points (with error flag).
+    !> @brief Evaluate the spline at multiple points (with error flag, returns NaN on error).
     function curve_eval_many(this,x,ierr) result(y)
         class(fitpack_curve), intent(inout) :: this
         real(FP_REAL),        intent(in)    :: x(:)   ! Evaluation points
@@ -333,6 +334,9 @@ module fitpack_curves
         !           6 (FITPACK_INVALID_RANGE) and the subroutine returns, and if 3
         !           the spline evaluates to the value of the nearest boundary point.
 
+        ! There is no spline before the first fit
+        ier = FITPACK_INPUT_ERROR
+        if (this%knots>0) &
         call splev(t=this%t,&                      ! the position of the knots
                    n=this%knots,&                  ! total number of knots of s(x)
                    c=this%c,&                      ! the b-spline coefficients
@@ -341,6 +345,8 @@ module fitpack_curves
                    y=y, &                          ! the predictions
                    e=this%bc,           &          ! What to do outside mapped knot range
                    ier=ier)
+
+        if (.not.FITPACK_SUCCESS(ier)) y = ieee_value(0.0_FP_REAL,ieee_quiet_nan)
 
         call fitpack_error_handling(ier,ierr,'evaluate 1d spline')
 
@@ -378,6 +384,9 @@ module fitpack_curves
         !           6 (FITPACK_INVALID_RANGE) and the subroutine returns, and if 3
         !           the spline evaluates to the value of the nearest boundary point.
 
+        ! There is no spline before the first fit
+        ier = FITPACK_INPUT_ERROR
+        if (this%knots>0) &
         call splev(t=this%t,&                      ! the position of the knots
                    n=this%knots,&                  ! total number of knots of s(x)
                    c=this%c,&                      ! the b-spline coefficients
@@ -494,7 +503,7 @@ module fitpack_curves
     !! @param[in]     x      Array of evaluation points.
     !! @param[in]     order  Derivative order (\f$ \text{order} > k \f$ evaluates to zero).
     !! @param[out]    ierr   Optional error flag.
-    !! @return Array of derivative values \f$ s^{(\text{order})}(x_i) \f$.
+    !! @return Array of derivative values \f$ s^{(\text{order})}(x_i) \f$, or NaN on error.
     !!
     !! @see splder
     function curve_derivatives(this, x, order, ierr) result(ddx)
@@ -516,6 +525,9 @@ module fitpack_curves
 
        !  subroutine splder evaluates in a number of points x(i),i=1,2,...,m the derivative of
        !  order nu of a spline s(x) of degree k, given in its b-spline representation.
+       ! There is no spline before the first fit
+       ierr0 = FITPACK_INPUT_ERROR
+       if (this%knots>0) &
        call splder(this%t,     & ! Position of the knots
                    this%knots, & ! Number of knots
                    this%c,     & ! spline coefficients
@@ -527,6 +539,8 @@ module fitpack_curves
                    this%bc,    & ! Extrapolation behavior
                    this%wrk,   & ! Temporary working space
                    ierr0)        ! Output flag
+
+       if (.not.FITPACK_SUCCESS(ierr0)) ddx = ieee_value(0.0_FP_REAL,ieee_quiet_nan)
 
        1 call fitpack_error_handling(ierr0,ierr,'evaluate derivative')
 

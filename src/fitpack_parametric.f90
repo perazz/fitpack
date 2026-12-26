@@ -334,7 +334,7 @@ module fitpack_parametric_curves
               ! the boundary constraints. if the computation mode iopt =1 is used cp should be left
               ! unchanged between calls.
               allocate(curv%xx(idim,m),&
-                       curv%cp(idim,2*(MAX_ORDER+1)))
+                       curv%cp(idim,2*(MAX_ORDER+1)),source=zero)
 
               nest = SAFE*(m+MAX_ORDER+1+max(0,MAX_ORDER)+max(0,MAX_ORDER))
               lwrk = (m*(MAX_ORDER+1)+nest*(6+idim+3*MAX_ORDER))
@@ -356,7 +356,8 @@ module fitpack_parametric_curves
 
         ! Setup working space.
         this%liwrk = nest
-        allocate(this%iwrk(nest),this%t(nest),this%c(nest*idim))
+        allocate(this%iwrk(nest),source=0_FP_SIZE)
+        allocate(this%t(nest),this%c(nest*idim),source=zero)
         allocate(this%wrk(lwrk),source=zero)
 
         ! Setup space for derivative evaluatiuon
@@ -413,7 +414,7 @@ module fitpack_parametric_curves
         else
             ! Do not leave array unallocated
             this%ib = 0
-            allocate(this%deriv_begin(this%idim,1))
+            allocate(this%deriv_begin(this%idim,1),source=zero)
         end if
 
         if (present(ddx_end)) then
@@ -428,7 +429,7 @@ module fitpack_parametric_curves
         else
             ! Do not leave array unallocated
             this%ie = 0
-            allocate(this%deriv_end(this%idim,1))
+            allocate(this%deriv_end(this%idim,1),source=zero)
         end if
 
         ! Add point constraints
