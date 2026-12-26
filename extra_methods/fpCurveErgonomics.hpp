@@ -42,6 +42,9 @@
         return interpolate_ends(&left, &right, &left_value, &right_value);
     }
 
+    //! @brief Taut interpolating cubic. gamma: from 0.0 (the cubic of interpolate) to 6.0.
+    FP_FLAG interpolate_taut(FP_REAL gamma) { return interpolate_taut(&gamma); }
+
     //! @brief Evaluate the curve at x, reporting the status through @p ierr.
     FP_REAL eval(FP_REAL x, FP_FLAG* ierr)
     {

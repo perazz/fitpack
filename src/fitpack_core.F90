@@ -36,6 +36,7 @@ module fitpack_core
     ! Curve fitting routines
     public :: curfit ! * General curve fitting
     public :: cubspl ! Cubic spline interpolation with a condition at each end
+    public :: tautsp ! Taut cubic spline interpolation
     public :: percur ! * Curve fitting with periodic splines
     public :: parcur ! * Smoothing of parametric curves
     public :: clocur ! * Smoothing of closed curves
@@ -1452,6 +1453,247 @@ module fitpack_core
          end subroutine end_row
 
       end subroutine cubspl
+
+      !> @brief Taut cubic spline interpolant.
+      !!
+      !! Determines a cubic spline \f$ s(x) \f$ on \f$ [x_1, x_m] \f$ with \f$ s(x_i) = y_i \f$, without the
+      !! wiggles and the overshoot of the plain cubic interpolant near rapid changes of the data. This is
+      !! `tautsp` in de Boor's PPPACK, with the spline in its B-spline representation.
+      !!
+      !! With \f$ d_i \f$ the change of the slope of the data at \f$ x_i \f$, and
+      !! \f$ z_i = |d_{i+1}|/(|d_i|+|d_{i+1}|) \f$, an interval \f$ i = 2,\ldots,m-2 \f$ gets one more knot if
+      !! \f$ z_i \f$ is outside \f$ [1/3,2/3] \f$:
+      !!
+      !!   - \f$ \gamma = 0 \f$: no interval. The spline is the plain interpolant, not-a-knot at both ends.
+      !!   - \f$ 0 < \gamma \le 3 \f$: the intervals without an inflection of the data (\f$ d_i\,d_{i+1} \ge 0 \f$).
+      !!     The larger \f$ \gamma \f$, the sharper the bend. 2.5 is a typical value.
+      !!   - \f$ 3 < \gamma \le 6 \f$: any interval, with the bend of \f$ \gamma-3 \f$. 5.5 is a typical value.
+      !!
+      !! The spline bends between the knot and the near end of the interval, which are
+      !! \f$ w = \bar\gamma\,\min(z_i,1-z_i) \f$ interval lengths apart (\f$ \bar\gamma \f$ is \f$ \gamma \f$ or
+      !! \f$ \gamma-3 \f$). At \f$ w = 0 \f$, with three data points in a line, the two coincide in a double
+      !! knot, where \f$ s'' \f$ jumps. If the point is also the end of a line at its other side, the knot is
+      !! triple, and \f$ s' \f$ jumps: the spline follows the two lines. Everywhere else, \f$ s'' \f$ is
+      !! continuous.
+      !!
+      !! The unknowns are the second derivatives at the data points. The equations are the continuity of
+      !! \f$ s' \f$ at the interior points, and that of \f$ s''' \f$ at \f$ x_2 \f$ and \f$ x_{m-1} \f$, which
+      !! are not knots.
+      !!
+      !! @param[in]     m      Number of data points, \f$ m \ge 4 \f$.
+      !! @param[in]     x      Abscissae \f$ x_1 < x_2 < \cdots < x_m \f$.
+      !! @param[in]     y      Ordinates \f$ y_1, y_2, \ldots, y_m \f$.
+      !! @param[in]     gamma  Tautness, \f$ 0 \le \gamma \le 6 \f$.
+      !! @param[in]     nest   Dimension of `t` and `c`; `nest=2*m+1` always suffices.
+      !! @param[out]    n      Total number of knots; 0 on error.
+      !! @param[in,out] t      Knot positions (length `nest`). On exit: `t(1:n)`.
+      !! @param[in,out] c      B-spline coefficients (length `nest`). On exit: `c(1:n-4)`.
+      !! @param[in,out] wrk    Real workspace, length \f$ \ge 14\,m \f$.
+      !! @param[out]    ier    Error flag:
+      !!   - `-1`: normal return.
+      !!   - `1`: `nest` too small.
+      !!   - `10`: invalid input data.
+      !!
+      !! @see de Boor, A Practical Guide to Splines, Ch. XVI (taut splines); cubspl
+      pure subroutine tautsp(m,x,y,gamma,nest,n,t,c,wrk,ier)
+      !  ..scalar arguments..
+      integer(FP_SIZE), intent(in)    :: m,nest
+      real(FP_REAL),    intent(in)    :: gamma
+      integer(FP_SIZE), intent(out)   :: n
+      integer(FP_FLAG), intent(out)   :: ier
+      !  ..array arguments..
+      real(FP_REAL),    intent(in)    :: x(m),y(m)
+      real(FP_REAL),    intent(inout) :: t(nest),c(nest),wrk(2*m,7)
+      !  ..local scalars..
+      real(FP_REAL)    :: d2l,d2r,gam,h,left,right,slope,s3,v
+      integer(FP_SIZE) :: i,j,l
+      logical          :: inflections
+      !  ..local arrays..
+      real(FP_REAL)    :: r(2),e(2),p(2),q(2),pend(2),qend(2)
+      !  ..
+      n   = 0
+      ier = FITPACK_INPUT_ERROR
+      if (m<4 .or. .not.(gamma>=zero .and. gamma<=six)) return
+      if (.not.all(x(1:m-1)<x(2:m))) return
+
+      ier = FITPACK_INSUFFICIENT_STORAGE
+      if (nest<m+4) return
+
+      associate (z=>wrk(:,1),lower=>wrk(:,2),diag=>wrk(:,3),upper=>wrk(:,4),d2=>wrk(:,5), &
+                 dt=>wrk(:,6),d2t=>wrk(:,7))
+
+      !  change of the slope of the data at each interior point.
+      left = (y(2)-y(1))/(x(2)-x(1))
+      do i=2,m-1
+         right = (y(i+1)-y(i))/(x(i+1)-x(i))
+         d2(i) = right-left
+         left  = right
+      end do
+
+      !  the intervals with one more knot: z is not 1/2.
+      inflections = gamma>three
+      gam         = merge(gamma-three,gamma,inflections)
+      z(1:m-1)    = half
+      if (one-third*gam<one) then
+         do i=2,m-2
+            if (.not.inflections .and. d2(i)*d2(i+1)<zero) cycle
+            v = abs(d2(i))+abs(d2(i+1))
+            if (v>zero) z(i) = abs(d2(i+1))/v
+            if (three*min(z(i),one-z(i))>=one) z(i) = half
+         end do
+      end if
+
+      i = m+4+count(not_equal(z(1:m-1),half),kind=FP_SIZE)
+      if (nest<i) return
+      n = i
+
+      !  each interval adds to the equations of its two ends.
+      lower(1:m) = zero
+      diag (1:m) = zero
+      upper(1:m) = zero
+      do i=1,m-1
+         h = x(i+1)-x(i)
+         call bend(z(i),r,e,p,q)
+         diag (i)   = diag(i)+h*e(1)
+         upper(i)   = h*r(2)
+         lower(i+1) = h*r(1)
+         diag (i+1) = h*e(2)
+         if (i==2) then
+            pend(1) = p(1)
+            qend(1) = q(2)
+         end if
+         if (i==m-2) then
+            pend(2) = p(2)
+            qend(2) = q(1)
+         end if
+      end do
+
+      !  the third derivative is continuous at x(2) and x(m-1): that gives the unknowns at x(1) and x(m). at x(2)
+      !  and x(m-1), the unknown is d2/pend, for pend may be zero.
+      left  = (x(2)-x(1))/(x(3)-x(2))
+      right = (x(m)-x(m-1))/(x(m-1)-x(m-2))
+      diag (2)   = (diag(2)+lower(2))*pend(1)+lower(2)*left
+      upper(2)   = upper(2)-lower(2)*left*qend(1)
+      diag (m-1) = (diag(m-1)+upper(m-1))*pend(2)+upper(m-1)*right
+      lower(m-1) = lower(m-1)-upper(m-1)*right*qend(2)
+      lower(3)   = lower(3)*pend(1)
+      upper(m-2) = upper(m-2)*pend(2)
+
+      !  gauss elimination: the diagonal is dominant. between two lines there is no equation, and d2 has no effect.
+      do i=3,m-1
+         v       = lower(i)/diag(i-1)
+         diag(i) = diag(i)-v*upper(i-1)
+         d2(i)   = d2(i)-v*d2(i-1)
+         if (diag(i)<=zero) diag(i) = one
+      end do
+      d2(m-1) = d2(m-1)/diag(m-1)
+      do i=m-2,2,-1
+         d2(i) = (d2(i)-upper(i)*d2(i+1))/diag(i)
+      end do
+
+      d2l     = d2(2)
+      d2r     = d2(m-1)
+      d2(2)   = pend(1)*d2l
+      d2(m-1) = pend(2)*d2r
+      d2(1)   = d2(2)  +left *(d2l-qend(1)*d2(3))
+      d2(m)   = d2(m-1)+right*(d2r-qend(2)*d2(m-2))
+
+      !  the knots from t(4) to t(n-3), with s, s' and s'' at each of them in c, dt and d2t.
+      t(1:3) = x(1)
+      l      = 3
+      do i=1,m-1
+         h     = x(i+1)-x(i)
+         slope = (y(i+1)-y(i))/h
+         call bend(z(i),r,e,p,q)
+         left  = slope-h*(e(1)*d2(i)+r(2)*d2(i+1))
+         right = slope+h*(r(1)*d2(i)+e(2)*d2(i+1))
+
+         if (i/=2 .and. i/=m-1) then
+            l      = l+1
+            t(l)   = x(i)
+            c(l)   = y(i)
+            dt(l)  = left
+            d2t(l) = d2(i)
+         end if
+
+         if (equal(z(i),half)) cycle
+
+         !  a knot in the interval: from the far end, there is one cubic up to it.
+         l = l+1
+         if (z(i)<half) then
+            j     = i+1
+            slope = right
+            t(l)  = min(x(i)+h*gam*z(i),x(i+1))
+         else
+            j     = i
+            slope = left
+            t(l)  = max(x(i+1)-h*gam*(one-z(i)),x(i))
+         end if
+         s3     = (q(2)*d2(i+1)-q(1)*d2(i))/h
+         v      = t(l)-x(j)
+         c(l)   = y(j)+v*(slope+v/two*(d2(j)+v/three*s3))
+         dt(l)  = slope+v*(d2(j)+v/two*s3)
+         d2t(l) = d2(j)+v*s3
+      end do
+      t(n-3:n) = x(m)
+      dt(n-3)  = right
+      d2t(n-3) = d2(m)
+
+      !  the b-spline coefficients. at a triple knot, s' is that of the side of the other knot.
+      c(1) = y(1)
+      do l=4,n-4
+         left   = t(l-1)-t(l)
+         right  = t(l+1)-t(l)
+         c(l-2) = c(l)+dt(l)*(left+right)/three+d2t(l)*left*right/six
+      end do
+      c(n-5) = y(m)+dt(n-3)*(t(n-4)-x(m))/three
+      c(n-4) = y(m)
+
+      end associate
+
+      !  data that are not finite
+      ier = FITPACK_INTERPOLATING_OK
+      if (all(abs(c(1:n-4))<=huge(one))) return
+      n   = 0
+      ier = FITPACK_INPUT_ERROR
+
+      contains
+
+         !> Shape of the spline in an interval, for its left (1) and right (2) end: with the second derivatives
+         !> d2 at the ends, the slope is that of the data minus h*(e(1)*d2(1)+r(2)*d2(2)) at the left end, and
+         !> plus h*(r(1)*d2(1)+e(2)*d2(2)) at the right end. Next to an end, the second derivative goes to zero
+         !> as in a cubic with a p times shorter interval; its third derivative away from the bend is q times
+         !> that of a cubic.
+         pure subroutine bend(z,r,e,p,q)
+            real(FP_REAL), intent(in)  :: z
+            real(FP_REAL), intent(out) :: r(2),e(2),p(2),q(2)
+
+            real(FP_REAL)    :: a,b,d,w
+            integer(FP_SIZE) :: side
+
+            !  one cubic
+            r = one/six
+            e = third
+            p = one
+            q = one
+            if (equal(z,half)) return
+
+            !  a+b=1: the parts of the cubic of the interval, and of the cubic of the bend of width w
+            side = 2
+            if (z<half) side = 1
+            w = min(z,one-z)
+            b = gam*(third-w)/(one-gam*w)
+            a = one-b
+            w = gam*w
+            d = a*w**2+b
+
+            r(side) = w**2/(six*d)
+            e(side) = w*((three*a-one)*w+three*b)/(six*d)
+            p(side) = w*d/(a*w**3+b)
+            q(side) = a*w**2/d
+         end subroutine bend
+
+      end subroutine tautsp
 
 
 
@@ -18257,12 +18499,13 @@ module fitpack_core
       !! \f$ [t_l, t_{l+1}] \f$. Uses continuity of the spline and its derivative to
       !! propagate endpoint values across intervals, calling fpcuro for each cubic piece.
       !!
-      !! @param[in]  t      Knot positions (length \f$ n \f$). Must satisfy \f$ n \ge 8 \f$.
+      !! @param[in]  t      Knot positions (length \f$ n \f$). Must satisfy \f$ n \ge 8 \f$. A knot inside
+      !!                    the range can be multiple.
       !! @param[in]  n      Total number of knots.
       !! @param[in]  c      B-spline coefficients (length \f$ n \f$).
       !! @param[out] zeros  Array of zeros found (length `mest`).
       !! @param[in]  mest   Maximum number of zeros that can be stored.
-      !! @param[out] m      Actual number of zeros found.
+      !! @param[out] m      Actual number of zeros found; 0 for invalid input data.
       !! @param[out] ier    Error flag:
       !!   - `0`: normal return.
       !!   - `1`: number of zeros exceeds `mest`.
@@ -18283,7 +18526,7 @@ module fitpack_core
       real(FP_REAL), intent(out) :: zeros(mest)
       !  ..local scalars..
       integer(FP_SIZE) :: i,j,l,n4
-      real   (FP_REAL) :: ah,a0,a1,a2,a3,bh,b0,b1,c1,c2,c3,c4,c5,d4,d5,h1,h2,t1,t2,t3,t4,t5
+      real   (FP_REAL) :: ah,a0,a1,a2,a3,bh,b0,b1,h1
       logical(FP_BOOL) :: z0,z1,z2,z3,z4,nz0,nz1,nz2,nz3,nz4
       !  ..local array..
       real(FP_REAL) :: y(3)
@@ -18304,61 +18547,31 @@ module fitpack_core
         if (t(j)<t(j-1)) return
         j = j-1
       end do
-      if (any(t(4:n4)>=t(5:n4+1))) return
+      if (any(t(4:n4)>t(5:n4+1)) .or. .not.t(4)<t(n4+1)) return
 
       !  the problem considered reduces to finding the zeros of the cubic polynomials pl(x) which define
       !  the cubic spline in each knot interval t(l)<=x<=t(l+1). a zero of pl(x) is also a zero of s(x) on
       !  the condition that it belongs to the knot interval. the cubic polynomial pl(x) is determined by
       !  computing s(t(l)), s'(t(l)),s(t(l+1)) and s'(t(l+1)). in fact we only have to compute s(t(l+1))
       !  and s'(t(l+1)); because of the continuity conditions of splines and their derivatives, the value
-      !  of s(t(l)) and s'(t(l)) is already known from the foregoing knot interval.
+      !  of s(t(l)) and s'(t(l)) is already known from the foregoing knot interval, unless t(l) is a
+      !  multiple knot: s'(x) can jump there.
       ier = FITPACK_OK
 
-      !  evaluate some constants for the first knot interval
-      h1 = t(4)-t(3)
-      h2 = t(5)-t(4)
-      t1 = t(4)-t(2)
-      t2 = t(5)-t(3)
-      t3 = t(6)-t(4)
-      t4 = t(5)-t(2)
-      t5 = t(6)-t(3)
-      !  calculate a0 = s(t(4)) and ah = s'(t(4)).
-      c1 = c(1)
-      c2 = c(2)
-      c3 = c(3)
-      c4 = (c2-c1)/t4
-      c5 = (c3-c2)/t5
-      d4 = (h2*c1+t1*c2)/t4
-      d5 = (t3*c2+h1*c3)/t5
-      a0 = (h2*d4+h1*d5)/t2
-      ah = three*(h2*c4+h1*c5)/t2
-
-      z1  = .not.ah<zero
-      nz1 = .not.z1
-
-      m = 0
       !  main loop for the different knot intervals.
       knot_intervals: do l=4,n4
 
-      !  evaluate some constants for the knot interval t(l) <= x <= t(l+1).
-        h1 = h2
-        h2 = t(l+2)-t(l+1)
-        t1 = t2
-        t2 = t3
-        t3 = t(l+3)-t(l+1)
-        t4 = t5
-        t5 = t(l+3)-t(l)
+        !  no interval between two coincident knots
+        if (.not.t(l)<t(l+1)) cycle knot_intervals
+        h1 = t(l+1)-t(l)
 
         !  find a0 = s(t(l)), ah = s'(t(l)), b0 = s(t(l+1)) and bh = s'(t(l+1)).
-        c1 = c2
-        c2 = c3
-        c3 = c(l)
-        c4 = c5
-        c5 = (c3-c2)/t5
-        d4 = (h2*c1+t1*c2)/t4
-        d5 = (h1*c3+t3*c2)/t5
-        b0 = (h2*d4+h1*d5)/t2
-        bh = three*(h2*c4+h1*c5)/t2
+        if (l==4 .or. .not.t(l-1)<t(l)) then
+           call value_and_slope(l,a0,ah)
+           z1  = .not.ah<zero
+           nz1 = .not.z1
+        end if
+        call value_and_slope(l+1,b0,bh)
 
         !  calculate the coefficients a0,a1,a2 and a3 of the cubic polynomial
         !  pl(x) = ql(y) = a0+a1*y+a2*y**2+a3*y**3 ; y = (x-t(l))/(t(l+1)-t(l)).
@@ -18418,6 +18631,32 @@ module fitpack_core
         zeros(m) = zeros(i)
       end do filter_duplicates
       return
+
+      contains
+
+         !  value and slope of s(x) at knot t(i), from B-splines i-3, i-2, i-1. At a multiple knot, i is
+         !  its first index for the values on its left, and its last index for the values on its right.
+         pure subroutine value_and_slope(i,s,ds)
+            integer(FP_SIZE), intent(in) :: i
+            real(FP_REAL), intent(out) :: s,ds
+
+            real(FP_REAL) :: h1,h2,t1,t2,t3,t4,t5,c4,c5,d4,d5
+
+            h1 = t(i)-t(i-1)
+            h2 = t(i+1)-t(i)
+            t1 = t(i)-t(i-2)
+            t2 = t(i+1)-t(i-1)
+            t3 = t(i+2)-t(i)
+            t4 = t(i+1)-t(i-2)
+            t5 = t(i+2)-t(i-1)
+            c4 = (c(i-2)-c(i-3))/t4
+            c5 = (c(i-1)-c(i-2))/t5
+            d4 = (h2*c(i-3)+t1*c(i-2))/t4
+            d5 = (h1*c(i-1)+t3*c(i-2))/t5
+            s  = (h2*d4+h1*d5)/t2
+            ds = three*(h2*c4+h1*c5)/t2
+
+         end subroutine value_and_slope
 
       end subroutine sproot
 

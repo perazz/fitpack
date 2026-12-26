@@ -236,6 +236,10 @@ public:
         return fitpack_curve_c_interpolate_ends(as<fitpack_curve_c>(), left, right, left_value, right_value);
     }
 
+    virtual int32_t interpolate_taut(double* gamma = nullptr) {
+        return fitpack_curve_c_interpolate_taut(as<fitpack_curve_c>(), gamma);
+    }
+
     virtual int32_t least_squares(double* smoothing = nullptr, bool* reset_knots = nullptr) {
         return fitpack_curve_c_least_squares(as<fitpack_curve_c>(), smoothing, reset_knots);
     }
@@ -786,6 +790,9 @@ public:
     {
         return interpolate_ends(&left, &right, &left_value, &right_value);
     }
+
+    //! @brief Taut interpolating cubic. gamma: from 0.0 (the cubic of interpolate) to 6.0.
+    FP_FLAG interpolate_taut(FP_REAL gamma) { return interpolate_taut(&gamma); }
 
     //! @brief Evaluate the curve at x, reporting the status through @p ierr.
     FP_REAL eval(FP_REAL x, FP_FLAG* ierr)

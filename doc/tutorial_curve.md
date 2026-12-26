@@ -219,6 +219,28 @@ by default:
 Two data points are enough. The weights are not used. The result is an ordinary
 curve of degree 3 for `eval`, `dfdx`, `integral`, `zeros` and `insert_knot`.
 
+### Taut Splines
+
+Near a steep change of the data, an interpolating cubic overshoots. A taut
+spline does so less, or not at all:
+
+```fortran
+call curve%new_points(x, y)
+ierr = curve%interpolate_taut(gamma=2.5_FP_REAL)
+```
+
+\image html taut_spline.png "Interpolation of a step with gamma=0 and gamma=2.5"
+
+`gamma` goes from 0 to 6. At 0, the spline is that of `interpolate`. Up to 3, it
+gets more knots where the data bend sharply; 2.5 is a typical value and the
+default. Above 3, it also gets them near the inflection points of the data; 5.5
+is a typical value.
+
+At least four data points are necessary. The weights are not used. The result is
+an ordinary curve of degree 3. Where the data go from a straight line into a
+bend, it has a double knot, and its second derivative jumps there. The Fourier
+coefficients are not available for a curve with such a knot.
+
 ### Smoothing Sweep
 
 When the appropriate smoothing level is unknown, try a sequence of \f$ S \f$
@@ -253,6 +275,7 @@ A good fit typically shows a "knee" where adding more knots (decreasing
 | `curve\%zeros(ierr)` | All zeros of \f$ s(x) \f$ (cubic splines only) |
 | `curve\%interpolate()` | Exact interpolation (\f$ S = 0 \f$) |
 | `curve\%interpolate_ends(left, right, left_value, right_value)` | Cubic interpolation with a condition at each end |
+| `curve\%interpolate_taut(gamma)` | Taut cubic interpolation, with less overshoot near steep changes |
 | `curve\%knots` | Number of knots in the current fit |
 | `curve\%mse()` | Weighted residual sum of squares \f$ f_p \f$ |
 | `curve\%smoothing` | Current smoothing parameter \f$ S \f$ |
