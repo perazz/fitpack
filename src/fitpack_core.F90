@@ -16007,6 +16007,7 @@ module fitpack_core
       if (iopt<0) then
 
           if (nu<8 .or. nu>nuest) return
+          if (nv<8 .or. nv>nvest) return
 
           ub = u(1)
           ue = u(mu)
@@ -16020,9 +16021,6 @@ module fitpack_core
               ier = fpchep(u,mu,tu,nu,DEGREE_3)
           endif u_period
           if (ier/=FITPACK_OK) return
-
-
-          if (nv<8 .or. nv>nvest) return
 
           vb = v(1)
           ve = v(mv)
@@ -17132,9 +17130,10 @@ module fitpack_core
 
       if (iopt<0) then
 
+          if (any(n<nmin .or. n>nest)) return
+
           !  least-squares spline on given knots: validate the knot set per axis.
           do d=1,dims
-             if (n(d)<nmin(d) .or. n(d)>nest(d)) return
              t(1:k1(d),d)        = lo(d)
              t(n(d)-k(d):n(d),d) = hi(d)
              ier = fpchec(xg(1:m(d),d),m(d),t(1:n(d),d),n(d),k(d))

@@ -79,6 +79,7 @@ module fitpack_curve_tests
     public :: test_polar_comm_boundary
     public :: test_fourier_precision
     public :: test_periodic_end_knots
+    public :: test_grid_knot_counts
     public :: test_continued_pole_fit
     public :: test_least_squares_pole_flags
     public :: test_end_conditions
@@ -3984,6 +3985,57 @@ module fitpack_curve_tests
           end function passed
 
     end function test_periodic_end_knots
+    ! A least-squares fit on a grid refuses a wrong number of knots in each direction, also when the
+    ! knots of the other direction are right
+    logical function test_grid_knot_counts() result(success)
+
+       integer, parameter          :: m = 9, nest = 14, lwrk = 5000, kwrk = 200
+       integer(FP_SIZE), parameter :: right = 8, wrong(3) = [7,0,nest+1]
+
+       real(FP_REAL)    :: x(m,2),z(m,m),tx(nest),ty(nest),t(nest,2),c(nest*nest),wrk(lwrk),fp
+       integer(FP_SIZE) :: n(2),iwrk(kwrk)
+       integer(FP_FLAG) :: ierr
+       integer          :: i,j,dir
+
+       x = spread([(real(i-1,FP_REAL)/(m-1),i=1,m)],2,2)
+       z = reshape([((x(i,1)*x(j,2),j=1,m),i=1,m)],[m,m])
+
+       n = right
+       call fit_grids()
+       if (.not.success) return
+
+       do dir=1,2
+          do i=1,size(wrong)
+             n      = right
+             n(dir) = wrong(i)
+             call fit_grids()
+             if (.not.success) return
+          end do
+       end do
+
+       contains
+
+          subroutine fit_grids()
+             call parsur(IOPT_NEW_LEASTSQUARES,[0,0],1,m,x(:,1),m,x(:,2),[z],zero,nest,nest, &
+                         n(1),tx,n(2),ty,c,fp,wrk,lwrk,iwrk,kwrk,ierr)
+             success = expected('parsur')
+             if (.not.success) return
+             call regrid(IOPT_NEW_LEASTSQUARES,2,[m,m],x,[z],[zero,zero],[one,one],[3,3],zero,[nest,nest], &
+                         n,t,c,fp,wrk,lwrk,iwrk,kwrk,ierr)
+             success = expected('regrid')
+          end subroutine fit_grids
+
+          logical function expected(what)
+             character(*), intent(in) :: what
+             if (all(n==right)) then
+                expected = FITPACK_SUCCESS(ierr)
+             else
+                expected = ierr==FITPACK_INPUT_ERROR
+             end if
+             if (.not.expected) print *, '[test_grid_knot_counts] ',what,': knots=',n,' ierr=',ierr
+          end function expected
+
+    end function test_grid_knot_counts
 
     ! A continued fit of data on a polar or sphere grid keeps the knots of the last fit: here it takes
     ! the same path as a new fit with the same smoothing, so both give the same spline.
