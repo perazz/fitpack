@@ -1775,7 +1775,7 @@ module fitpack_curve_tests
             end if
 
             ! Check buffer contents, bit for bit
-            if (any(transfer(buf1,[0_FP_SIZE]) /= transfer(buf2,[0_FP_SIZE]))) then
+            if (.not.same_bits(buf1,buf2)) then
                 print *, PREFIX//name//': buffer contents mismatch, max diff = ', maxval(abs(buf1-buf2))
                 return
             end if
@@ -1939,16 +1939,12 @@ module fitpack_curve_tests
              class(fitpack_fitter), intent(in) :: one_object,other
              character(*), intent(in) :: name
              real(FP_COMM), allocatable :: buf1(:),buf2(:)
-             integer(FP_SIZE), allocatable :: bits1(:),bits2(:)
 
              allocate(buf1(one_object%comm_size()),buf2(other%comm_size()),source=0.0_FP_COMM)
              call one_object%comm_pack(buf1)
              call other%comm_pack(buf2)
-             bits1 = transfer(buf1,[0_FP_SIZE])
-             bits2 = transfer(buf2,[0_FP_SIZE])
 
-             same = size(bits1)==size(bits2)
-             if (same) same = all(bits1==bits2)
+             same = same_bits(buf1,buf2)
              if (.not.same) print *, '[test_comm_repeatable] two buffers of the same ',name,' differ'
           end function same
 
@@ -3353,6 +3349,19 @@ module fitpack_curve_tests
        forall(i=1:nx) linspace(i) = x1+dx*(i-1)
 
     end function linspace
+
+    ! Compare two communication buffers bit for bit. One slot at a time: a transfer of a whole
+    ! buffer needs a temporary that overflows the stack of the Intel compilers
+    pure logical function same_bits(buf1,buf2)
+       real(FP_COMM), intent(in) :: buf1(:),buf2(:)
+       integer(FP_SIZE) :: i
+
+       same_bits = size(buf1)==size(buf2)
+       do i = 1, merge(size(buf1),0,same_bits)
+          same_bits = same_bits .and. all(transfer(buf1(i),[0_FP_SIZE])==transfer(buf2(i),[0_FP_SIZE]))
+       end do
+
+    end function same_bits
 
     ! Flatten 1D grid vectors into scattered (x,y) coordinate arrays
     pure subroutine meshgrid(xg, yg, xs, ys)
