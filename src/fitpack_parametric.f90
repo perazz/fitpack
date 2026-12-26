@@ -33,6 +33,7 @@
 module fitpack_parametric_curves
     use fitpack_core
     use fitpack_fitters
+    use ieee_arithmetic, only: ieee_value,ieee_quiet_nan
     implicit none
     private
 
@@ -490,6 +491,8 @@ module fitpack_parametric_curves
         !    m    : integer, giving the number of points where s(u) must be evaluated.
         !    mx   : integer, giving the dimension of the array x. mx >= m*idim
 
+        ier = FITPACK_INPUT_ERROR
+        if (this%knots>0) &
         call curev(idim=this%idim,&                ! dimension of the spline curve
                    t=this%t,&                      ! the position of the knots
                    n=this%knots,&                  ! total number of knots of s(u(x))
@@ -499,6 +502,8 @@ module fitpack_parametric_curves
                    u=u,m=npts,&                    ! the points where s(u) must be evaluated.
                    x=x,mx=size(x), &               ! the predictions
                    ier=ier)
+
+        if (.not.FITPACK_SUCCESS(ier)) x = ieee_value(0.0_FP_REAL,ieee_quiet_nan)
 
         call fitpack_error_handling(ier,ierr,'evaluate 1d spline')
 
@@ -656,12 +661,14 @@ module fitpack_parametric_curves
        ! Choose order
        ddx_order = max(0,order)
 
-       ierr0 = FITPACK_OK
+       ddx   = ieee_value(0.0_FP_REAL,ieee_quiet_nan)
+       ierr0 = FITPACK_INPUT_ERROR
 
        !  subroutine cualde evaluates at the point u all the derivatives
        !                (l)
        !     d(j,l) = sj   (u) ,l=0,1,...,k, j=1,2,...,idim
        !  of a spline curve s(u) of order k1 (degree k=k1-1) and dimension idim.
+       if (this%knots>0) &
        call cualde(this%idim,    & ! Number of dimensions
                    this%t,       & ! Position of the knots
                    this%knots,   & ! Number of knots
@@ -674,7 +681,7 @@ module fitpack_parametric_curves
                    ierr0)          ! Output flag
 
        ! Derivative order is 0:k <- extract derivative
-       ddx = this%dd(:,ddx_order)
+       if (FITPACK_SUCCESS(ierr0)) ddx = this%dd(:,ddx_order)
 
        call fitpack_error_handling(ierr0,ierr,'evaluate derivative')
 
@@ -696,12 +703,14 @@ module fitpack_parametric_curves
 
        integer :: ierr0
 
-       ierr0 = FITPACK_OK
+       ddx   = ieee_value(0.0_FP_REAL,ieee_quiet_nan)
+       ierr0 = FITPACK_INPUT_ERROR
 
        !  subroutine cualde evaluates at the point u all the derivatives
        !                (l)
        !     d(j,l) = sj   (u) ,l=0,1,...,k, j=1,2,...,idim
        !  of a spline curve s(u) of order k1 (degree k=k1-1) and dimension idim.
+       if (this%knots>0) &
        call cualde(this%idim,    & ! Number of dimensions
                    this%t,       & ! Position of the knots
                    this%knots,   & ! Number of knots
@@ -714,7 +723,7 @@ module fitpack_parametric_curves
                    ierr0)          ! Output flag
 
        ! Derivative order is 0:k <- extract derivative
-       ddx = this%dd(:,0:this%order)
+       if (FITPACK_SUCCESS(ierr0)) ddx = this%dd(:,0:this%order)
 
        call fitpack_error_handling(ierr0,ierr,'evaluate all derivatives')
 
@@ -769,6 +778,7 @@ module fitpack_parametric_curves
 
        integer :: i,ierr0
 
+       ddx = ieee_value(0.0_FP_REAL,ieee_quiet_nan)
        do i=1,size(u)
           ddx(:,i) = curve_derivative(this,u(i),order,ierr0)
           if (.not.FITPACK_SUCCESS(ierr0)) exit

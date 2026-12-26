@@ -65,6 +65,7 @@ program test
         call add_test(test_comm_repeatable())
         call add_test(test_core_c_names())
         call add_test(test_eval_without_fit())
+        call add_test(test_all_results_without_fit())
         call add_test(test_umbrella_api())
         call add_test(test_convex_fit())
         call add_test(test_convex_least_squares())

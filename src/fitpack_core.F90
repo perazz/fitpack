@@ -1080,7 +1080,7 @@ module fitpack_core
       !  before starting computations a data check is made. if the input data
       !  are invalid control is immediately repassed to the calling program.
       ier = FITPACK_INPUT_ERROR
-      if(nd<(k1*idim)) return
+      if(nd<(k1*idim) .or. n<2*k1) return
       nk1 = n-k1
       if(u<t(k1) .or. u>t(nk1+1)) return
 
@@ -1152,10 +1152,13 @@ module fitpack_core
       ! Check enough output space
       if (mx<(m*idim)) return
 
+      ! Check enough knots
+      k1  = k+1
+      if (n<2*k1) return
+
       ier = FITPACK_OK
 
       !  fetch tb and te, the boundaries of the approximation interval.
-      k1  = k+1
       nk1 = n-k1
       tb  = t(k1)
       te  = t(nk1+1)
@@ -17061,6 +17064,7 @@ module fitpack_core
       !  before starting computations a data check is made. if the input data
       !  are invalid control is immediately repassed to the calling program.
       ier = FITPACK_INPUT_ERROR
+      if (n<2*k1) return
       nk1 = n-k1
 
       if (x<t(k1) .or. x>t(nk1+1)) return
@@ -18322,7 +18326,8 @@ module fitpack_core
           lwrk<4*muv    .or. &
           kwrk<muv      .or. &
           mu<1          .or. &
-          mv<1)         return
+          mv<1          .or. &
+          min(nu,nv)<8) return
 
       if (mu>1 .and. any(u(2:mu)<u(1:mu-1))) return
       if (mv>1 .and. any(v(2:mv)<v(1:mv-1))) return

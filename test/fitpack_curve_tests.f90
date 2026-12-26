@@ -54,6 +54,7 @@ module fitpack_curve_tests
     public :: test_comm_repeatable
     public :: test_core_c_names
     public :: test_eval_without_fit
+    public :: test_all_results_without_fit
     public :: test_umbrella_api
     public :: test_convex_fit
     public :: test_convex_least_squares
@@ -2026,6 +2027,79 @@ module fitpack_curve_tests
           end function nan_results
 
     end function test_eval_without_fit
+
+    ! Integral, derivatives, Fourier coefficients and zeros of a curve, and the evaluations of the
+    ! parametric curves and surfaces, before the first fit and with too few knots
+    logical function test_all_results_without_fit() result(success)
+
+       type(fitpack_curve)              :: curve
+       type(fitpack_parametric_curve)   :: pcurve
+       type(fitpack_parametric_surface) :: psurf
+       real(FP_REAL)    :: x(6),z(6,6,3)
+       integer          :: i
+
+       x = linspace(zero,one,6)
+       forall (i=1:3) z(:,:,i) = spread(x**i,2,6)
+
+       ! No data
+       success = curve_is_nan() .and. pcurve_is_nan() .and. psurf_is_nan()
+
+       ! Data, but no fit
+       call curve%new_points(x,x**2)
+       call pcurve%new_points(transpose(z(:,1,1:2)))
+       call psurf%new_points(x,x,z)
+       success = success .and. curve_is_nan() .and. pcurve_is_nan() .and. psurf_is_nan()
+
+       ! Fits whose knots do not make a cubic spline
+       success = success .and. FITPACK_SUCCESS(curve%interpolate())  &
+                         .and. FITPACK_SUCCESS(pcurve%interpolate()) &
+                         .and. FITPACK_SUCCESS(psurf%interpolate())
+       curve%knots  = 7
+       pcurve%knots = 7
+       psurf%knots  = [8,7]
+       success = success .and. all(ieee_is_nan(curve%dfdx_all(half))) .and. pcurve_is_nan() .and. psurf_is_nan()
+
+       contains
+
+          logical function curve_is_nan() result(ok)
+             real(FP_REAL) :: a(2),b(2),d(4)
+             integer(FP_FLAG) :: flag(3)
+
+             ok = ieee_is_nan(curve%integral(zero,one)) .and. all(ieee_is_nan(curve%dfdx_all(half)))
+             d  = curve%dfdx_all(half,flag(1))
+             ok = ok .and. all(ieee_is_nan(d))
+             call curve%fourier_coefficients([one,two],a,b,flag(2))
+             ok = ok .and. all(ieee_is_nan([a,b]))
+             ok = ok .and. size(curve%zeros(flag(3)))==0
+             ok = ok .and. all(flag==[FITPACK_INPUT_ERROR,FITPACK_INSUFFICIENT_KNOTS,FITPACK_INSUFFICIENT_KNOTS])
+             if (.not.ok) print *, '[test_all_results_without_fit] curve: ',flag,d,a,b
+
+          end function curve_is_nan
+
+          logical function pcurve_is_nan() result(ok)
+             integer(FP_FLAG) :: flag(5)
+
+             ok = all(ieee_is_nan(pcurve%eval(x,flag(1))))
+             ok = ok .and. all(ieee_is_nan(pcurve%eval(half,flag(2))))
+             ok = ok .and. all(ieee_is_nan(pcurve%dfdx(x,1,flag(3))))
+             ok = ok .and. all(ieee_is_nan(pcurve%dfdx(half,1,flag(4))))
+             ok = ok .and. all(ieee_is_nan(pcurve%dfdx_all(half,flag(5))))
+             ok = ok .and. all(flag==FITPACK_INPUT_ERROR)
+             if (.not.ok) print *, '[test_all_results_without_fit] parametric curve: ',flag
+
+          end function pcurve_is_nan
+
+          logical function psurf_is_nan() result(ok)
+             integer(FP_FLAG) :: flag(2)
+
+             ok = all(ieee_is_nan(psurf%eval(x,x,flag(1))))
+             ok = ok .and. all(ieee_is_nan(psurf%eval(half,half,flag(2))))
+             ok = ok .and. all(flag==FITPACK_INPUT_ERROR)
+             if (.not.ok) print *, '[test_all_results_without_fit] parametric surface: ',flag
+
+          end function psurf_is_nan
+
+    end function test_all_results_without_fit
 
 
 
