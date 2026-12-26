@@ -334,6 +334,9 @@ module fitpack_curves
         !           6 (FITPACK_INVALID_RANGE) and the subroutine returns, and if 3
         !           the spline evaluates to the value of the nearest boundary point.
 
+        ! There is no spline before the first fit
+        ier = FITPACK_INPUT_ERROR
+        if (this%knots>0) &
         call splev(t=this%t,&                      ! the position of the knots
                    n=this%knots,&                  ! total number of knots of s(x)
                    c=this%c,&                      ! the b-spline coefficients
@@ -379,6 +382,9 @@ module fitpack_curves
         !           6 (FITPACK_INVALID_RANGE) and the subroutine returns, and if 3
         !           the spline evaluates to the value of the nearest boundary point.
 
+        ! There is no spline before the first fit
+        ier = FITPACK_INPUT_ERROR
+        if (this%knots>0) &
         call splev(t=this%t,&                      ! the position of the knots
                    n=this%knots,&                  ! total number of knots of s(x)
                    c=this%c,&                      ! the b-spline coefficients
@@ -516,6 +522,9 @@ module fitpack_curves
 
        !  subroutine splder evaluates in a number of points x(i),i=1,2,...,m the derivative of
        !  order nu of a spline s(x) of degree k, given in its b-spline representation.
+       ! There is no spline before the first fit
+       ierr0 = FITPACK_INPUT_ERROR
+       if (this%knots>0) &
        call splder(this%t,     & ! Position of the knots
                    this%knots, & ! Number of knots
                    this%c,     & ! spline coefficients

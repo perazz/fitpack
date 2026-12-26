@@ -25,6 +25,7 @@ module fitpack_curve_tests
     use fitpack_core_c, only: splint_c,fourco_c,sproot_c,surfit_c,regrid_c,polar_c,pogrid_c, &
                               sphere_c,spgrid_c,parsur_c,bispeu_c,bispev_c,parder_c
     use iso_c_binding, only: c_int8_t,c_funloc,c_associated
+    use ieee_arithmetic, only: ieee_is_nan
     use iso_fortran_env, only: output_unit
 
 
@@ -51,6 +52,7 @@ module fitpack_curve_tests
     public :: test_comm_packed_arrays
     public :: test_comm_repeatable
     public :: test_core_c_names
+    public :: test_eval_without_fit
     public :: test_umbrella_api
     public :: test_convex_fit
     public :: test_convex_least_squares
@@ -1966,6 +1968,41 @@ module fitpack_curve_tests
        if (.not.success) print *, '[test_core_c_names] a C entry has no address'
 
     end function test_core_c_names
+
+    ! A curve has no value and no derivative before its first fit
+    logical function test_eval_without_fit() result(success)
+
+       type(fitpack_curve) :: curve
+       real(FP_REAL)       :: x(5),y(5),wrk(7)
+       integer(FP_FLAG)    :: ierr(6)
+       integer             :: i
+
+       x = linspace(zero,one,5)
+
+       ! No data
+       y = curve%eval(x)
+       success = all(ieee_is_nan(y))
+       y = curve%eval(x,ierr(1))
+       y = curve%dfdx(x,1,ierr(2))
+
+       ! Data, but no fit
+       call curve%new_points(x,x**2)
+       y = curve%eval(x)
+       success = success .and. all(ieee_is_nan(y))
+       y = curve%eval(x,ierr(3))
+       y = curve%dfdx(x,1,ierr(4))
+
+       ! Core routines: a cubic spline has at least 8 knots
+       call splev([(real(i,FP_REAL),i=1,7)],7_FP_SIZE,[(one,i=1,7)],3_FP_SIZE,x,y,5_FP_SIZE, &
+                  OUTSIDE_EXTRAPOLATE,ierr(5))
+       call splder([(real(i,FP_REAL),i=1,7)],7_FP_SIZE,[(one,i=1,7)],3_FP_SIZE,1_FP_SIZE,x,y,5_FP_SIZE, &
+                   OUTSIDE_EXTRAPOLATE,wrk,ierr(6))
+
+       success = success .and. all(ierr==FITPACK_INPUT_ERROR)
+       if (.not.success) print *, '[test_eval_without_fit] ierr=',ierr
+
+    end function test_eval_without_fit
+
 
 
 

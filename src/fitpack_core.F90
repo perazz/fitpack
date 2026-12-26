@@ -17843,7 +17843,7 @@ module fitpack_core
       !! spline whose B-spline coefficients are computed via the de Boor recurrence.
       !!
       !! @param[in]     t    Knot positions (length \f$ n \f$).
-      !! @param[in]     n    Total number of knots.
+      !! @param[in]     n    Total number of knots, \f$ n \ge 2(k+1) \f$.
       !! @param[in]     c    B-spline coefficients (length \f$ n \f$).
       !! @param[in]     k    Degree of the spline.
       !! @param[in]     nu   Order of derivative, \f$ \nu \ge 0 \f$. For \f$ \nu > k \f$ the derivative
@@ -17883,7 +17883,7 @@ module fitpack_core
       !  are invalid control is immediately repassed to the calling program.
       ier = FITPACK_INPUT_ERROR
       if (nu<0) return
-      if (m<1) return
+      if (m<1 .or. n<2*(k+1)) return
 
       ier = FITPACK_OK
 
@@ -17965,7 +17965,7 @@ module fitpack_core
       !! degree \f$ k \f$), evaluates \f$ s(x_i) \f$ for \f$ i = 1,\ldots,m \f$.
       !!
       !! @param[in]  t    Knot positions (length \f$ n \f$).
-      !! @param[in]  n    Total number of knots.
+      !! @param[in]  n    Total number of knots. Must satisfy \f$ n \ge 2(k+1) \f$.
       !! @param[in]  c    B-spline coefficients (length \f$ n \f$).
       !! @param[in]  k    Degree of the spline.
       !! @param[in]  x    Evaluation points (length \f$ m \f$).
@@ -18000,7 +18000,7 @@ module fitpack_core
       !  before starting computations a data check is made. if the input data
       !  are invalid control is immediately repassed to the calling program.
       ier = FITPACK_INPUT_ERROR
-      if (m<1) return
+      if (m<1 .or. n<2*(k+1)) return
 
       ier = FITPACK_OK
       !  fetch tb and te, the boundaries of the approximation interval.
