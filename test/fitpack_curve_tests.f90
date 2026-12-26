@@ -4103,6 +4103,32 @@ module fitpack_curve_tests
        ierr = convex%interpolate_ends()
        call check(ierr==FITPACK_INPUT_ERROR .and. convex%knots==0,'convex curve')
 
+       ! The degree is that of the last fit
+       ierr = curve%new_fit(x,y,order=5_FP_SIZE)
+       call check(FITPACK_SUCCESS(ierr) .and. curve%order==5,'quintic fit')
+       ierr = curve%interpolate_ends(left=3_FP_FLAG)
+       call check(ierr==FITPACK_INPUT_ERROR .and. curve%order==5,'degree after an unknown condition')
+
+       ! A curve of another type keeps its fit, and continues from it
+       ierr = periodic%fit(smoothing=0.1_FP_REAL)
+       call check(FITPACK_SUCCESS(ierr) .and. periodic%knots>0,'periodic fit')
+       ye   = periodic%eval(xe)
+       ierr = periodic%interpolate_ends()
+       call check(ierr==FITPACK_INPUT_ERROR .and. all(equal(periodic%eval(xe),ye)),'fit of a periodic curve')
+       ierr = periodic%fit(smoothing=0.01_FP_REAL,keep_knots=.true.)
+       call check(FITPACK_SUCCESS(ierr) .and. periodic%knots>0,'periodic curve continued')
+
+       y    = exp(half*x)
+       call convex%new_points(x,y)
+       ierr = convex%set_convexity(spread(-one,1,M))
+       ierr = convex%fit(smoothing=0.1_FP_REAL)
+       call check(FITPACK_SUCCESS(ierr) .and. convex%knots>0,'convex fit')
+       ye   = convex%eval(xe)
+       ierr = convex%interpolate_ends()
+       call check(ierr==FITPACK_INPUT_ERROR .and. all(equal(convex%eval(xe),ye)),'fit of a convex curve')
+       ierr = convex%fit(smoothing=0.01_FP_REAL,keep_knots=.true.)
+       call check(FITPACK_SUCCESS(ierr) .and. convex%knots>0,'convex curve continued')
+
        contains
 
           subroutine check(ok,what)

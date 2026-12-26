@@ -421,7 +421,7 @@ module fitpack_curves
     !!
     !! Each end is not-a-knot (`END_NOT_A_KNOT`, as in `interpolate`), or it has a given first
     !! (`END_FIRST_DERIVATIVE`) or second (`END_SECOND_DERIVATIVE`) derivative. The weights are not used.
-    !! After an error, the curve has no spline.
+    !! After an error of the data or of a condition, the curve has no spline.
     !!
     !! @param[in,out] this         The curve; its data points come from `new_points`.
     !! @param[in]     left         Condition at the first point. Default: `END_NOT_A_KNOT`.
@@ -430,7 +430,7 @@ module fitpack_curves
     !! @param[in]     right_value  Derivative at the last point. Default: 0.
     !! @return Error flag: `FITPACK_INTERPOLATING_OK`, or `FITPACK_INPUT_ERROR` for fewer than 2 points,
     !!         repeated abscissae, or an unknown condition. Also for a periodic curve, which has no ends,
-    !!         and for a convex curve, whose constraints this spline does not satisfy.
+    !!         and for a convex curve, whose constraints this spline does not satisfy: these two do not change.
     !!
     !! @see cubspl
     integer(FP_FLAG) function interpolate_ends(this,left,right,left_value,right_value) result(ierr)
@@ -449,22 +449,25 @@ module fitpack_curves
         if (present(left_value))  derivative(1) = left_value
         if (present(right_value)) derivative(2) = right_value
 
-        ierr       = FITPACK_INPUT_ERROR
-        this%knots = 0
+        ierr = FITPACK_INPUT_ERROR
 
         select type (curve => this)
 
            type is (fitpack_curve)
 
               ! The next fit starts with new knots
-              curve%order     = DEGREE_3
-              curve%smoothing = zero
-              curve%fp        = zero
-              curve%iopt      = IOPT_NEW_SMOOTHING
+              curve%knots = 0
+              curve%iopt  = IOPT_NEW_SMOOTHING
 
               if (curve%m>0) &
               call cubspl(curve%m,curve%x,curve%y,ends(1),ends(2),derivative(1),derivative(2), &
                           curve%nest,curve%knots,curve%t,curve%c,curve%wrk,ierr)
+
+              if (FITPACK_SUCCESS(ierr)) then
+                 curve%order     = DEGREE_3
+                 curve%smoothing = zero
+                 curve%fp        = zero
+              end if
 
         end select
 
