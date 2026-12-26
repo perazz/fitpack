@@ -165,12 +165,15 @@ call gsph%BC_south_pole(z0=z_south, exact=.true., differentiable=.true.)
 ierr = gsph%fit(smoothing=zero)  ! Re-fit to apply new BCs
 ```
 
+With `differentiable=.true.`, these calls also set the gradient at the pole to zero: give
+`zero_grad=.false.` when the gradient of the function is not zero there.
+
 | Argument | Type | Effect |
 |----------|------|--------|
 | `z0` | `real(FP_REAL)` | Prescribe the function value at the pole |
 | `exact` | `logical` | `.true.`: spline passes exactly through `z0`; `.false.`: treated as data |
 | `differentiable` | `logical` | `.true.`: enforce \f$ C^1 \f$ continuity at the pole |
-| `zero_grad` | `logical` | `.true.`: enforce \f$ \nabla s = 0 \f$ at the pole |
+| `zero_grad` | `logical` | `.true.` (default): enforce \f$ \nabla s = 0 \f$ at the pole |
 
 When `z0` is omitted, no function-value constraint is imposed at that pole.
 

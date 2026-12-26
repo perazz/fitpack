@@ -416,7 +416,8 @@ module fitpack_gridded_sphere
     !! @param[in] z0              Optional function value at the pole.
     !! @param[in] exact           Treat z0 as an exact constraint.
     !! @param[in] differentiable  Require C1 continuity at the pole.
-    !! @param[in] zero_grad       Require vanishing gradient at the pole.
+    !! @param[in] zero_grad       Require vanishing gradient at the pole (default `.true.`). It applies with
+    !!                            `differentiable=.true.`: give `.false.` when the gradient is not zero there.
     subroutine pole_BC(this,pole,z0,exact,differentiable,zero_grad)
         class(fitpack_grid_sphere), intent(inout) :: this
         integer, intent(in) :: pole
@@ -446,6 +447,9 @@ module fitpack_gridded_sphere
     end subroutine pole_BC
 
     !> @brief Set boundary conditions at the north pole (\f$ u = 0 \f$).
+    !!
+    !! With `differentiable=.true.`, the gradient at the pole is set to zero by default: give
+    !! `zero_grad=.false.` when it is not zero there.
     subroutine BC_north_pole(this,z0,exact,differentiable,zero_grad)
         class(fitpack_grid_sphere), intent(inout) :: this
         real(FP_REAL), optional, intent(in) :: z0 ! Function value at origin
@@ -454,6 +458,9 @@ module fitpack_gridded_sphere
     end subroutine BC_north_pole
 
     !> @brief Set boundary conditions at the south pole (\f$ u = \pi \f$).
+    !!
+    !! With `differentiable=.true.`, the gradient at the pole is set to zero by default: give
+    !! `zero_grad=.false.` when it is not zero there.
     subroutine BC_south_pole(this,z0,exact,differentiable,zero_grad)
         class(fitpack_grid_sphere), intent(inout) :: this
         real(FP_REAL), optional, intent(in) :: z0 ! Function value at origin
