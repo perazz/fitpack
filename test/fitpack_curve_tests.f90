@@ -4719,7 +4719,10 @@ module fitpack_curve_tests
 
           end do
 
-          fp(:,i) = [surf(i)%mse(),grid(i)%mse(),nd(i)%mse(),psurf(i)%mse()]
+          fp(1,i) = surf(i)%mse()
+          fp(2,i) = grid(i)%mse()
+          fp(3,i) = nd(i)%mse()
+          fp(4,i) = psurf(i)%mse()
 
        end do
 
