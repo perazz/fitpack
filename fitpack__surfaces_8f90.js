@@ -20,5 +20,7 @@ var fitpack__surfaces_8f90 =
     [ "fitpack_surfaces::surface_fit_automatic_knots", "namespacefitpack__surfaces.html#a8b4af77eda1ccb1a175c0020f03032de", null ],
     [ "fitpack_surfaces::surface_fit_interpolating", "namespacefitpack__surfaces.html#ae31d2f193797c29e504566771727407c", null ],
     [ "fitpack_surfaces::surface_fit_least_squares", "namespacefitpack__surfaces.html#ad50a53d9651915bba259a30102e439a9", null ],
-    [ "fitpack_surfaces::surface_integral", "namespacefitpack__surfaces.html#a200cba54312706021d024a3bd8df3e4d", null ]
+    [ "fitpack_surfaces::surface_fit_pass", "namespacefitpack__surfaces.html#aba07f58f79e8f83211bd79eaaf33f798", null ],
+    [ "fitpack_surfaces::surface_integral", "namespacefitpack__surfaces.html#a200cba54312706021d024a3bd8df3e4d", null ],
+    [ "fitpack_surfaces::surface_workspace", "namespacefitpack__surfaces.html#a488d4a6287e0635cf7b9b98a2965ad23", null ]
 ];

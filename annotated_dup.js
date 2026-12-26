@@ -36,7 +36,8 @@ var annotated_dup =
       [ "comm_expand_if", "interfacefitpack__fitters_1_1comm__expand__if.html", "interfacefitpack__fitters_1_1comm__expand__if" ],
       [ "comm_pack_if", "interfacefitpack__fitters_1_1comm__pack__if.html", "interfacefitpack__fitters_1_1comm__pack__if" ],
       [ "comm_size_if", "interfacefitpack__fitters_1_1comm__size__if.html", "interfacefitpack__fitters_1_1comm__size__if" ],
-      [ "fitpack_fitter", "structfitpack__fitters_1_1fitpack__fitter.html", "structfitpack__fitters_1_1fitpack__fitter" ]
+      [ "fitpack_fitter", "structfitpack__fitters_1_1fitpack__fitter.html", "structfitpack__fitters_1_1fitpack__fitter" ],
+      [ "grow_workspace", "interfacefitpack__fitters_1_1grow__workspace.html", "interfacefitpack__fitters_1_1grow__workspace" ]
     ] ],
     [ "fitpack_fitters_c", "namespacefitpack__fitters__c.html", [
       [ "f_associated", "interfacefitpack__fitters__c_1_1f__associated.html", "interfacefitpack__fitters__c_1_1f__associated" ],

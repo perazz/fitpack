@@ -285,20 +285,20 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"classfp_fitter.html#a23ebf17c80932f5cff8d8696a33e819c",
-"classfp_grid_surface.html#af0cd89d402708d1bc7d6c0cefba76dd3",
-"classfp_sphere.html#a223ff9f677d6c020f078da5899a185bf",
-"functions_vars.html",
-"interfacefitpack__parametric__surfaces__c_1_1f__associated.html#a6b1be8dc60687d92061c796652c2c7d4",
-"namespacefitpack__core.html#a9bdff823e0b4b6c4d78480ebcf261b77",
-"namespacefitpack__fitters__c.html#ad42afdea6a92770e6c37ecb95e731e1e",
-"namespacefitpack__gridded__surfaces__c.html#a9f5814b28321ea5fdaf9caf28782080c",
-"namespacefitpack__polar__domains__c.html#a874be77a17c6bae3c68d87ba80872091",
-"structfitpack__curves_1_1fitpack__curve.html#a5e6937d5f7577d1e4ab50894d7211c58",
-"structfitpack__gridded__sphere_1_1fitpack__grid__sphere.html#aa3bee635fda20c19b358143eead86c89",
-"structfitpack__parametric__curves_1_1fitpack__parametric__curve.html#a81fff570cc8f40280fc49d64def9d23b",
-"structfitpack__surfaces_1_1fitpack__surface.html#a3d33542801e4ec353465b240297a1b4f",
-"tutorial_polar.html#autotoc_md167"
+"classfp_fitter.html#a0c2dd6d4cbb06ce18df053949f75919f",
+"classfp_grid_surface.html#ae80aa9e041a9653ea2eac47de2cbd776",
+"classfp_sphere.html#a0d1c435e7d34553a2cad3da5be17e58d",
+"functions_t.html",
+"interfacefitpack__parametric__curves__c__types_1_1f__type__name.html",
+"namespacefitpack__core.html#a944d940ace1cff6450dfb7526fef5638",
+"namespacefitpack__fitters__c.html#a47e3613bd80018be8a54c11a6e7fa91b",
+"namespacefitpack__gridded__surfaces__c.html#a35da8df1bc4f4a8a610c6cdfad86d7a9",
+"namespacefitpack__polar__domains__c.html#a4476cd438c52dfd626163555c6ab48e1",
+"structfitpack__curves_1_1fitpack__curve.html#a42fef4f389c9a8475414a5e1d98373d7",
+"structfitpack__gridded__sphere_1_1fitpack__grid__sphere.html#a8b381a3a48ed966d06feb54f70ee1850",
+"structfitpack__parametric__curves_1_1fitpack__parametric__curve.html#a597b50e6d19b75854658387c2369e4e5",
+"structfitpack__sphere__domains__c__types_1_1fitpack__sphere__c.html#a5ea5bd6bad5cf70f7ea1e599be995702",
+"tutorial_periodic_curve.html#autotoc_md105"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['noalloc_0',['NoAlloc',['../structfp_fitter_1_1_no_alloc.html',1,'fpFitter']]]
+  ['grow_5fworkspace_0',['grow_workspace',['../interfacefitpack__fitters_1_1grow__workspace.html',1,'fitpack_fitters']]]
 ];

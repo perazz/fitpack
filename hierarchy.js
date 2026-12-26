@@ -112,6 +112,7 @@ var hierarchy =
     [ "fpPoint< dims >", "structfp_point.html", null ],
     [ "fp_detail::fpPointLayout< dims >", "structfp__detail_1_1fp_point_layout.html", null ],
     [ "fitpack_fx_status::fx_status", "structfitpack__fx__status_1_1fx__status.html", null ],
+    [ "fitpack_fitters::grow_workspace", "interfacefitpack__fitters_1_1grow__workspace.html", null ],
     [ "fpFitter::NoAlloc", "structfp_fitter_1_1_no_alloc.html", null ],
     [ "fpFitter::ViewTag", "structfp_fitter_1_1_view_tag.html", null ]
 ];

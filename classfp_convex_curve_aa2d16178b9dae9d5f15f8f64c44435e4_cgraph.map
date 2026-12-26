@@ -1,0 +1,30 @@
+<map id="fpConvexCurve::new_fit" name="fpConvexCurve::new_fit">
+<area shape="rect" id="Node000001" title="Load new data and fit them. New data clear the convexity constraints: to fit with them,..." alt="" coords="5,157,182,185"/>
+<area shape="rect" id="Node000002" href="$classfp_convex_curve.html#ab971521d54f036fd86ca2e9f37d9d98c" title=" " alt="" coords="237,56,379,84"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="120,155,229,99,259,88,254,92,231,104,123,159"/>
+<area shape="rect" id="Node000004" href="$classfp_curve.html#a5ed50f73b5c9947b484a2a1dd001def8" title=" " alt="" coords="450,5,564,33"/>
+<area shape="poly" id="edge15_Node000001_Node000004" title=" " alt="" coords="103,155,151,98,187,67,229,42,280,24,334,15,387,11,437,12,432,14,387,16,335,20,282,30,231,47,191,71,155,102,107,159"/>
+<area shape="rect" id="Node000005" href="$classfp_fitter.html#a2e229ae0a3ce6a16a05949e1e13202ec" title=" " alt="" coords="434,107,579,134"/>
+<area shape="poly" id="edge16_Node000001_Node000005" title=" " alt="" coords="181,157,229,151,420,129,416,133,230,156,183,162"/>
+<area shape="rect" id="Node000006" href="$classfp_convex_curve.html#ad3e2500689ce5c4e6e2b13d4ec0a5ab7" title="new_points" alt="" coords="230,209,386,254"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="145,183,217,204,212,206,146,188"/>
+<area shape="rect" id="Node000007" href="$classfp_curve.html#ad466a55bc793366e85c40fd58a3bf108" title="Zero&#45;copy fxArray view of component &#39;w&#39;." alt="" coords="461,159,552,186"/>
+<area shape="poly" id="edge17_Node000001_Node000007" title=" " alt="" coords="182,169,447,170,444,175,182,174"/>
+<area shape="rect" id="Node000008" href="$classfp_curve.html#a3a76bed74cb9ab3389037ba209be7656" title="Zero&#45;copy fxArray view of component &#39;x&#39;." alt="" coords="462,260,551,288"/>
+<area shape="poly" id="edge18_Node000001_Node000008" title=" " alt="" coords="109,183,161,226,194,247,231,263,286,277,344,282,399,282,449,281,444,282,399,288,344,287,285,282,229,268,192,252,158,230,108,188"/>
+<area shape="rect" id="Node000009" href="$classfp_curve.html#ac12897c52d8d5a75cb00677a52d7a22c" title="Zero&#45;copy fxArray view of component &#39;y&#39;." alt="" coords="462,312,551,340"/>
+<area shape="poly" id="edge19_Node000001_Node000009" title=" " alt="" coords="107,183,157,237,192,266,231,289,286,308,343,319,399,324,450,328,444,328,398,330,343,324,284,313,229,294,189,270,153,241,105,188"/>
+<area shape="rect" id="Node000003" href="$classfp_fitter.html#a7b0d94b1de2ff002624656ef4fb8d8c0" title=" " alt="" coords="627,159,719,186"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="379,63,477,67,530,76,580,93,620,117,652,148,647,147,617,121,578,98,528,82,476,72,380,68"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="364,53,437,36,432,39,366,58"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="365,82,437,102,432,103,365,87"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="550,31,581,49,605,71,626,96,659,146,654,145,622,100,601,75,578,53,549,36"/>
+<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="554,132,615,154,610,154,554,138"/>
+<area shape="poly" id="edge8_Node000006_Node000003" title=" " alt="" coords="386,222,479,211,579,195,615,190,610,191,580,200,479,217,387,227"/>
+<area shape="poly" id="edge9_Node000006_Node000007" title=" " alt="" coords="385,206,448,189,443,191,386,211"/>
+<area shape="poly" id="edge11_Node000006_Node000008" title=" " alt="" coords="386,245,450,261,445,261,386,251"/>
+<area shape="poly" id="edge13_Node000006_Node000009" title=" " alt="" coords="348,251,435,297,452,306,447,306,433,302,347,257"/>
+<area shape="poly" id="edge10_Node000007_Node000003" title=" " alt="" coords="552,170,614,172,609,173,553,175"/>
+<area shape="poly" id="edge12_Node000008_Node000003" title=" " alt="" coords="543,257,578,240,641,197,646,195,581,244,545,262"/>
+<area shape="poly" id="edge14_Node000009_Node000003" title=" " alt="" coords="550,312,578,297,602,275,624,249,656,201,660,199,628,252,606,278,581,301,552,317"/>
+</map>

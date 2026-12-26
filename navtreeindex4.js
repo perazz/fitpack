@@ -1,5 +1,8 @@
 var NAVTREEINDEX4 =
 {
+"functions_t.html":[15,3,0,17],
+"functions_u.html":[15,3,0,18],
+"functions_v.html":[15,3,0,19],
 "functions_vars.html":[15,3,2],
 "functions_w.html":[15,3,0,20],
 "functions_x.html":[15,3,0,21],
@@ -118,6 +121,12 @@ var NAVTREEINDEX4 =
 "interfacefitpack__fitters_1_1comm__size__if.html":[15,0,7,2],
 "interfacefitpack__fitters_1_1comm__size__if.html#ab97223108395565ca6a78c87d116cdb4":[14,0,9,2,0],
 "interfacefitpack__fitters_1_1comm__size__if.html#ab97223108395565ca6a78c87d116cdb4":[15,0,7,2,0],
+"interfacefitpack__fitters_1_1grow__workspace.html":[14,0,9,4],
+"interfacefitpack__fitters_1_1grow__workspace.html":[15,0,7,4],
+"interfacefitpack__fitters_1_1grow__workspace.html#a9bd06abda10f1e4dcdeb0b918b8aeaa7":[14,0,9,4,1],
+"interfacefitpack__fitters_1_1grow__workspace.html#a9bd06abda10f1e4dcdeb0b918b8aeaa7":[15,0,7,4,1],
+"interfacefitpack__fitters_1_1grow__workspace.html#ab9189195769e6c4c1b91acf13fe515a0":[14,0,9,4,0],
+"interfacefitpack__fitters_1_1grow__workspace.html#ab9189195769e6c4c1b91acf13fe515a0":[15,0,7,4,0],
 "interfacefitpack__fitters__c_1_1f__associated.html":[14,0,10,0],
 "interfacefitpack__fitters__c_1_1f__associated.html":[15,0,8,0],
 "interfacefitpack__fitters__c_1_1f__associated.html#af20327c83668ebe27f853354e2c3ec8f":[14,0,10,0,0],
@@ -240,14 +249,5 @@ var NAVTREEINDEX4 =
 "interfacefitpack__parametric__curves__c_1_1f__pointer.html#a84d2425708b593af4921933825905584":[15,0,24,1,2],
 "interfacefitpack__parametric__curves__c_1_1f__pointer.html#a997a524fb8753e5c56738c81bc3f05d1":[14,0,26,1,1],
 "interfacefitpack__parametric__curves__c_1_1f__pointer.html#a997a524fb8753e5c56738c81bc3f05d1":[15,0,24,1,1],
-"interfacefitpack__parametric__curves__c__types_1_1f__type__name.html":[14,0,27,0],
-"interfacefitpack__parametric__curves__c__types_1_1f__type__name.html":[15,0,25,0],
-"interfacefitpack__parametric__curves__c__types_1_1f__type__name.html#a382e27616f29bc4e9919309bbb924e7b":[14,0,27,0,0],
-"interfacefitpack__parametric__curves__c__types_1_1f__type__name.html#a382e27616f29bc4e9919309bbb924e7b":[15,0,25,0,0],
-"interfacefitpack__parametric__curves__c__types_1_1f__type__name.html#ac97e2a580186eb974970c39e131d8b24":[14,0,27,0,1],
-"interfacefitpack__parametric__curves__c__types_1_1f__type__name.html#ac97e2a580186eb974970c39e131d8b24":[15,0,25,0,1],
-"interfacefitpack__parametric__curves__c__types_1_1f__type__name.html#ae2ac82ea1e1dd21e1d0aa54f917d3f8b":[14,0,27,0,2],
-"interfacefitpack__parametric__curves__c__types_1_1f__type__name.html#ae2ac82ea1e1dd21e1d0aa54f917d3f8b":[15,0,25,0,2],
-"interfacefitpack__parametric__surfaces__c_1_1f__associated.html":[14,0,29,0],
-"interfacefitpack__parametric__surfaces__c_1_1f__associated.html":[15,0,27,0]
+"interfacefitpack__parametric__curves__c__types_1_1f__type__name.html":[14,0,27,0]
 };

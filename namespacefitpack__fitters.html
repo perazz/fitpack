@@ -131,9 +131,18 @@ Data Types</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">type &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfitpack__fitters_1_1fitpack__fitter.html">fitpack_fitter</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Abstract base type for all FITPACK OOP fitters.  <a href="structfitpack__fitters_1_1fitpack__fitter.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">interface &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfacefitpack__fitters_1_1grow__workspace.html">grow_workspace</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Grow a workspace array to at least <code>min_size</code> entries.  <a href="interfacefitpack__fitters_1_1grow__workspace.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions/Subroutines</h2></td></tr>
+<tr class="memitem:aaf9f20b5c91d3012959683f942f7f7c1" id="r_aaf9f20b5c91d3012959683f942f7f7c1"><td class="memItemLeft" align="right" valign="top">pure subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaf9f20b5c91d3012959683f942f7f7c1">grow_real_workspace</a> (work, lwork, min_size, stat)</td></tr>
+<tr class="memdesc:aaf9f20b5c91d3012959683f942f7f7c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Grow a real workspace.  <br /></td></tr>
+<tr class="separator:aaf9f20b5c91d3012959683f942f7f7c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae23de4fa92ba21d3f12a54ef4a085ab5" id="r_ae23de4fa92ba21d3f12a54ef4a085ab5"><td class="memItemLeft" align="right" valign="top">pure subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae23de4fa92ba21d3f12a54ef4a085ab5">grow_size_workspace</a> (work, lwork, min_size, stat)</td></tr>
+<tr class="memdesc:ae23de4fa92ba21d3f12a54ef4a085ab5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Grow an integer workspace.  <br /></td></tr>
+<tr class="separator:ae23de4fa92ba21d3f12a54ef4a085ab5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a627282de0a389ddfcbd961bc8eb2497e" id="r_a627282de0a389ddfcbd961bc8eb2497e"><td class="memItemLeft" align="right" valign="top">elemental real(<a class="el" href="namespacefitpack__core.html#ae6ce471487dec031d833fc0e5dfdb065">fp_real</a>) function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a627282de0a389ddfcbd961bc8eb2497e">fitter_mse</a> (this)</td></tr>
 <tr class="memdesc:a627282de0a389ddfcbd961bc8eb2497e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return fitting MSE.  <br /></td></tr>
 <tr class="separator:a627282de0a389ddfcbd961bc8eb2497e"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -312,6 +321,88 @@ Here is the call graph for this function:</div>
 <area shape="poly" title=" " alt="" coords="65,28,60,20,64,11,77,5,98,3,119,5,133,14,127,14,118,10,97,8,79,10,68,15,66,20,70,29"/>
 </map>
 </div>
+
+</div>
+</div>
+<a id="aaf9f20b5c91d3012959683f942f7f7c1" name="aaf9f20b5c91d3012959683f942f7f7c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf9f20b5c91d3012959683f942f7f7c1">&#9670;&#160;</a></span>grow_real_workspace()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">pure subroutine fitpack_fitters::grow_real_workspace </td>
+          <td>(</td>
+          <td class="paramtype">real(<a class="el" href="namespacefitpack__core.html#ae6ce471487dec031d833fc0e5dfdb065">fp_real</a>), dimension(:), intent(inout), allocatable</td>          <td class="paramname"><span class="paramname"><em>work</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer(<a class="el" href="namespacefitpack__core.html#a813df3760ab07292679bf3d7384ddcb7">fp_size</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>lwork</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer(<a class="el" href="namespacefitpack__core.html#a813df3760ab07292679bf3d7384ddcb7">fp_size</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>min_size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(out), optional</td>          <td class="paramname"><span class="paramname"><em>stat</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Grow a real workspace. </p>
+
+</div>
+</div>
+<a id="ae23de4fa92ba21d3f12a54ef4a085ab5" name="ae23de4fa92ba21d3f12a54ef4a085ab5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae23de4fa92ba21d3f12a54ef4a085ab5">&#9670;&#160;</a></span>grow_size_workspace()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">pure subroutine fitpack_fitters::grow_size_workspace </td>
+          <td>(</td>
+          <td class="paramtype">integer(<a class="el" href="namespacefitpack__core.html#a813df3760ab07292679bf3d7384ddcb7">fp_size</a>), dimension(:), intent(inout), allocatable</td>          <td class="paramname"><span class="paramname"><em>work</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer(<a class="el" href="namespacefitpack__core.html#a813df3760ab07292679bf3d7384ddcb7">fp_size</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>lwork</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer(<a class="el" href="namespacefitpack__core.html#a813df3760ab07292679bf3d7384ddcb7">fp_size</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>min_size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(out), optional</td>          <td class="paramname"><span class="paramname"><em>stat</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Grow an integer workspace. </p>
 
 </div>
 </div>

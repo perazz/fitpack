@@ -203,6 +203,7 @@ Functions/Subroutines</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Expand polar surface data from a communication buffer. </p>
+<p>The buffer cannot carry the boundary function: the receiver sets its own <code>rad</code> before the next <code>fit</code> or <code>eval</code>. A boundary that is already set stays in place. </p>
 
 </div>
 </div>
@@ -459,7 +460,7 @@ Here is the call graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Evaluate the polar surface at a single Cartesian \( (x, y) \) point. </p>
-<p>Internally transforms to normalized polar coordinates before evaluation.</p>
+<p>Internally transforms to normalized polar coordinates before evaluation. Without a boundary function, returns NaN and <code>FITPACK_INPUT_ERROR</code>.</p>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="namespacefitpack__core.html#afe28377d1376dd629fcd34340fd3949b" title="Evaluate a polar spline  at a Cartesian point.">evapol</a> </dd></dl>
 
 </div>
@@ -625,7 +626,7 @@ Here is the call graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Fit a smoothing polar surface with automatic knot placement. </p>
-<p>The fitting uses normalized polar coordinates \( (u, v) \) with a user-supplied boundary function \( r(\theta) \). Continuity at the origin is controlled by <code>bc_continuity_origin</code>.</p>
+<p>The fitting uses normalized polar coordinates \( (u, v) \) with a user-supplied boundary function \( r(\theta) \). Continuity at the origin is controlled by <code>bc_continuity_origin</code>. Without a boundary function, returns <code>FITPACK_INPUT_ERROR</code>.</p>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="namespacefitpack__core.html#a406065ef7b15f1380c2759e9650355f2" title="Fit a smooth bivariate spline to scattered data on a polar domain.">polar</a> </dd></dl>
 <p>Ensure we start with new knots (unless caller wants to keep them)</p>
 <div class="dynheader">

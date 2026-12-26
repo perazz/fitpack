@@ -54,5 +54,8 @@ var searchData=
   ['gridsurf_5feval_5fone_51',['gridsurf_eval_one',['../structfitpack__gridded__surfaces_1_1fitpack__grid__surface.html#a936b228cb24be42ed9428813ea5085a5',1,'fitpack_gridded_surfaces::fitpack_grid_surface::gridsurf_eval_one()'],['../namespacefitpack__gridded__surfaces.html#a02ddf5607a34faae476f7f53c60392c0',1,'fitpack_gridded_surfaces::gridsurf_eval_one(this, x, y, ierr)']]],
   ['gridsurf_5fintegral_52',['gridsurf_integral',['../namespacefitpack__gridded__surfaces.html#ad5da38fc48716a946de3b241328cc862',1,'fitpack_gridded_surfaces']]],
   ['grow_5fknot_5fstorage_53',['grow_knot_storage',['../namespacefitpack__curves.html#a0b26792808063c7ee78d2666d04e690b',1,'fitpack_curves']]],
-  ['guidelines_54',['Practical Guidelines',['../theory_surface_fitting.html#autotoc_md68',1,'']]]
+  ['grow_5freal_5fworkspace_54',['grow_real_workspace',['../interfacefitpack__fitters_1_1grow__workspace.html#ab9189195769e6c4c1b91acf13fe515a0',1,'fitpack_fitters::grow_workspace::grow_real_workspace()'],['../namespacefitpack__fitters.html#aaf9f20b5c91d3012959683f942f7f7c1',1,'fitpack_fitters::grow_real_workspace()']]],
+  ['grow_5fsize_5fworkspace_55',['grow_size_workspace',['../interfacefitpack__fitters_1_1grow__workspace.html#a9bd06abda10f1e4dcdeb0b918b8aeaa7',1,'fitpack_fitters::grow_workspace::grow_size_workspace()'],['../namespacefitpack__fitters.html#ae23de4fa92ba21d3f12a54ef4a085ab5',1,'fitpack_fitters::grow_size_workspace(work, lwork, min_size, stat)']]],
+  ['grow_5fworkspace_56',['grow_workspace',['../interfacefitpack__fitters_1_1grow__workspace.html',1,'fitpack_fitters']]],
+  ['guidelines_57',['Practical Guidelines',['../theory_surface_fitting.html#autotoc_md68',1,'']]]
 ];

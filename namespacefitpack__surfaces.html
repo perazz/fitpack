@@ -131,6 +131,12 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memitem:a8b4af77eda1ccb1a175c0020f03032de" id="r_a8b4af77eda1ccb1a175c0020f03032de"><td class="memItemLeft" align="right" valign="top">integer(<a class="el" href="namespacefitpack__core.html#ab2b42bf8ab592eaa2ea37a333fd10f54">fp_flag</a>) function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8b4af77eda1ccb1a175c0020f03032de">surface_fit_automatic_knots</a> (this, smoothing, order, keep_knots)</td></tr>
 <tr class="memdesc:a8b4af77eda1ccb1a175c0020f03032de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fit a smoothing surface with automatic knot placement.  <br /></td></tr>
 <tr class="separator:a8b4af77eda1ccb1a175c0020f03032de"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aba07f58f79e8f83211bd79eaaf33f798" id="r_aba07f58f79e8f83211bd79eaaf33f798"><td class="memItemLeft" align="right" valign="top">integer(<a class="el" href="namespacefitpack__core.html#ab2b42bf8ab592eaa2ea37a333fd10f54">fp_flag</a>) function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aba07f58f79e8f83211bd79eaaf33f798">surface_fit_pass</a> (this)</td></tr>
+<tr class="memdesc:aba07f58f79e8f83211bd79eaaf33f798"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run surfit once, and again with more knot space while a direction is full.  <br /></td></tr>
+<tr class="separator:aba07f58f79e8f83211bd79eaaf33f798"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a488d4a6287e0635cf7b9b98a2965ad23" id="r_a488d4a6287e0635cf7b9b98a2965ad23"><td class="memItemLeft" align="right" valign="top">integer(<a class="el" href="namespacefitpack__core.html#ab2b42bf8ab592eaa2ea37a333fd10f54">fp_flag</a>) function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a488d4a6287e0635cf7b9b98a2965ad23">surface_workspace</a> (this)</td></tr>
+<tr class="memdesc:a488d4a6287e0635cf7b9b98a2965ad23"><td class="mdescLeft">&#160;</td><td class="mdescRight">Size the coefficients and the work arrays for the order and the knot space of a fit.  <br /></td></tr>
+<tr class="separator:a488d4a6287e0635cf7b9b98a2965ad23"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae31d2f193797c29e504566771727407c" id="r_ae31d2f193797c29e504566771727407c"><td class="memItemLeft" align="right" valign="top">integer(<a class="el" href="namespacefitpack__core.html#ab2b42bf8ab592eaa2ea37a333fd10f54">fp_flag</a>) function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae31d2f193797c29e504566771727407c">surface_fit_interpolating</a> (this, reset_knots)</td></tr>
 <tr class="memdesc:ae31d2f193797c29e504566771727407c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fit an interpolating surface ( \( s = 0 \)) through the data points.  <br /></td></tr>
 <tr class="separator:ae31d2f193797c29e504566771727407c"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -538,6 +544,16 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="namespacefitpack__core.html#ac3ec431477bdf8868e8aff1cc3f5ab51" title="Fit a smoothing bivariate spline to scattered data.">surfit</a> </dd></dl>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="namespacefitpack__surfaces_aefb4b49387e0b34029b949ebad65f73e_cgraph.png" border="0" usemap="#anamespacefitpack__surfaces_aefb4b49387e0b34029b949ebad65f73e_cgraph" alt=""/></div>
+<map name="anamespacefitpack__surfaces_aefb4b49387e0b34029b949ebad65f73e_cgraph" id="anamespacefitpack__surfaces_aefb4b49387e0b34029b949ebad65f73e_cgraph">
+<area shape="rect" title="Load new scattered data points and allocate workspace for surface fitting." alt="" coords="5,5,166,50"/>
+<area shape="rect" href="namespacefitpack__surfaces.html#a488d4a6287e0635cf7b9b98a2965ad23" title="Size the coefficients and the work arrays for the order and the knot space of a fit." alt="" coords="214,5,397,50"/>
+<area shape="poly" title=" " alt="" coords="166,25,201,27,195,28,166,30"/>
+</map>
+</div>
 
 </div>
 </div>
@@ -1059,108 +1075,21 @@ Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="namespacefitpack__surfaces_a8b4af77eda1ccb1a175c0020f03032de_cgraph.png" border="0" usemap="#anamespacefitpack__surfaces_a8b4af77eda1ccb1a175c0020f03032de_cgraph" alt=""/></div>
 <map name="anamespacefitpack__surfaces_a8b4af77eda1ccb1a175c0020f03032de_cgraph" id="anamespacefitpack__surfaces_a8b4af77eda1ccb1a175c0020f03032de_cgraph">
-<area shape="rect" title="Fit a smoothing surface with automatic knot placement." alt="" coords="5,225,189,270"/>
-<area shape="rect" href="namespacefitpack__core.html#ab0ebd1c826f330de0103ba72e55260ba" title="Test whether a FITPACK error flag indicates success." alt="" coords="263,165,416,210"/>
-<area shape="poly" title=" " alt="" coords="188,223,250,208,246,212,191,227"/>
-<area shape="rect" href="namespacefitpack__core.html#af9c168cddc6b453b8a23cd0d27e899e2" title="Choose the smoothing parameter(s) for an iterative fit." alt="" coords="237,234,442,262"/>
-<area shape="poly" title=" " alt="" coords="188,245,223,246,219,249,190,250"/>
-<area shape="rect" href="namespacefitpack__core.html#ac3ec431477bdf8868e8aff1cc3f5ab51" title="Fit a smoothing bivariate spline to scattered data." alt="" coords="269,286,410,314"/>
-<area shape="poly" title=" " alt="" coords="189,265,259,281,254,283,190,270"/>
-<area shape="poly" title=" " alt="" coords="297,164,295,155,302,146,317,141,339,139,364,141,380,150,374,151,362,146,339,144,318,146,306,151,300,157,302,165"/>
-<area shape="rect" href="namespacefitpack__core.html#a999c5b98cb9e681f3045c39c6dea7151" title="Core algorithm for bivariate tensor&#45;product spline surface fitting." alt="" coords="490,286,636,314"/>
-<area shape="poly" title=" " alt="" coords="410,297,477,299,472,300,411,302"/>
-<area shape="rect" href="namespacefitpack__core.html#ab4ec4c90b00749bb021a6ec2f3433781" title="Rotate an observation row into the upper triangular band matrix." alt="" coords="684,46,883,74"/>
-<area shape="poly" title=" " alt="" coords="567,284,581,247,605,196,638,142,659,116,683,94,711,79,707,82,686,98,663,120,643,145,609,199,586,249,571,287"/>
-<area shape="rect" href="namespacefitpack__core.html#aa452051613d61831a99b2f9ef8e21bc8" title="Rotate a smoothing&#45;matrix row into a band matrix using shifted pivots." alt="" coords="700,108,867,153"/>
-<area shape="poly" title=" " alt="" coords="573,284,617,230,648,198,683,170,702,161,706,158,686,174,652,202,621,233,576,288"/>
-<area shape="rect" href="namespacefitpack__core.html#ae590b9ba81851ee9d9c76e1fe127c0d1" title="Solve an upper triangular banded system by back&#45;substitution." alt="" coords="941,319,1093,347"/>
-<area shape="poly" title=" " alt="" coords="637,302,928,326,923,327,637,308"/>
-<area shape="rect" href="namespacefitpack__core.html#ac5fb8acceffae7a31a838c1d7ff97d31" title="Evaluate the non&#45;zero B&#45;splines at a given point." alt="" coords="709,235,858,263"/>
-<area shape="poly" title=" " alt="" coords="626,283,708,266,703,268,627,288"/>
-<area shape="rect" href="namespacefitpack__core.html#a57fba861443159865065312aa46b6627" title="Compute the discontinuity jumps of the B&#45;spline derivatives." alt="" coords="710,337,857,364"/>
-<area shape="poly" title=" " alt="" coords="626,311,708,332,703,333,626,317"/>
-<area shape="rect" href="namespacefitpack__core.html#a000e6860b30d66fcc8bf487d934c0f28" title="Sort scattered data points into rectangular panels." alt="" coords="708,389,859,416"/>
-<area shape="poly" title=" " alt="" coords="583,311,629,343,685,373,707,384,702,383,683,378,626,347,583,317"/>
-<area shape="rect" href="namespacefitpack__core.html#ab08555e9bd2f44d1461e09ba35a7bb22" title="Compute the minimum&#45;norm least&#45;squares solution under rank deficiency." alt="" coords="708,183,859,211"/>
-<area shape="poly" title=" " alt="" coords="582,283,626,252,683,221,707,215,702,217,685,226,629,257,584,288"/>
-<area shape="rect" href="namespacefitpack__core.html#afd90889b0d56592815337f99a849bc7a" title="Update the smoothing parameter &#160;during iterative knot selection." alt="" coords="716,440,851,485"/>
-<area shape="poly" title=" " alt="" coords="575,312,620,367,651,398,686,425,705,438,699,437,683,430,647,402,616,371,573,317"/>
-<area shape="rect" href="fitpack__core_8_f90.html#aa91d9195d5c1268da8985c5f63cde0aa" title="Restore original x/y ordering if axes were interchanged." alt="" coords="749,509,818,536"/>
-<area shape="poly" title=" " alt="" coords="570,311,585,350,609,399,642,451,663,475,686,495,709,507,736,518,731,517,707,512,683,499,659,478,638,454,604,402,580,352,568,316"/>
-<area shape="rect" href="namespacefitpack__core.html#a44e0185b61cf87f55a1a6ffb9f10fb98" title="Test whether two reals are equal within machine precision." alt="" coords="1151,193,1295,220"/>
-<area shape="poly" title=" " alt="" coords="816,43,874,23,947,7,987,3,1028,4,1067,12,1104,27,1126,41,1145,58,1177,99,1200,141,1215,179,1210,177,1195,143,1172,101,1141,62,1123,45,1102,31,1066,17,1027,10,987,8,948,12,875,28,818,48"/>
-<area shape="rect" href="namespacefitpack__core.html#aee86d7e7c8bbb38a98dd2dff92861293" title="Compute parameters of a Givens plane rotation." alt="" coords="943,142,1091,170"/>
-<area shape="poly" title=" " alt="" coords="826,71,884,93,974,135,969,135,882,98,826,77"/>
-<area shape="rect" href="namespacefitpack__core.html#a3804afa034c5c78f99a71f867d53de7c" title="Apply a Givens plane rotation to two scalars." alt="" coords="943,41,1090,68"/>
-<area shape="poly" title=" " alt="" coords="883,55,930,56,925,57,884,60"/>
-<area shape="poly" title=" " alt="" coords="1187,191,1182,184,1186,174,1200,168,1223,166,1248,168,1262,177,1257,177,1246,174,1223,171,1202,173,1190,178,1187,183,1192,193"/>
-<area shape="poly" title=" " alt="" coords="867,115,921,111,981,110,1043,115,1104,128,1155,151,1197,183,1192,182,1152,156,1102,133,1042,121,981,116,921,116,868,120"/>
-<area shape="poly" title=" " alt="" coords="867,137,930,146,925,146,868,142"/>
-<area shape="poly" title=" " alt="" coords="853,105,960,72,955,75,855,110"/>
-<area shape="poly" title=" " alt="" coords="1074,316,1102,304,1154,268,1196,233,1200,230,1157,272,1104,309,1076,321"/>
-<area shape="rect" href="namespacefitpack__core.html#a2509dd629f972935555488cd2db1bff2" title="Test whether two reals differ beyond machine precision." alt="" coords="931,267,1103,295"/>
-<area shape="poly" title=" " alt="" coords="858,256,918,267,913,267,858,262"/>
-<area shape="poly" title=" " alt="" coords="1057,264,1166,227,1171,225,1058,269"/>
-<area shape="poly" title=" " alt="" coords="981,266,976,258,980,249,994,243,1017,241,1041,243,1056,252,1050,252,1040,248,1017,246,995,248,984,253,981,258,986,268"/>
-<area shape="rect" href="namespacefitpack__core.html#ab8705afed0d461ae20bf35a10b0579f5" title="Find knot interval index l such that t(l) &lt;= x &lt; t(l+1). Uses hybrid search: linear for small ranges,..." alt="" coords="938,380,1096,425"/>
-<area shape="poly" title=" " alt="" coords="859,400,925,402,920,403,859,405"/>
-<area shape="poly" title=" " alt="" coords="859,196,1138,204,1133,205,859,201"/>
-<area shape="poly" title=" " alt="" coords="858,181,930,171,925,172,860,186"/>
-<area shape="poly" title=" " alt="" coords="840,180,881,163,931,126,987,80,991,77,934,130,884,167,842,185"/>
-<area shape="poly" title=" " alt="" coords="843,209,884,221,974,260,969,260,882,226,843,214"/>
-<area shape="rect" href="namespacefitpack__core.html#aefb269f6c2a494ba69c10e93334def66" title="Rational interpolation for the smoothing parameter search." alt="" coords="945,449,1088,476"/>
-<area shape="poly" title=" " alt="" coords="851,460,932,462,927,462,851,465"/>
-</map>
-</div>
-
-</div>
-</div>
-<a id="ae31d2f193797c29e504566771727407c" name="ae31d2f193797c29e504566771727407c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae31d2f193797c29e504566771727407c">&#9670;&#160;</a></span>surface_fit_interpolating()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">integer(<a class="el" href="namespacefitpack__core.html#ab2b42bf8ab592eaa2ea37a333fd10f54">fp_flag</a>) function fitpack_surfaces::surface_fit_interpolating </td>
-          <td>(</td>
-          <td class="paramtype">class(<a class="el" href="structfitpack__surfaces_1_1fitpack__surface.html">fitpack_surface</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">logical, intent(in), optional</td>          <td class="paramname"><span class="paramname"><em>reset_knots</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Fit an interpolating surface ( \( s = 0 \)) through the data points. </p>
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="namespacefitpack__core.html#ac3ec431477bdf8868e8aff1cc3f5ab51" title="Fit a smoothing bivariate spline to scattered data.">surfit</a> </dd></dl>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="namespacefitpack__surfaces_ae31d2f193797c29e504566771727407c_cgraph.png" border="0" usemap="#anamespacefitpack__surfaces_ae31d2f193797c29e504566771727407c_cgraph" alt=""/></div>
-<map name="anamespacefitpack__surfaces_ae31d2f193797c29e504566771727407c_cgraph" id="anamespacefitpack__surfaces_ae31d2f193797c29e504566771727407c_cgraph">
-<area shape="rect" title="Fit an interpolating surface ( ) through the data points." alt="" coords="5,225,189,270"/>
-<area shape="rect" href="namespacefitpack__surfaces.html#a8b4af77eda1ccb1a175c0020f03032de" title="Fit a smoothing surface with automatic knot placement." alt="" coords="237,225,420,270"/>
-<area shape="poly" title=" " alt="" coords="188,245,223,246,219,249,190,250"/>
-<area shape="rect" href="namespacefitpack__core.html#ab0ebd1c826f330de0103ba72e55260ba" title="Test whether a FITPACK error flag indicates success." alt="" coords="494,165,647,210"/>
-<area shape="poly" title=" " alt="" coords="420,222,482,209,477,211,422,227"/>
-<area shape="rect" href="namespacefitpack__core.html#af9c168cddc6b453b8a23cd0d27e899e2" title="Choose the smoothing parameter(s) for an iterative fit." alt="" coords="468,234,673,262"/>
-<area shape="poly" title=" " alt="" coords="420,245,455,247,450,249,421,250"/>
-<area shape="rect" href="namespacefitpack__core.html#ac3ec431477bdf8868e8aff1cc3f5ab51" title="Fit a smoothing bivariate spline to scattered data." alt="" coords="500,286,641,314"/>
-<area shape="poly" title=" " alt="" coords="420,265,491,281,485,283,421,270"/>
-<area shape="poly" title=" " alt="" coords="528,164,527,155,534,146,549,141,571,139,595,141,611,150,606,150,594,146,571,144,550,146,537,151,532,157,533,166"/>
+<area shape="rect" title="Fit a smoothing surface with automatic knot placement." alt="" coords="5,277,189,322"/>
+<area shape="rect" href="namespacefitpack__core.html#ab0ebd1c826f330de0103ba72e55260ba" title="Test whether a FITPACK error flag indicates success." alt="" coords="506,217,658,262"/>
+<area shape="poly" title=" " alt="" coords="179,274,236,262,369,247,492,241,487,243,369,252,237,268,181,279"/>
+<area shape="rect" href="namespacefitpack__core.html#af9c168cddc6b453b8a23cd0d27e899e2" title="Choose the smoothing parameter(s) for an iterative fit." alt="" coords="237,346,442,374"/>
+<area shape="poly" title=" " alt="" coords="189,320,237,332,268,341,263,342,236,337,190,325"/>
+<area shape="rect" href="namespacefitpack__surfaces.html#aba07f58f79e8f83211bd79eaaf33f798" title="Run surfit once, and again with more knot space while a direction is full." alt="" coords="248,277,431,322"/>
+<area shape="poly" title=" " alt="" coords="188,297,234,298,230,301,190,302"/>
+<area shape="poly" title=" " alt="" coords="541,216,540,207,547,198,561,193,582,191,605,193,620,202,615,202,603,198,582,196,562,198,550,203,545,209,546,218"/>
+<area shape="poly" title=" " alt="" coords="431,274,493,261,488,263,433,279"/>
+<area shape="rect" href="namespacefitpack__surfaces.html#a488d4a6287e0635cf7b9b98a2965ad23" title="Size the coefficients and the work arrays for the order and the knot space of a fit." alt="" coords="490,337,673,382"/>
+<area shape="poly" title=" " alt="" coords="431,320,477,333,472,334,432,325"/>
+<area shape="rect" href="namespacefitpack__core.html#ac3ec431477bdf8868e8aff1cc3f5ab51" title="Fit a smoothing bivariate spline to scattered data." alt="" coords="511,286,652,314"/>
+<area shape="poly" title=" " alt="" coords="431,297,498,299,493,300,432,302"/>
 <area shape="rect" href="namespacefitpack__core.html#a999c5b98cb9e681f3045c39c6dea7151" title="Core algorithm for bivariate tensor&#45;product spline surface fitting." alt="" coords="721,286,868,314"/>
-<area shape="poly" title=" " alt="" coords="642,297,708,299,703,300,642,302"/>
+<area shape="poly" title=" " alt="" coords="653,297,708,299,703,300,653,302"/>
 <area shape="rect" href="namespacefitpack__core.html#ab4ec4c90b00749bb021a6ec2f3433781" title="Rotate an observation row into the upper triangular band matrix." alt="" coords="916,46,1114,74"/>
 <area shape="poly" title=" " alt="" coords="798,284,812,247,836,196,870,142,891,116,914,94,938,82,942,79,917,98,895,120,874,145,841,199,817,249,802,287"/>
 <area shape="rect" href="namespacefitpack__core.html#aa452051613d61831a99b2f9ef8e21bc8" title="Rotate a smoothing&#45;matrix row into a band matrix using shifted pivots." alt="" coords="931,108,1098,153"/>
@@ -1202,6 +1131,103 @@ Here is the call graph for this function:</div>
 <area shape="poly" title=" " alt="" coords="1075,209,1115,221,1206,260,1200,260,1113,226,1074,214"/>
 <area shape="rect" href="namespacefitpack__core.html#aefb269f6c2a494ba69c10e93334def66" title="Rational interpolation for the smoothing parameter search." alt="" coords="1176,449,1320,476"/>
 <area shape="poly" title=" " alt="" coords="1082,460,1164,462,1158,462,1082,465"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ae31d2f193797c29e504566771727407c" name="ae31d2f193797c29e504566771727407c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae31d2f193797c29e504566771727407c">&#9670;&#160;</a></span>surface_fit_interpolating()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">integer(<a class="el" href="namespacefitpack__core.html#ab2b42bf8ab592eaa2ea37a333fd10f54">fp_flag</a>) function fitpack_surfaces::surface_fit_interpolating </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structfitpack__surfaces_1_1fitpack__surface.html">fitpack_surface</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">logical, intent(in), optional</td>          <td class="paramname"><span class="paramname"><em>reset_knots</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Fit an interpolating surface ( \( s = 0 \)) through the data points. </p>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="namespacefitpack__core.html#ac3ec431477bdf8868e8aff1cc3f5ab51" title="Fit a smoothing bivariate spline to scattered data.">surfit</a> </dd></dl>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="namespacefitpack__surfaces_ae31d2f193797c29e504566771727407c_cgraph.png" border="0" usemap="#anamespacefitpack__surfaces_ae31d2f193797c29e504566771727407c_cgraph" alt=""/></div>
+<map name="anamespacefitpack__surfaces_ae31d2f193797c29e504566771727407c_cgraph" id="anamespacefitpack__surfaces_ae31d2f193797c29e504566771727407c_cgraph">
+<area shape="rect" title="Fit an interpolating surface ( ) through the data points." alt="" coords="5,277,189,322"/>
+<area shape="rect" href="namespacefitpack__surfaces.html#a8b4af77eda1ccb1a175c0020f03032de" title="Fit a smoothing surface with automatic knot placement." alt="" coords="237,277,420,322"/>
+<area shape="poly" title=" " alt="" coords="188,297,223,298,219,301,190,302"/>
+<area shape="rect" href="namespacefitpack__core.html#ab0ebd1c826f330de0103ba72e55260ba" title="Test whether a FITPACK error flag indicates success." alt="" coords="737,217,889,262"/>
+<area shape="poly" title=" " alt="" coords="411,274,468,262,600,247,724,241,719,243,601,252,468,268,412,279"/>
+<area shape="rect" href="namespacefitpack__core.html#af9c168cddc6b453b8a23cd0d27e899e2" title="Choose the smoothing parameter(s) for an iterative fit." alt="" coords="468,346,673,374"/>
+<area shape="poly" title=" " alt="" coords="420,320,469,332,500,341,494,342,467,337,421,325"/>
+<area shape="rect" href="namespacefitpack__surfaces.html#aba07f58f79e8f83211bd79eaaf33f798" title="Run surfit once, and again with more knot space while a direction is full." alt="" coords="479,277,662,322"/>
+<area shape="poly" title=" " alt="" coords="420,297,466,299,461,300,421,302"/>
+<area shape="poly" title=" " alt="" coords="772,216,771,207,778,198,792,193,813,191,836,193,851,202,846,202,835,198,813,196,793,198,781,203,776,209,777,218"/>
+<area shape="poly" title=" " alt="" coords="662,274,724,261,719,263,664,279"/>
+<area shape="rect" href="namespacefitpack__surfaces.html#a488d4a6287e0635cf7b9b98a2965ad23" title="Size the coefficients and the work arrays for the order and the knot space of a fit." alt="" coords="721,337,905,382"/>
+<area shape="poly" title=" " alt="" coords="663,320,709,333,703,333,663,325"/>
+<area shape="rect" href="namespacefitpack__core.html#ac3ec431477bdf8868e8aff1cc3f5ab51" title="Fit a smoothing bivariate spline to scattered data." alt="" coords="742,286,884,314"/>
+<area shape="poly" title=" " alt="" coords="663,297,730,299,724,300,663,302"/>
+<area shape="rect" href="namespacefitpack__core.html#a999c5b98cb9e681f3045c39c6dea7151" title="Core algorithm for bivariate tensor&#45;product spline surface fitting." alt="" coords="953,286,1099,314"/>
+<area shape="poly" title=" " alt="" coords="884,297,940,299,934,300,885,302"/>
+<area shape="rect" href="namespacefitpack__core.html#ab4ec4c90b00749bb021a6ec2f3433781" title="Rotate an observation row into the upper triangular band matrix." alt="" coords="1147,46,1345,74"/>
+<area shape="poly" title=" " alt="" coords="1030,284,1043,247,1067,196,1101,142,1122,116,1145,94,1169,81,1174,79,1149,98,1126,120,1105,145,1072,199,1048,249,1033,288"/>
+<area shape="rect" href="namespacefitpack__core.html#aa452051613d61831a99b2f9ef8e21bc8" title="Rotate a smoothing&#45;matrix row into a band matrix using shifted pivots." alt="" coords="1162,108,1330,153"/>
+<area shape="poly" title=" " alt="" coords="1036,283,1079,230,1111,198,1145,170,1164,161,1169,159,1149,174,1114,202,1083,233,1039,288"/>
+<area shape="rect" href="namespacefitpack__core.html#ae590b9ba81851ee9d9c76e1fe127c0d1" title="Solve an upper triangular banded system by back&#45;substitution." alt="" coords="1403,319,1556,347"/>
+<area shape="poly" title=" " alt="" coords="1100,302,1391,326,1385,327,1100,308"/>
+<area shape="rect" href="namespacefitpack__core.html#ac5fb8acceffae7a31a838c1d7ff97d31" title="Evaluate the non&#45;zero B&#45;splines at a given point." alt="" coords="1172,235,1320,263"/>
+<area shape="poly" title=" " alt="" coords="1088,283,1165,268,1171,266,1090,288"/>
+<area shape="rect" href="namespacefitpack__core.html#a57fba861443159865065312aa46b6627" title="Compute the discontinuity jumps of the B&#45;spline derivatives." alt="" coords="1172,337,1320,364"/>
+<area shape="poly" title=" " alt="" coords="1089,311,1171,332,1165,332,1089,317"/>
+<area shape="rect" href="namespacefitpack__core.html#a000e6860b30d66fcc8bf487d934c0f28" title="Sort scattered data points into rectangular panels." alt="" coords="1171,389,1321,416"/>
+<area shape="poly" title=" " alt="" coords="1046,311,1092,343,1148,373,1170,384,1164,383,1146,378,1089,347,1045,317"/>
+<area shape="rect" href="namespacefitpack__core.html#ab08555e9bd2f44d1461e09ba35a7bb22" title="Compute the minimum&#45;norm least&#45;squares solution under rank deficiency." alt="" coords="1171,183,1321,211"/>
+<area shape="poly" title=" " alt="" coords="1045,283,1089,252,1146,221,1165,217,1170,215,1148,226,1092,257,1047,288"/>
+<area shape="rect" href="namespacefitpack__core.html#afd90889b0d56592815337f99a849bc7a" title="Update the smoothing parameter &#160;during iterative knot selection." alt="" coords="1179,440,1313,485"/>
+<area shape="poly" title=" " alt="" coords="1038,312,1083,367,1114,398,1148,425,1167,438,1162,437,1146,430,1110,402,1079,371,1036,317"/>
+<area shape="rect" href="fitpack__core_8_f90.html#aa91d9195d5c1268da8985c5f63cde0aa" title="Restore original x/y ordering if axes were interchanged." alt="" coords="1212,509,1281,536"/>
+<area shape="poly" title=" " alt="" coords="1033,311,1048,350,1071,399,1105,451,1125,475,1149,495,1172,507,1199,518,1194,517,1170,512,1145,499,1122,478,1101,454,1067,402,1043,352,1030,316"/>
+<area shape="rect" href="namespacefitpack__core.html#a44e0185b61cf87f55a1a6ffb9f10fb98" title="Test whether two reals are equal within machine precision." alt="" coords="1614,193,1758,220"/>
+<area shape="poly" title=" " alt="" coords="1279,43,1336,23,1410,7,1450,3,1490,4,1530,12,1567,27,1588,41,1608,58,1639,99,1662,141,1678,179,1673,177,1658,143,1635,101,1604,62,1585,45,1564,31,1528,17,1490,10,1450,8,1411,12,1338,28,1281,48"/>
+<area shape="rect" href="namespacefitpack__core.html#aee86d7e7c8bbb38a98dd2dff92861293" title="Compute parameters of a Givens plane rotation." alt="" coords="1405,142,1554,170"/>
+<area shape="poly" title=" " alt="" coords="1289,71,1346,93,1437,135,1431,135,1344,98,1289,77"/>
+<area shape="rect" href="namespacefitpack__core.html#a3804afa034c5c78f99a71f867d53de7c" title="Apply a Givens plane rotation to two scalars." alt="" coords="1406,41,1553,68"/>
+<area shape="poly" title=" " alt="" coords="1346,55,1393,56,1388,57,1346,60"/>
+<area shape="poly" title=" " alt="" coords="1650,191,1645,184,1649,174,1663,168,1686,166,1710,168,1725,178,1719,177,1709,174,1686,171,1664,173,1653,178,1650,183,1655,193"/>
+<area shape="poly" title=" " alt="" coords="1330,115,1384,111,1444,110,1506,115,1566,128,1617,151,1660,183,1655,182,1615,156,1565,133,1505,121,1443,116,1384,116,1331,120"/>
+<area shape="poly" title=" " alt="" coords="1330,137,1393,146,1387,146,1330,142"/>
+<area shape="poly" title=" " alt="" coords="1316,105,1418,74,1423,73,1318,110"/>
+<area shape="poly" title=" " alt="" coords="1537,316,1564,304,1617,268,1658,233,1663,230,1620,272,1567,309,1539,321"/>
+<area shape="rect" href="namespacefitpack__core.html#a2509dd629f972935555488cd2db1bff2" title="Test whether two reals differ beyond machine precision." alt="" coords="1393,267,1566,295"/>
+<area shape="poly" title=" " alt="" coords="1320,256,1381,267,1375,267,1321,262"/>
+<area shape="poly" title=" " alt="" coords="1519,264,1628,227,1633,225,1521,269"/>
+<area shape="poly" title=" " alt="" coords="1444,266,1438,258,1443,249,1457,243,1480,241,1504,243,1518,252,1513,252,1502,248,1479,246,1458,248,1446,253,1444,258,1449,268"/>
+<area shape="rect" href="namespacefitpack__core.html#ab8705afed0d461ae20bf35a10b0579f5" title="Find knot interval index l such that t(l) &lt;= x &lt; t(l+1). Uses hybrid search: linear for small ranges,..." alt="" coords="1401,380,1558,425"/>
+<area shape="poly" title=" " alt="" coords="1322,400,1388,402,1383,403,1322,405"/>
+<area shape="poly" title=" " alt="" coords="1321,196,1601,204,1596,205,1322,201"/>
+<area shape="poly" title=" " alt="" coords="1321,181,1393,171,1388,172,1322,186"/>
+<area shape="poly" title=" " alt="" coords="1303,180,1344,163,1393,126,1449,80,1454,77,1397,130,1347,167,1305,185"/>
+<area shape="poly" title=" " alt="" coords="1306,209,1346,221,1437,260,1432,260,1344,226,1306,214"/>
+<area shape="rect" href="namespacefitpack__core.html#aefb269f6c2a494ba69c10e93334def66" title="Rational interpolation for the smoothing parameter search." alt="" coords="1408,449,1551,476"/>
+<area shape="poly" title=" " alt="" coords="1314,460,1395,462,1390,462,1314,465"/>
 </map>
 </div>
 
@@ -1250,6 +1276,93 @@ Here is the call graph for this function:</div>
 <area shape="rect" href="namespacefitpack__core.html#ab0ebd1c826f330de0103ba72e55260ba" title="Test whether a FITPACK error flag indicates success." alt="" coords="237,29,389,74"/>
 <area shape="poly" title=" " alt="" coords="189,49,224,51,219,52,189,54"/>
 <area shape="poly" title=" " alt="" coords="272,27,270,19,277,10,292,5,313,3,336,5,352,14,346,14,335,10,313,8,293,10,280,15,275,21,276,30"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="aba07f58f79e8f83211bd79eaaf33f798" name="aba07f58f79e8f83211bd79eaaf33f798"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba07f58f79e8f83211bd79eaaf33f798">&#9670;&#160;</a></span>surface_fit_pass()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">integer(<a class="el" href="namespacefitpack__core.html#ab2b42bf8ab592eaa2ea37a333fd10f54">fp_flag</a>) function fitpack_surfaces::surface_fit_pass </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structfitpack__surfaces_1_1fitpack__surface.html">fitpack_surface</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>this</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Run surfit once, and again with more knot space while a direction is full. </p>
+<p>surfit puts the next knots in the other direction when one has no space left, so the spline would depend on the space: the fit starts again from the same state with twice the space.</p>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="namespacefitpack__core.html#ac3ec431477bdf8868e8aff1cc3f5ab51" title="Fit a smoothing bivariate spline to scattered data.">surfit</a> </dd></dl>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="namespacefitpack__surfaces_aba07f58f79e8f83211bd79eaaf33f798_cgraph.png" border="0" usemap="#anamespacefitpack__surfaces_aba07f58f79e8f83211bd79eaaf33f798_cgraph" alt=""/></div>
+<map name="anamespacefitpack__surfaces_aba07f58f79e8f83211bd79eaaf33f798_cgraph" id="anamespacefitpack__surfaces_aba07f58f79e8f83211bd79eaaf33f798_cgraph">
+<area shape="rect" title="Run surfit once, and again with more knot space while a direction is full." alt="" coords="5,217,189,262"/>
+<area shape="rect" href="namespacefitpack__core.html#ab0ebd1c826f330de0103ba72e55260ba" title="Test whether a FITPACK error flag indicates success." alt="" coords="252,148,404,193"/>
+<area shape="poly" title=" " alt="" coords="172,215,239,196,235,199,175,219"/>
+<area shape="rect" href="namespacefitpack__surfaces.html#a488d4a6287e0635cf7b9b98a2965ad23" title="Size the coefficients and the work arrays for the order and the knot space of a fit." alt="" coords="237,217,420,262"/>
+<area shape="poly" title=" " alt="" coords="188,237,223,238,219,241,190,242"/>
+<area shape="rect" href="namespacefitpack__core.html#ac3ec431477bdf8868e8aff1cc3f5ab51" title="Fit a smoothing bivariate spline to scattered data." alt="" coords="258,286,399,314"/>
+<area shape="poly" title=" " alt="" coords="185,260,260,280,255,283,186,265"/>
+<area shape="poly" title=" " alt="" coords="287,147,286,138,293,129,307,123,328,121,352,124,367,132,361,133,350,129,328,127,309,129,296,133,291,139,293,148"/>
+<area shape="rect" href="namespacefitpack__core.html#a999c5b98cb9e681f3045c39c6dea7151" title="Core algorithm for bivariate tensor&#45;product spline surface fitting." alt="" coords="468,286,614,314"/>
+<area shape="poly" title=" " alt="" coords="399,297,455,299,450,300,400,302"/>
+<area shape="rect" href="namespacefitpack__core.html#ab4ec4c90b00749bb021a6ec2f3433781" title="Rotate an observation row into the upper triangular band matrix." alt="" coords="662,46,861,74"/>
+<area shape="poly" title=" " alt="" coords="545,284,559,247,583,196,616,142,637,116,661,94,689,79,685,82,664,98,641,120,621,145,587,199,564,249,549,287"/>
+<area shape="rect" href="namespacefitpack__core.html#aa452051613d61831a99b2f9ef8e21bc8" title="Rotate a smoothing&#45;matrix row into a band matrix using shifted pivots." alt="" coords="678,108,845,153"/>
+<area shape="poly" title=" " alt="" coords="551,284,595,230,626,198,661,170,680,161,684,158,664,174,630,202,599,233,554,288"/>
+<area shape="rect" href="namespacefitpack__core.html#ae590b9ba81851ee9d9c76e1fe127c0d1" title="Solve an upper triangular banded system by back&#45;substitution." alt="" coords="919,319,1071,347"/>
+<area shape="poly" title=" " alt="" coords="615,302,906,326,901,327,615,308"/>
+<area shape="rect" href="namespacefitpack__core.html#ac5fb8acceffae7a31a838c1d7ff97d31" title="Evaluate the non&#45;zero B&#45;splines at a given point." alt="" coords="687,235,836,263"/>
+<area shape="poly" title=" " alt="" coords="604,283,686,266,681,268,605,288"/>
+<area shape="rect" href="namespacefitpack__core.html#a57fba861443159865065312aa46b6627" title="Compute the discontinuity jumps of the B&#45;spline derivatives." alt="" coords="688,337,835,364"/>
+<area shape="poly" title=" " alt="" coords="604,311,686,332,681,333,604,317"/>
+<area shape="rect" href="namespacefitpack__core.html#a000e6860b30d66fcc8bf487d934c0f28" title="Sort scattered data points into rectangular panels." alt="" coords="686,389,837,416"/>
+<area shape="poly" title=" " alt="" coords="561,311,607,343,663,373,685,384,680,383,661,378,604,347,561,317"/>
+<area shape="rect" href="namespacefitpack__core.html#ab08555e9bd2f44d1461e09ba35a7bb22" title="Compute the minimum&#45;norm least&#45;squares solution under rank deficiency." alt="" coords="686,183,837,211"/>
+<area shape="poly" title=" " alt="" coords="560,283,604,252,661,221,685,215,680,217,663,226,607,257,562,288"/>
+<area shape="rect" href="namespacefitpack__core.html#afd90889b0d56592815337f99a849bc7a" title="Update the smoothing parameter &#160;during iterative knot selection." alt="" coords="694,440,829,485"/>
+<area shape="poly" title=" " alt="" coords="553,312,598,367,629,398,664,425,683,438,677,437,661,430,625,402,594,371,551,317"/>
+<area shape="rect" href="fitpack__core_8_f90.html#aa91d9195d5c1268da8985c5f63cde0aa" title="Restore original x/y ordering if axes were interchanged." alt="" coords="727,509,796,536"/>
+<area shape="poly" title=" " alt="" coords="548,311,563,350,587,399,620,451,641,475,664,495,687,507,714,518,709,517,685,512,661,499,637,478,616,454,582,402,558,352,546,316"/>
+<area shape="rect" href="namespacefitpack__core.html#a44e0185b61cf87f55a1a6ffb9f10fb98" title="Test whether two reals are equal within machine precision." alt="" coords="1129,193,1273,220"/>
+<area shape="poly" title=" " alt="" coords="794,43,852,23,925,7,965,3,1006,4,1045,12,1082,27,1104,41,1123,58,1155,99,1178,141,1193,179,1188,177,1173,143,1150,101,1119,62,1101,45,1080,31,1044,17,1005,10,965,8,926,12,853,28,797,48"/>
+<area shape="rect" href="namespacefitpack__core.html#aee86d7e7c8bbb38a98dd2dff92861293" title="Compute parameters of a Givens plane rotation." alt="" coords="921,142,1069,170"/>
+<area shape="poly" title=" " alt="" coords="804,71,862,93,952,135,947,135,860,98,804,77"/>
+<area shape="rect" href="namespacefitpack__core.html#a3804afa034c5c78f99a71f867d53de7c" title="Apply a Givens plane rotation to two scalars." alt="" coords="921,41,1068,68"/>
+<area shape="poly" title=" " alt="" coords="861,55,908,56,903,57,862,60"/>
+<area shape="poly" title=" " alt="" coords="1165,191,1160,184,1164,174,1178,168,1201,166,1226,168,1240,177,1235,177,1224,174,1201,171,1180,173,1168,178,1165,183,1170,193"/>
+<area shape="poly" title=" " alt="" coords="845,115,899,111,959,110,1021,115,1082,128,1133,151,1175,183,1170,182,1130,156,1080,133,1020,121,959,116,899,116,846,120"/>
+<area shape="poly" title=" " alt="" coords="845,137,908,146,903,147,846,142"/>
+<area shape="poly" title=" " alt="" coords="831,105,938,72,933,75,833,110"/>
+<area shape="poly" title=" " alt="" coords="1052,316,1080,304,1132,268,1174,233,1178,230,1135,272,1082,309,1054,321"/>
+<area shape="rect" href="namespacefitpack__core.html#a2509dd629f972935555488cd2db1bff2" title="Test whether two reals differ beyond machine precision." alt="" coords="909,267,1081,295"/>
+<area shape="poly" title=" " alt="" coords="836,256,896,267,891,267,836,262"/>
+<area shape="poly" title=" " alt="" coords="1035,264,1144,227,1149,225,1036,269"/>
+<area shape="poly" title=" " alt="" coords="959,266,954,258,958,249,972,243,995,241,1019,243,1034,252,1028,252,1018,248,995,246,973,248,962,253,959,258,964,268"/>
+<area shape="rect" href="namespacefitpack__core.html#ab8705afed0d461ae20bf35a10b0579f5" title="Find knot interval index l such that t(l) &lt;= x &lt; t(l+1). Uses hybrid search: linear for small ranges,..." alt="" coords="916,380,1074,425"/>
+<area shape="poly" title=" " alt="" coords="837,400,903,402,898,403,837,405"/>
+<area shape="poly" title=" " alt="" coords="837,196,1116,204,1111,205,837,201"/>
+<area shape="poly" title=" " alt="" coords="836,181,908,171,903,172,838,186"/>
+<area shape="poly" title=" " alt="" coords="818,180,859,163,909,126,965,80,969,77,912,130,862,167,820,185"/>
+<area shape="poly" title=" " alt="" coords="821,209,862,221,952,260,947,260,860,226,821,214"/>
+<area shape="rect" href="namespacefitpack__core.html#aefb269f6c2a494ba69c10e93334def66" title="Rational interpolation for the smoothing parameter search." alt="" coords="923,449,1066,476"/>
+<area shape="poly" title=" " alt="" coords="829,460,910,462,905,462,829,465"/>
 </map>
 </div>
 
@@ -1308,6 +1421,35 @@ Here is the call graph for this function:</div>
 <area shape="poly" title=" " alt="" coords="61,28,60,19,66,10,79,5,97,3,117,5,130,14,125,14,115,10,97,8,80,10,70,14,66,21,67,30"/>
 </map>
 </div>
+
+</div>
+</div>
+<a id="a488d4a6287e0635cf7b9b98a2965ad23" name="a488d4a6287e0635cf7b9b98a2965ad23"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a488d4a6287e0635cf7b9b98a2965ad23">&#9670;&#160;</a></span>surface_workspace()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">integer(<a class="el" href="namespacefitpack__core.html#ab2b42bf8ab592eaa2ea37a333fd10f54">fp_flag</a>) function fitpack_surfaces::surface_workspace </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structfitpack__surfaces_1_1fitpack__surface.html">fitpack_surface</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>this</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Size the coefficients and the work arrays for the order and the knot space of a fit. </p>
+<p>The arrays only grow. A size above the largest <code>FP_SIZE</code> integer, or one that the machine cannot allocate, returns <code>FITPACK_INSUFFICIENT_STORAGE</code>.</p>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="namespacefitpack__core.html#ac3ec431477bdf8868e8aff1cc3f5ab51" title="Fit a smoothing bivariate spline to scattered data.">surfit</a> </dd></dl>
 
 </div>
 </div>

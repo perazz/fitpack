@@ -1,5 +1,18 @@
 var NAVTREEINDEX14 =
 {
+"tutorial_periodic_curve.html#autotoc_md105":[7,1],
+"tutorial_periodic_curve.html#autotoc_md106":[7,2],
+"tutorial_periodic_curve.html#autotoc_md107":[7,3],
+"tutorial_periodic_curve.html#autotoc_md108":[7,4],
+"tutorial_periodic_curve.html#autotoc_md109":[7,5],
+"tutorial_periodic_curve.html#autotoc_md110":[7,6],
+"tutorial_polar.html":[12],
+"tutorial_polar.html#autotoc_md161":[12,0],
+"tutorial_polar.html#autotoc_md162":[12,1],
+"tutorial_polar.html#autotoc_md163":[12,1,0],
+"tutorial_polar.html#autotoc_md164":[12,1,1],
+"tutorial_polar.html#autotoc_md165":[12,2],
+"tutorial_polar.html#autotoc_md166":[12,2,0],
 "tutorial_polar.html#autotoc_md167":[12,3],
 "tutorial_polar.html#autotoc_md168":[12,3,0],
 "tutorial_polar.html#autotoc_md169":[12,3,1],

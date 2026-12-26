@@ -1,5 +1,8 @@
 var NAVTREEINDEX3 =
 {
+"classfp_sphere.html#a0d1c435e7d34553a2cad3da5be17e58d":[15,0,53,28],
+"classfp_sphere.html#a1a9f9e9310d0acb1d861d58f89a25899":[15,0,53,46],
+"classfp_sphere.html#a1dadcf41c16c3f5c9b6c799086cbc90b":[15,0,53,40],
 "classfp_sphere.html#a223ff9f677d6c020f078da5899a185bf":[15,0,53,47],
 "classfp_sphere.html#a234646069affc607f0d35835608fd355":[15,0,53,22],
 "classfp_sphere.html#a2750b276edf849b141ac51642c9c90be":[15,0,53,30],
@@ -246,8 +249,5 @@ var NAVTREEINDEX3 =
 "functions_o.html":[15,3,0,13],
 "functions_p.html":[15,3,0,14],
 "functions_r.html":[15,3,0,15],
-"functions_s.html":[15,3,0,16],
-"functions_t.html":[15,3,0,17],
-"functions_u.html":[15,3,0,18],
-"functions_v.html":[15,3,0,19]
+"functions_s.html":[15,3,0,16]
 };

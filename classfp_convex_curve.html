@@ -247,6 +247,15 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:af3d89837236cc33033a29ddfa51e2ce0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4ec2a2551211090308a74d813906bb50" id="r_a4ec2a2551211090308a74d813906bb50"><td class="memItemLeft" align="right" valign="top">const int32_t &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4ec2a2551211090308a74d813906bb50">maxbin</a> () const</td></tr>
 <tr class="separator:a4ec2a2551211090308a74d813906bb50"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa2d16178b9dae9d5f15f8f64c44435e4" id="r_aa2d16178b9dae9d5f15f8f64c44435e4"><td class="memItemLeft" align="right" valign="top">int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa2d16178b9dae9d5f15f8f64c44435e4">new_fit</a> (std::vector&lt; double &gt; &amp;<a class="el" href="classfp_curve.html#a3a76bed74cb9ab3389037ba209be7656">x</a>, std::vector&lt; double &gt; &amp;<a class="el" href="classfp_curve.html#ac12897c52d8d5a75cb00677a52d7a22c">y</a>, double *<a class="el" href="classfp_curve.html#ad466a55bc793366e85c40fd58a3bf108">w</a>=nullptr, double *<a class="el" href="classfp_fitter.html#a2e229ae0a3ce6a16a05949e1e13202ec">smoothing</a>=nullptr, int32_t *<a class="el" href="classfp_curve.html#a5ed50f73b5c9947b484a2a1dd001def8">order</a>=nullptr) override</td></tr>
+<tr class="memdesc:aa2d16178b9dae9d5f15f8f64c44435e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load new data and fit them. New data clear the convexity constraints: to fit with them, call new_points, set_convexity and fit.  <br /></td></tr>
+<tr class="separator:aa2d16178b9dae9d5f15f8f64c44435e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5498e665aea8d20b01f7f74f03ce8461" id="r_a5498e665aea8d20b01f7f74f03ce8461"><td class="memItemLeft" align="right" valign="top">FP_FLAG&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5498e665aea8d20b01f7f74f03ce8461">new_fit</a> (const std::vector&lt; FP_REAL &gt; &amp;<a class="el" href="classfp_curve.html#a3a76bed74cb9ab3389037ba209be7656">x</a>, const std::vector&lt; FP_REAL &gt; &amp;<a class="el" href="classfp_curve.html#ac12897c52d8d5a75cb00677a52d7a22c">y</a>, FP_REAL <a class="el" href="classfp_fitter.html#a2e229ae0a3ce6a16a05949e1e13202ec">smoothing</a>=1000.0)</td></tr>
+<tr class="memdesc:a5498e665aea8d20b01f7f74f03ce8461"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fit a new curve through (x, y).  <br /></td></tr>
+<tr class="separator:a5498e665aea8d20b01f7f74f03ce8461"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0c5c3123f5791a13a056cb3eb9a644f8" id="r_a0c5c3123f5791a13a056cb3eb9a644f8"><td class="memItemLeft" align="right" valign="top">FP_FLAG&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0c5c3123f5791a13a056cb3eb9a644f8">new_fit</a> (const std::vector&lt; FP_REAL &gt; &amp;<a class="el" href="classfp_curve.html#a3a76bed74cb9ab3389037ba209be7656">x</a>, const std::vector&lt; FP_REAL &gt; &amp;<a class="el" href="classfp_curve.html#ac12897c52d8d5a75cb00677a52d7a22c">y</a>, const std::vector&lt; FP_REAL &gt; &amp;<a class="el" href="classfp_curve.html#ad466a55bc793366e85c40fd58a3bf108">w</a>, FP_REAL <a class="el" href="classfp_fitter.html#a2e229ae0a3ce6a16a05949e1e13202ec">smoothing</a>=1000.0)</td></tr>
+<tr class="memdesc:a0c5c3123f5791a13a056cb3eb9a644f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fit a new curve through (x, y) with per-point weights w.  <br /></td></tr>
+<tr class="separator:a0c5c3123f5791a13a056cb3eb9a644f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_classfp_curve"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classfp_curve')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classfp_curve.html">fpCurve</a></td></tr>
 <tr class="memitem:ad0b5c0d3a3b706a3e41c16959a02abfc inherit pub_methods_classfp_curve" id="r_ad0b5c0d3a3b706a3e41c16959a02abfc"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfp_curve.html#ad0b5c0d3a3b706a3e41c16959a02abfc">fpCurve</a> ()</td></tr>
 <tr class="memdesc:ad0b5c0d3a3b706a3e41c16959a02abfc inherit pub_methods_classfp_curve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default constructor - allocates new fitpack_curve.  <br /></td></tr>
@@ -295,9 +304,6 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:abf411da168e83b57625c1be9d152cb68 inherit pub_methods_classfp_curve"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abe3217f4600a705bbea2319fcdeae658 inherit pub_methods_classfp_curve" id="r_abe3217f4600a705bbea2319fcdeae658"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classfp_fitter.html">fpFitter</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfp_curve.html#abe3217f4600a705bbea2319fcdeae658">as_parent</a> () const</td></tr>
 <tr class="separator:abe3217f4600a705bbea2319fcdeae658 inherit pub_methods_classfp_curve"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a93181083ccd8d3de3b2392644c6cb7d4 inherit pub_methods_classfp_curve" id="r_a93181083ccd8d3de3b2392644c6cb7d4"><td class="memItemLeft" align="right" valign="top">virtual int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfp_curve.html#a93181083ccd8d3de3b2392644c6cb7d4">new_fit</a> (std::vector&lt; double &gt; &amp;<a class="el" href="classfp_curve.html#a3a76bed74cb9ab3389037ba209be7656">x</a>, std::vector&lt; double &gt; &amp;<a class="el" href="classfp_curve.html#ac12897c52d8d5a75cb00677a52d7a22c">y</a>, double *<a class="el" href="classfp_curve.html#ad466a55bc793366e85c40fd58a3bf108">w</a>=nullptr, double *<a class="el" href="classfp_fitter.html#a2e229ae0a3ce6a16a05949e1e13202ec">smoothing</a>=nullptr, int32_t *<a class="el" href="classfp_curve.html#a5ed50f73b5c9947b484a2a1dd001def8">order</a>=nullptr)</td></tr>
-<tr class="memdesc:a93181083ccd8d3de3b2392644c6cb7d4 inherit pub_methods_classfp_curve"><td class="mdescLeft">&#160;</td><td class="mdescRight">new_fit  <br /></td></tr>
-<tr class="separator:a93181083ccd8d3de3b2392644c6cb7d4 inherit pub_methods_classfp_curve"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7f4aa1232ebbef1a36004fed4c791de2 inherit pub_methods_classfp_curve" id="r_a7f4aa1232ebbef1a36004fed4c791de2"><td class="memItemLeft" align="right" valign="top">virtual int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfp_curve.html#a7f4aa1232ebbef1a36004fed4c791de2">interpolate</a> (int32_t *<a class="el" href="classfp_curve.html#a5ed50f73b5c9947b484a2a1dd001def8">order</a>=nullptr, bool *reset_knots=nullptr)</td></tr>
 <tr class="separator:a7f4aa1232ebbef1a36004fed4c791de2 inherit pub_methods_classfp_curve"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4bad9bbc1a52f9396f5ed9cbee347126 inherit pub_methods_classfp_curve" id="r_a4bad9bbc1a52f9396f5ed9cbee347126"><td class="memItemLeft" align="right" valign="top">virtual double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfp_curve.html#a4bad9bbc1a52f9396f5ed9cbee347126">eval</a> (double <a class="el" href="classfp_curve.html#a3a76bed74cb9ab3389037ba209be7656">x</a>, int32_t &amp;ierr)</td></tr>
@@ -1735,6 +1741,166 @@ Here is the call graph for this function:</div>
 <area shape="rect" title=" " alt="" coords="5,5,163,33"/>
 <area shape="rect" href="classfp_fitter.html#a7b0d94b1de2ff002624656ef4fb8d8c0" title=" " alt="" coords="211,5,302,33"/>
 <area shape="poly" title=" " alt="" coords="163,17,198,19,193,19,163,22"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a0c5c3123f5791a13a056cb3eb9a644f8" name="a0c5c3123f5791a13a056cb3eb9a644f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0c5c3123f5791a13a056cb3eb9a644f8">&#9670;&#160;</a></span>new_fit() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">FP_FLAG fpCurve::new_fit </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; FP_REAL &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; FP_REAL &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; FP_REAL &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>w</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">FP_REAL</td>          <td class="paramname"><span class="paramname"><em>smoothing</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1000.0</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Fit a new curve through (x, y) with per-point weights w. </p>
+
+</div>
+</div>
+<a id="a5498e665aea8d20b01f7f74f03ce8461" name="a5498e665aea8d20b01f7f74f03ce8461"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5498e665aea8d20b01f7f74f03ce8461">&#9670;&#160;</a></span>new_fit() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">FP_FLAG fpCurve::new_fit </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; FP_REAL &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; FP_REAL &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">FP_REAL</td>          <td class="paramname"><span class="paramname"><em>smoothing</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1000.0</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Fit a new curve through (x, y). </p>
+
+</div>
+</div>
+<a id="aa2d16178b9dae9d5f15f8f64c44435e4" name="aa2d16178b9dae9d5f15f8f64c44435e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa2d16178b9dae9d5f15f8f64c44435e4">&#9670;&#160;</a></span>new_fit() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int32_t fpConvexCurve::new_fit </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double *</td>          <td class="paramname"><span class="paramname"><em>w</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double *</td>          <td class="paramname"><span class="paramname"><em>smoothing</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int32_t *</td>          <td class="paramname"><span class="paramname"><em>order</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Load new data and fit them. New data clear the convexity constraints: to fit with them, call new_points, set_convexity and fit. </p>
+
+<p>Reimplemented from <a class="el" href="classfp_curve.html#a93181083ccd8d3de3b2392644c6cb7d4">fpCurve</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="classfp_convex_curve_aa2d16178b9dae9d5f15f8f64c44435e4_cgraph.png" border="0" usemap="#aclassfp_convex_curve_aa2d16178b9dae9d5f15f8f64c44435e4_cgraph" alt=""/></div>
+<map name="aclassfp_convex_curve_aa2d16178b9dae9d5f15f8f64c44435e4_cgraph" id="aclassfp_convex_curve_aa2d16178b9dae9d5f15f8f64c44435e4_cgraph">
+<area shape="rect" title="Load new data and fit them. New data clear the convexity constraints: to fit with them,..." alt="" coords="5,157,182,185"/>
+<area shape="rect" href="classfp_convex_curve.html#ab971521d54f036fd86ca2e9f37d9d98c" title=" " alt="" coords="237,56,379,84"/>
+<area shape="poly" title=" " alt="" coords="120,155,229,99,259,88,254,92,231,104,123,159"/>
+<area shape="rect" href="classfp_curve.html#a5ed50f73b5c9947b484a2a1dd001def8" title=" " alt="" coords="450,5,564,33"/>
+<area shape="poly" title=" " alt="" coords="103,155,151,98,187,67,229,42,280,24,334,15,387,11,437,12,432,14,387,16,335,20,282,30,231,47,191,71,155,102,107,159"/>
+<area shape="rect" href="classfp_fitter.html#a2e229ae0a3ce6a16a05949e1e13202ec" title=" " alt="" coords="434,107,579,134"/>
+<area shape="poly" title=" " alt="" coords="181,157,229,151,420,129,416,133,230,156,183,162"/>
+<area shape="rect" href="classfp_convex_curve.html#ad3e2500689ce5c4e6e2b13d4ec0a5ab7" title="new_points" alt="" coords="230,209,386,254"/>
+<area shape="poly" title=" " alt="" coords="145,183,217,204,212,206,146,188"/>
+<area shape="rect" href="classfp_curve.html#ad466a55bc793366e85c40fd58a3bf108" title="Zero&#45;copy fxArray view of component &#39;w&#39;." alt="" coords="461,159,552,186"/>
+<area shape="poly" title=" " alt="" coords="182,169,447,170,444,175,182,174"/>
+<area shape="rect" href="classfp_curve.html#a3a76bed74cb9ab3389037ba209be7656" title="Zero&#45;copy fxArray view of component &#39;x&#39;." alt="" coords="462,260,551,288"/>
+<area shape="poly" title=" " alt="" coords="109,183,161,226,194,247,231,263,286,277,344,282,399,282,449,281,444,282,399,288,344,287,285,282,229,268,192,252,158,230,108,188"/>
+<area shape="rect" href="classfp_curve.html#ac12897c52d8d5a75cb00677a52d7a22c" title="Zero&#45;copy fxArray view of component &#39;y&#39;." alt="" coords="462,312,551,340"/>
+<area shape="poly" title=" " alt="" coords="107,183,157,237,192,266,231,289,286,308,343,319,399,324,450,328,444,328,398,330,343,324,284,313,229,294,189,270,153,241,105,188"/>
+<area shape="rect" href="classfp_fitter.html#a7b0d94b1de2ff002624656ef4fb8d8c0" title=" " alt="" coords="627,159,719,186"/>
+<area shape="poly" title=" " alt="" coords="379,63,477,67,530,76,580,93,620,117,652,148,647,147,617,121,578,98,528,82,476,72,380,68"/>
+<area shape="poly" title=" " alt="" coords="364,53,437,36,432,39,366,58"/>
+<area shape="poly" title=" " alt="" coords="365,82,437,102,432,103,365,87"/>
+<area shape="poly" title=" " alt="" coords="550,31,581,49,605,71,626,96,659,146,654,145,622,100,601,75,578,53,549,36"/>
+<area shape="poly" title=" " alt="" coords="554,132,615,154,610,154,554,138"/>
+<area shape="poly" title=" " alt="" coords="386,222,479,211,579,195,615,190,610,191,580,200,479,217,387,227"/>
+<area shape="poly" title=" " alt="" coords="385,206,448,189,443,191,386,211"/>
+<area shape="poly" title=" " alt="" coords="386,245,450,261,445,261,386,251"/>
+<area shape="poly" title=" " alt="" coords="348,251,435,297,452,306,447,306,433,302,347,257"/>
+<area shape="poly" title=" " alt="" coords="552,170,614,172,609,173,553,175"/>
+<area shape="poly" title=" " alt="" coords="543,257,578,240,641,197,646,195,581,244,545,262"/>
+<area shape="poly" title=" " alt="" coords="550,312,578,297,602,275,624,249,656,201,660,199,628,252,606,278,581,301,552,317"/>
 </map>
 </div>
 
