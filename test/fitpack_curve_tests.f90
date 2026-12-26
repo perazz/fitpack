@@ -65,6 +65,7 @@ module fitpack_curve_tests
     public :: test_fine_grid_evaluation
     public :: test_least_squares_one_pass
     public :: test_polar_comm_boundary
+    public :: test_fourier_precision
 
 
     contains
@@ -3433,6 +3434,52 @@ module fitpack_curve_tests
            end function unit_circle
 
     end function test_polar_comm_boundary
+
+    ! Fourier coefficients of a cubic, against the power series of the exact integrals
+    logical function test_fourier_precision() result(success)
+
+        integer, parameter :: nw = 200
+        integer, parameter :: m(2) = [12,33]
+        type(fitpack_curve) :: curve
+        real(FP_REAL), allocatable :: x(:)
+        real(FP_REAL), dimension(nw) :: w,sine,cosine,exact_sine,exact_cosine
+        real(FP_REAL) :: term,error
+        integer(FP_FLAG) :: ierr
+        integer :: i,j,n
+
+        error = zero
+
+        ! x**3*sin(w*x) and x**3*cos(w*x) over [0,1]
+        w = [(0.02_FP_REAL*i,i=1,nw)]
+        exact_sine   = zero
+        exact_cosine = zero
+        do i=1,nw
+            term = one
+            do n=0,40,2
+                exact_cosine(i) = exact_cosine(i)+term/(n+4)
+                term            = term*w(i)/(n+1)
+                exact_sine(i)   = exact_sine(i)+term/(n+5)
+                term            = -term*w(i)/(n+2)
+            end do
+        end do
+
+        do j=1,size(m)
+            x    = [(real(i,FP_REAL)/(m(j)-1),i=0,m(j)-1)]
+            ierr = curve%new_fit(x,x**3,smoothing=zero)
+            success = FITPACK_SUCCESS(ierr)
+            if (success) call curve%fourier_coefficients(w,sine,cosine,ierr)
+            success = success .and. FITPACK_SUCCESS(ierr)
+            if (success) then
+                error   = max(maxval(abs(sine-exact_sine)),maxval(abs(cosine-exact_cosine)))
+                success = error<=1.0e-12_FP_REAL
+            end if
+            if (.not.success) then
+                print *, '[test_fourier_precision] points=',m(j),' ierr=',ierr,' error=',error
+                return
+            end if
+        end do
+
+    end function test_fourier_precision
 
     ! Cubic knots on [0,3] for the splev/splder tests. The short vector has 7 intervals, so every
     ! knot search takes the linear path; the long one (step 0.1, a double knot at 1 and a triple
