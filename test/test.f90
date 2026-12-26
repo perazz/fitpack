@@ -79,6 +79,7 @@ program test
         call add_test(test_outside_support())
         call add_test(test_dfdx_outside_support())
         call add_test(test_eval_order_independent())
+        call add_test(test_surface_knot_space())
 
     end subroutine run_interface_tests
 

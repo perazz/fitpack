@@ -160,7 +160,49 @@ module fitpack_surfaces
             ! Set current smoothing
             this%smoothing = smooth_now(loop)
 
-            ! Call curvfit
+            ierr = surface_fit_pass(this)
+
+            ! If fit was successful, set iopt to "old"
+            if (FITPACK_SUCCESS(ierr)) this%iopt = IOPT_OLD_FIT
+
+        end do
+
+    end function surface_fit_automatic_knots
+
+    !> @brief Run surfit once, and again with more knot space while a direction is full.
+    !!
+    !! surfit puts the next knots in the other direction when one has no space left, so the spline
+    !! would depend on the space: the fit starts again from the same state with twice the space.
+    !!
+    !! @see surfit
+    integer(FP_FLAG) function surface_fit_pass(this) result(ierr)
+        class(fitpack_surface), intent(inout) :: this
+
+        integer                    :: old_knots(2)
+        real(FP_REAL)              :: old_fp0
+        real(FP_REAL), allocatable :: old_t(:,:)
+
+        ierr = FITPACK_INPUT_ERROR
+        if (this%m<=0) return
+
+        ! A continued fit starts from its knots, and from fp0 in the first element of the workspace
+        if (this%iopt==IOPT_OLD_FIT) then
+            old_knots = this%knots
+            old_fp0   = this%wrk(1)
+            allocate(old_t,source=this%t)
+        end if
+
+        grow_knot_space: do
+
+            ierr = surface_workspace(this)
+            if (.not.FITPACK_SUCCESS(ierr)) return
+
+            if (this%iopt==IOPT_OLD_FIT) then
+                this%knots  = old_knots
+                this%wrk(1) = old_fp0
+                this%t      = old_t
+            end if
+
             call surfit(this%iopt,                   &  ! [-1]=lsq on given knots; [0,1]=smoothing spline
                         this%m,this%x,this%y,this%z, &  ! points and their coordinates
                         this%w,                      &  ! weights
@@ -179,12 +221,93 @@ module fitpack_surfaces
                         this%iwrk,this%liwrk,        &  ! memory
                         ierr)                           ! Error flag
 
-            ! If fit was successful, set iopt to "old"
-            if (FITPACK_SUCCESS(ierr)) this%iopt = IOPT_OLD_FIT
+            ! The knots of a least-squares fit do not change
+            if (this%iopt==IOPT_NEW_LEASTSQUARES .or. ierr==FITPACK_INPUT_ERROR) return
 
-        end do
+            if (all(this%knots<this%nest .or. this%nest>=this%nmax)) return
+            where (this%knots>=this%nest) this%nest = min(2*this%nest,this%nmax)
 
-    end function surface_fit_automatic_knots
+        end do grow_knot_space
+
+    end function surface_fit_pass
+
+    !> @brief Size the coefficients and the work arrays for the order and the knot space of a fit.
+    !!
+    !! The arrays only grow. A size above the largest `FP_SIZE` integer, or one that the machine cannot
+    !! allocate, returns `FITPACK_INSUFFICIENT_STORAGE`.
+    !!
+    !! @see surfit
+    integer(FP_FLAG) function surface_workspace(this) result(ierr)
+        class(fitpack_surface), intent(inout) :: this
+
+        integer, parameter :: LONG = selected_int_kind(18)
+        integer, parameter :: MAX_FIRST_NEST = 100
+
+        integer       :: alloc_err
+        integer(LONG) :: uv(2),panels(2),nc,ib1,ib3,km,lwrk,lwrk2,liwrk
+
+        associate(m=>this%m,nest=>this%nest,nmax=>this%nmax,order=>this%order)
+
+        ! Knot space: the advice of surfit, order+1+sqrt(m/2), or what the present knots need
+        nest = max(nest,2*(order+1),min(order+1+ceiling(sqrt(half*m)),MAX_FIRST_NEST))
+        if (this%iopt/=IOPT_NEW_SMOOTHING) nest = max(nest,this%knots)
+        nest = min(nest,nmax)
+
+        ! With two different orders, the bandwidth that surfit takes is safe for equal spaces only
+        if (order(1)/=order(2)) nest = maxval(nest)
+
+        ! The sizes that surfit uses: one more word of wrk than it tests
+        uv     = nest-order-1
+        panels = nest-2*order-1
+        km     = maxval(order)+1
+        nc     = product(uv)
+        ib1    = min(order(1)*uv(2)+order(2),order(2)*uv(1)+order(1))+1
+        ib3    = (order(1)+1)*uv(2)+1
+        lwrk   = nc*(2+ib1+ib3)+2*(sum(panels)+maxval(nest)*(km+1)+m*km)+ib3+1
+        lwrk2  = nc*(ib3+1)+ib3
+        liwrk  = m+product(panels)
+
+        ierr = FITPACK_INSUFFICIENT_STORAGE
+        if (max(lwrk,lwrk2,liwrk)>huge(this%lwrk)) return
+
+        ! No size stands for an array that is not there
+        this%lwrk  = 0
+        this%lwrk2 = 0
+        this%liwrk = 0
+
+        call grow(this%c,nc,alloc_err);        if (alloc_err/=0) return
+        call grow(this%wrk,lwrk,alloc_err);    if (alloc_err/=0) return
+        call grow(this%wrk2,lwrk2,alloc_err);  if (alloc_err/=0) return
+
+        if (allocated(this%iwrk)) then
+            if (size(this%iwrk)<liwrk) deallocate(this%iwrk)
+        end if
+        if (.not.allocated(this%iwrk)) allocate(this%iwrk(liwrk),source=0_FP_SIZE,stat=alloc_err)
+        if (alloc_err/=0) return
+
+        this%lwrk  = size(this%wrk,kind=FP_SIZE)
+        this%lwrk2 = size(this%wrk2,kind=FP_SIZE)
+        this%liwrk = size(this%iwrk,kind=FP_SIZE)
+
+        ierr = FITPACK_OK
+
+        endassociate
+
+        contains
+
+            subroutine grow(array,n,stat)
+                real(FP_REAL), allocatable, intent(inout) :: array(:)
+                integer(LONG), intent(in)  :: n
+                integer      , intent(out) :: stat
+                stat = 0
+                if (allocated(array)) then
+                    if (size(array)>=n) return
+                    deallocate(array)
+                end if
+                allocate(array(n),source=zero,stat=stat)
+            end subroutine grow
+
+    end function surface_workspace
 
 
     !> @brief Fit an interpolating surface (\f$ s = 0 \f$) through the data points.
@@ -355,11 +478,10 @@ module fitpack_surfaces
         real(FP_REAL), intent(in) :: x(:),y(size(x)),z(size(x))
         real(FP_REAL), optional, intent(in) :: w(size(x)) ! node weights
 
-        integer :: clen,uv(2),km,bxy(2),b1,b2
+        integer(FP_FLAG) :: ierr
         integer, parameter :: SAFE = 2
 
-
-        associate(m=>this%m,nest=>this%nest,nmax=>this%nmax,order=>this%order)
+        associate(m=>this%m,nmax=>this%nmax,order=>this%order)
 
         call this%destroy()
 
@@ -387,40 +509,16 @@ module fitpack_surfaces
         this%iopt = 0
 
 
-        ! Knot space: overestimate (2*order+1 => order+m+1)
-        nest = SAFE*(order + m + 1)
-        nmax = maxval(nest)
-        nest = nmax
+        ! Upper bound for the knots in each direction
+        nmax = SAFE*(maxval(order) + m + 1)
         allocate(this%t(nmax,2),source=zero)
-
-        ! Spline coefficients
-        clen = product(nest-order-1)
-        allocate(this%c(clen),source=zero)
 
         this%fp = zero
 
-        ! Working space
-        this%liwrk = m+product(nest-2*order-1)
-        allocate(this%iwrk(this%liwrk),source=0)
-
-        ! wrk
-        uv  = nest-order-1
-        km  = maxval(order,1)+1
-        bxy(1) = order(1)*uv(2)+order(2)+1
-        bxy(2) = order(2)*uv(1)+order(1)+1
-        if (bxy(1)<=bxy(2)) then
-            b1 = bxy(1); b2 = b1 + uv(2) - order(2)
-        else
-            b1 = bxy(2); b2 = b1 + uv(1) - order(1)
-        end if
-        this%lwrk = product(uv)*(2+b1+b2)+2*(sum(uv)+km*(m+nmax)+nmax-sum(order))+b2+1
-        allocate(this%wrk(this%lwrk),source=zero)
-
-        ! wrk2
-        this%lwrk2 = product(uv)*(b2+1)+b2
-        allocate(this%wrk2(this%lwrk2),source=zero)
-
         endassociate
+
+        ! A size that is out of range is reported by the fit
+        ierr = surface_workspace(this)
 
     end subroutine surf_new_points
 

@@ -61,6 +61,7 @@ module fitpack_curve_tests
     public :: test_outside_support
     public :: test_dfdx_outside_support
     public :: test_eval_order_independent
+    public :: test_surface_knot_space
 
 
     contains
@@ -3113,6 +3114,89 @@ module fitpack_curve_tests
        success = .true.
 
     end function test_eval_order_independent
+
+    ! A scattered surface fit sizes its knot space from the number of points, and grows it as needed.
+    logical function test_surface_knot_space() result(success)
+
+       integer, parameter :: m = 400
+       real(FP_REAL), parameter :: s = 1.0e-2_FP_REAL
+
+       type(fitpack_surface) :: surf,wide
+       real(FP_REAL)    :: x(m),y(m),z(m)
+       integer          :: i,k,first_nest(2)
+       integer(FP_FLAG) :: ierr
+
+       success = .false.
+
+       ! Points spread evenly over the unit square
+       x = [(modulo(i*0.7548776662466927_FP_REAL,one),i=1,m)]
+       y = [(modulo(i*0.5698402909980532_FP_REAL,one),i=1,m)]
+       z = sin(3*x)*cos(2*y)
+
+       ! Every order fits the same points
+       do k = 1, 5
+          call surf%new_points(x,y,z)
+          ierr = surf%fit(smoothing=s,order=k)
+          if (.not.FITPACK_SUCCESS(ierr) .or. surf%fp>1.01_FP_REAL*s) then
+             print *, '[test_surface_knot_space] order ',k,': ierr=',ierr,' fp=',surf%fp
+             return
+          end if
+       end do
+
+       ! A short wave needs more knots than the first estimate
+       z = sin(40*x)
+       call surf%new_points(x,y,z)
+       first_nest = surf%nest
+       ierr = surf%fit(smoothing=1.0e-4_FP_REAL)
+       if (.not.FITPACK_SUCCESS(ierr) .or. all(surf%knots<first_nest)) then
+          print *, '[test_surface_knot_space] wave: ierr=',ierr,' knots=',surf%knots,' first space=',first_nest
+          return
+       end if
+
+       ! The spline does not depend on the space at the start, in a new and in a continued fit
+       call wide%new_points(x,y,z)
+       wide%nest = 5*first_nest
+       ierr = wide%fit(smoothing=1.0e-4_FP_REAL)
+       if (.not.same_surface(surf,wide)) then
+          print *, '[test_surface_knot_space] the fit depends on the knot space'
+          return
+       end if
+
+       call surf%new_points(x,y,z)
+       ierr = surf%fit(smoothing=one)
+       ierr = surf%fit(smoothing=1.0e-4_FP_REAL,keep_knots=.true.)
+       call wide%new_points(x,y,z)
+       wide%nest = 5*first_nest
+       ierr = wide%fit(smoothing=one)
+       ierr = wide%fit(smoothing=1.0e-4_FP_REAL,keep_knots=.true.)
+       if (.not.same_surface(surf,wide)) then
+          print *, '[test_surface_knot_space] the continued fit depends on the knot space'
+          return
+       end if
+
+       ! A workspace above the largest integer is an error
+       surf%nest = 2*m
+       ierr = surf%fit(smoothing=one)
+       if (ierr/=FITPACK_INSUFFICIENT_STORAGE) then
+          print *, '[test_surface_knot_space] workspace overflow: ierr=',ierr
+          return
+       end if
+
+       success = .true.
+
+       contains
+
+          pure logical function same_surface(a,b) result(same)
+             type(fitpack_surface), intent(in) :: a,b
+             integer :: nc
+             same = all(a%knots==b%knots) .and. a%fp==b%fp
+             if (.not.same) return
+             nc   = product(a%knots-a%order-1)
+             same = all(a%t(:a%knots(1),1)==b%t(:a%knots(1),1)) .and. &
+                    all(a%t(:a%knots(2),2)==b%t(:a%knots(2),2)) .and. all(a%c(:nc)==b%c(:nc))
+          end function same_surface
+
+    end function test_surface_knot_space
 
     ! Cubic knots on [0,3] for the splev/splder tests. The short vector has 7 intervals, so every
     ! knot search takes the linear path; the long one (step 0.1, a double knot at 1 and a triple
