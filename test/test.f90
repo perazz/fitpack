@@ -91,6 +91,7 @@ program test
         call add_test(test_polar_comm_boundary())
         call add_test(test_fourier_precision())
         call add_test(test_periodic_end_knots())
+        call add_test(test_continued_pole_fit())
 
     end subroutine run_interface_tests
 

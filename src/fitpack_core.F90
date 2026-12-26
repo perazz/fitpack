@@ -16357,14 +16357,14 @@ module fitpack_core
       if (v(mv)>=v(1)+per)             return
       if (any(v(1:mv-1)>=v(2:mv)))     return
 
-      if (iopt(1)<=0) then
+      ! if not given, we compute an estimate for z0. A continued fit needs it too.
+      if (ider(1)<0) then
+         zb = sum(z(1:mv))/mv
+      else
+         zb = z0
+      end if
 
-         ! if not given, we compute an estimate for z0.
-         if (ider(1)<0) then
-            zb = sum(z(1:mv))/mv
-         else
-            zb = z0
-         end if
+      if (iopt(1)<=0) then
 
          !  we determine the range of z-values.
          zmin = min(zb,minval(z(:m)))
@@ -17318,23 +17318,23 @@ module fitpack_core
       if (any(v(1:mv-1)>=v(2:mv)))     return
 
 
+      rn = one/mv
+
+      !  if not given, we compute an estimate for r0. A continued fit needs it too.
+      if (ider(1)>=0) then
+         rb = r0
+      else
+         rb = sum(r(1:mv))*rn
+      endif
+
+      !  if not given, we compute an estimate for r1.
+      if (ider(3)>=0) then
+         re = r1
+      else
+         re = sum(r(m-mv+1:m))*rn
+      endif
+
       if (iopt(1)<=0) then
-
-          rn = one/mv
-
-          !  if not given, we compute an estimate for r0.
-          if (ider(1)>=0) then
-             rb = r0
-          else
-             rb = sum(r(1:mv))*rn
-          endif
-
-          !  if not given, we compute an estimate for r1.
-          if (ider(3)>=0) then
-              re = r1
-          else
-              re = sum(r(m-mv+1:m))*rn
-          endif
 
           ! we determine the range of r-values.
           rmin = min(rb,minval(r(:m)))
