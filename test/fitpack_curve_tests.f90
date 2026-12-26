@@ -77,6 +77,9 @@ module fitpack_curve_tests
     public :: test_least_squares_one_pass
     public :: test_polar_comm_boundary
     public :: test_fourier_precision
+    public :: test_end_conditions
+    public :: test_end_conditions_polynomial
+    public :: test_end_conditions_operations
 
 
     contains
@@ -1980,6 +1983,7 @@ module fitpack_curve_tests
        real(FP_REAL)       :: x(5),y(5),wrk(7)
        integer(FP_FLAG)    :: ierr(8)
        integer             :: i
+       real(FP_REAL)       :: a(1),b(1),d(4)
 
        x = linspace(zero,one,5)
 
@@ -2006,9 +2010,11 @@ module fitpack_curve_tests
 
        contains
 
-          !> Values and slopes are NaN, with and without the error flag
+          !> Every evaluation is NaN, with and without the error flag
           logical function nan_results(j)
              integer, intent(in) :: j
+
+             integer(FP_FLAG) :: ier
 
              y = zero
              y = curve%eval(x)
@@ -2019,6 +2025,17 @@ module fitpack_curve_tests
              y = zero
              y = curve%dfdx(x,1,ierr(j+1))
              nan_results = nan_results .and. all(ieee_is_nan(y))
+
+             ! All derivatives, the integral and the Fourier coefficients
+             d = zero
+             d = curve%dfdx_all(half)
+             nan_results = nan_results .and. all(ieee_is_nan(d))
+             d = zero
+             d = curve%dfdx_all(half,ier)
+             nan_results = nan_results .and. all(ieee_is_nan(d)) .and. ier==FITPACK_INPUT_ERROR
+             nan_results = nan_results .and. ieee_is_nan(curve%integral(zero,one))
+             call curve%fourier_coefficients([one],a,b,ier)
+             nan_results = nan_results .and. all(ieee_is_nan([a,b])) .and. ier==FITPACK_INSUFFICIENT_KNOTS
 
           end function nan_results
 
@@ -3850,6 +3867,279 @@ module fitpack_curve_tests
        end if
 
     end function eval_test_knots
+
+    ! The three conditions at each end give the splines of the netlib cubspl (PPPACK, C. de Boor). The
+    ! reference values are the slopes c(2,:) that cubspl returns for these data. It was compiled in double
+    ! precision, called with ibcbeg = l, ibcend = r, and the derivatives LEFT(l) and RIGHT(r). The data and
+    ! the slopes at the data points determine a spline that has no other knots.
+    logical function test_end_conditions() result(success)
+
+       real(FP_REAL), parameter :: LEFT(0:2)  = [0.0_FP_REAL, 1.5_FP_REAL,-3.0_FP_REAL]
+       real(FP_REAL), parameter :: RIGHT(0:2) = [0.0_FP_REAL,-2.0_FP_REAL, 4.0_FP_REAL]
+
+       ! slopes(point,l,r)
+       real(FP_REAL), parameter :: SLOPES2(2,0:2,0:2) = reshape([real(FP_REAL) :: &
+          0.5,0.5, 1.5,-0.5, 3.5,-2.5, 3.0,-2.0, 1.5,-2.0, 3.25,-2.0, -3.5,4.5, 1.5,2.0, &
+          1.1666666666666667E+00_FP_REAL,2.1666666666666665E+00_FP_REAL],[2,3,3])
+       real(FP_REAL), parameter :: SLOPES3(3,0:2,0:2) = reshape([ &
+          3.3333333333333326E+00_FP_REAL, 6.6666666666666696E-01_FP_REAL,-4.6666666666666670E+00_FP_REAL, &
+          1.5000000000000000E+00_FP_REAL, 1.8888888888888886E+00_FP_REAL,-8.3333333333333321E+00_FP_REAL, &
+          3.4583333333333335E+00_FP_REAL, 5.8333333333333326E-01_FP_REAL,-4.4166666666666661E+00_FP_REAL, &
+          4.6666666666666661E+00_FP_REAL,-2.2222222222222202E-01_FP_REAL,-2.0000000000000000E+00_FP_REAL, &
+          1.5000000000000000E+00_FP_REAL, 8.3333333333333337E-01_FP_REAL,-2.0000000000000000E+00_FP_REAL, &
+          3.7000000000000002E+00_FP_REAL, 1.0000000000000001E-01_FP_REAL,-2.0000000000000000E+00_FP_REAL, &
+          5.3333333333333321E+00_FP_REAL,-6.6666666666666641E-01_FP_REAL,-6.6666666666666685E-01_FP_REAL, &
+          1.5000000000000000E+00_FP_REAL, 7.2727272727272718E-01_FP_REAL,-1.3636363636363638E+00_FP_REAL, &
+          3.8055555555555554E+00_FP_REAL,-1.1111111111111112E-01_FP_REAL,-9.4444444444444442E-01_FP_REAL],[3,3,3])
+       real(FP_REAL), parameter :: SLOPES7(7,0:2,0:2) = reshape([ &
+          1.1038792720816689E+01_FP_REAL,-4.5684864624944517E+00_FP_REAL,-2.3139369729249890E+00_FP_REAL, &
+          2.2169551708832671E+00_FP_REAL,-1.8472259209942301E+00_FP_REAL, 3.6494451841988464E+00_FP_REAL, &
+          8.5881935197514423E+00_FP_REAL, &
+          1.5000000000000000E+00_FP_REAL,-2.7440976163450621E+00_FP_REAL,-3.0177071509648128E+00_FP_REAL, &
+          2.3739500567536891E+00_FP_REAL,-1.9013620885357549E+00_FP_REAL, 3.6602724177071506E+00_FP_REAL, &
+          8.5746594778660619E+00_FP_REAL, &
+          3.8464386570442421E+00_FP_REAL,-3.1928773140884843E+00_FP_REAL,-2.8445873862566677E+00_FP_REAL, &
+          2.3353310323187948E+00_FP_REAL,-1.8880451835582055E+00_FP_REAL, 3.6576090367116421E+00_FP_REAL, &
+          8.5779887041104477E+00_FP_REAL, &
+          1.0955802307859786E+01_FP_REAL,-4.5408229915088176E+00_FP_REAL,-2.3554321794034405E+00_FP_REAL, &
+          2.4659264097539739E+00_FP_REAL,-2.6494665795776182E+00_FP_REAL, 7.9649466579577624E+00_FP_REAL, &
+         -2.0000000000000000E+00_FP_REAL, &
+          1.5000000000000000E+00_FP_REAL,-2.7323218262806237E+00_FP_REAL,-3.0530345211581289E+00_FP_REAL, &
+          2.6212416481069045E+00_FP_REAL,-2.7021158129175946E+00_FP_REAL, 7.9702115812917596E+00_FP_REAL, &
+         -2.0000000000000000E+00_FP_REAL, &
+          3.8399261197475756E+00_FP_REAL,-3.1798522394951516E+00_FP_REAL,-2.8804063413883330E+00_FP_REAL, &
+          2.5828074495921189E+00_FP_REAL,-2.6890872710481761E+00_FP_REAL, 7.9689087271048180E+00_FP_REAL, &
+         -2.0000000000000000E+00_FP_REAL, &
+          1.1029805851791084E+01_FP_REAL,-4.5654908394859168E+00_FP_REAL,-2.3184304074377908E+00_FP_REAL, &
+          2.2439157779600767E+00_FP_REAL,-1.9340989882417283E+00_FP_REAL, 4.1167623735302161E+00_FP_REAL, &
+          7.4416188132348919E+00_FP_REAL, &
+          1.5000000000000000E+00_FP_REAL,-2.7428321678321677E+00_FP_REAL,-3.0215034965034966E+00_FP_REAL, &
+          2.4005244755244757E+00_FP_REAL,-1.9874125874125874E+00_FP_REAL, 4.1234265734265740E+00_FP_REAL, &
+          7.4382867132867130E+00_FP_REAL, &
+          3.8457374830852502E+00_FP_REAL,-3.1914749661705004E+00_FP_REAL,-2.8484438430311236E+00_FP_REAL, &
+          2.3619756427604872E+00_FP_REAL,-1.9742895805142084E+00_FP_REAL, 4.1217861975642771E+00_FP_REAL, &
+          7.4391069012178610E+00_FP_REAL],[7,3,3])
+
+       success = same_as_cubspl([zero,two],[one,two],SLOPES2)
+       success = same_as_cubspl([zero,one,three],[one,three,-one],SLOPES3) .and. success
+       success = same_as_cubspl([zero,one,onep5,three,four,six,6.5_FP_REAL], &
+                                [zero,one,-one,two,two,zero,three],SLOPES7) .and. success
+
+       contains
+
+          logical function same_as_cubspl(x,y,slopes) result(ok)
+             real(FP_REAL), intent(in) :: x(:),y(:),slopes(:,0:,0:)
+
+             type(fitpack_curve) :: curve
+             integer(FP_FLAG)    :: l,r,ierr
+             real(FP_REAL)       :: error
+
+             ok = .true.
+             do r=END_NOT_A_KNOT,END_SECOND_DERIVATIVE
+                do l=END_NOT_A_KNOT,END_SECOND_DERIVATIVE
+
+                   call curve%new_points(x,y)
+                   ierr  = curve%interpolate_ends(l,r,LEFT(l),RIGHT(r))
+                   error = max(maxval(abs(curve%eval(x)-y)),maxval(abs(curve%dfdx(x,1)-slopes(:,l,r))))
+
+                   if (ierr/=FITPACK_INTERPOLATING_OK .or. .not.error<=200*epsilon(one)) then
+                      print *, '[test_end_conditions] m=',size(x),' ends=',l,r,' ierr=',ierr,' error=',error
+                      ok = .false.
+                   end if
+                end do
+             end do
+
+          end function same_as_cubspl
+
+    end function test_end_conditions
+
+    ! A cubic polynomial is reproduced under every condition that is consistent with it, and two
+    ! not-a-knot ends give the curve of interpolate
+    logical function test_end_conditions_polynomial() result(success)
+
+       real(FP_REAL), parameter :: XP(*) = [-one,-0.9_FP_REAL,-half,zero,0.1_FP_REAL,one,1.2_FP_REAL,two]
+
+       type(fitpack_curve) :: curve,same
+       real(FP_REAL)       :: xe(31),dl,dr
+       integer(FP_FLAG)    :: l,r,ierr,ierr1
+       integer(FP_SIZE)    :: m,n
+
+       success = .true.
+
+       ! 4 data and derivatives, or more, determine a cubic
+       do m=2,size(XP)
+          xe = linspace(XP(1),XP(m),31)
+          do r=END_NOT_A_KNOT,END_SECOND_DERIVATIVE
+             do l=END_NOT_A_KNOT,END_SECOND_DERIVATIVE
+                n = m+count([l,r]/=END_NOT_A_KNOT)
+                if (n<4) cycle
+
+                dl = zero; if (l/=END_NOT_A_KNOT) dl = p(XP(1),l)
+                dr = zero; if (r/=END_NOT_A_KNOT) dr = p(XP(m),r)
+
+                call curve%new_points(XP(1:m),p(XP(1:m),0))
+                ierr = curve%interpolate_ends(l,r,dl,dr)
+
+                if (ierr/=FITPACK_INTERPOLATING_OK .or. curve%knots/=n+4 .or. &
+                    .not.all(abs(curve%eval(xe)-p(xe,0))<=1.0e-13_FP_REAL)) then
+                   print *, '[test_end_conditions_polynomial] m=',m,' ends=',l,r,' ierr=',ierr, &
+                            ' error=',maxval(abs(curve%eval(xe)-p(xe,0)))
+                   success = .false.
+                end if
+             end do
+          end do
+       end do
+
+       ! Not-a-knot at both ends is the default
+       call curve%new_points(XP,sin(3*XP))
+       same  = curve
+       ierr  = curve%interpolate()
+       ierr1 = same%interpolate_ends()
+       if (.not.(FITPACK_SUCCESS(ierr) .and. ierr1==ierr .and. same%knots==curve%knots)) then
+          print *, '[test_end_conditions_polynomial] interpolate, ierr=',ierr,' knots=',curve%knots,same%knots
+          success = .false.
+       else
+          n = curve%knots
+          if (.not.(all(equal(same%t(1:n),curve%t(1:n))) .and. &
+                    all(abs(same%c(1:n-4)-curve%c(1:n-4))<=100*epsilon(one)))) then
+             print *, '[test_end_conditions_polynomial] not the curve of interpolate'
+             success = .false.
+          end if
+       end if
+
+       contains
+
+          ! The polynomial 2x**3-x**2+3x-1 and its derivatives
+          elemental real(FP_REAL) function p(x,order)
+             real(FP_REAL), intent(in) :: x
+             integer, intent(in) :: order
+
+             select case (order)
+                case (0);      p = -one+x*(three-x*(one-two*x))
+                case (1);      p = three-x*(two-six*x)
+                case default;  p = -two+12*x
+             end select
+          end function p
+
+    end function test_end_conditions_polynomial
+
+    ! The curve of interpolate_ends is an ordinary spline: every operation of a curve works on it
+    logical function test_end_conditions_operations() result(success)
+
+       integer, parameter :: M = 9
+
+       type(fitpack_curve) :: curve,copy
+       type(fitpack_periodic_curve) :: periodic
+       type(fitpack_convex_curve) :: convex
+       real(FP_REAL) :: x(M),y(M),s(M),xe(40),ye(40),slope,area
+       real(FP_REAL), allocatable :: roots(:)
+       real(FP_COMM), allocatable :: buffer(:)
+       integer(FP_FLAG) :: ierr,l,r
+       integer :: i
+
+       success = .true.
+
+       ! A sine with its slope at both ends: two more coefficients than data
+       x  = pi2*[zero,0.05_FP_REAL,0.2_FP_REAL,0.3_FP_REAL,0.45_FP_REAL,0.6_FP_REAL,0.7_FP_REAL,0.9_FP_REAL,one]
+       y  = sin(x+half)
+       xe = linspace(zero,pi2,40)
+       slope = cos(half)
+       call curve%new_points(x,y)
+       ierr = curve%interpolate_ends(END_FIRST_DERIVATIVE,END_FIRST_DERIVATIVE,slope,slope)
+       ye   = curve%eval(xe)
+       call check(ierr==FITPACK_INTERPOLATING_OK .and. all(abs(ye-sin(xe+half))<0.05_FP_REAL),'fit')
+
+       ! Exact integral of the cubic pieces from their end values and slopes
+       s    = curve%dfdx(x,1)
+       area = sum([(half*(x(i+1)-x(i))*(y(i)+y(i+1))+(x(i+1)-x(i))**2*(s(i)-s(i+1))/12,i=1,M-1)])
+       call check(abs(curve%integral(x(1),x(M))-area)<1.0e-14_FP_REAL,'integral')
+
+       roots = curve%zeros(ierr)
+       call check(FITPACK_SUCCESS(ierr) .and. size(roots)==2,'number of zeros')
+       call check(all(abs(curve%eval(roots))<1.0e-14_FP_REAL),'zeros')
+
+       ! Communication, then knot insertion in the copy
+       allocate(buffer(curve%comm_size()))
+       call curve%comm_pack(buffer)
+       call copy%comm_expand(buffer)
+       call copy%insert_knot([one,two,five],ierr)
+       call check(FITPACK_SUCCESS(ierr) .and. copy%knots==curve%knots+3,'knot insertion')
+       call check(all(abs(copy%eval(xe)-ye)<1.0e-14_FP_REAL),'values after a knot insertion')
+
+       ! More coefficients than data: no least-squares fit on these knots. The curve stays as it is,
+       ! and the next fit starts with new knots
+       call check(curve%least_squares()==FITPACK_INPUT_ERROR,'least squares on too many knots')
+       call check(all(abs(curve%eval(xe)-ye)<=zero),'values after a refused least-squares fit')
+       ierr = curve%fit(smoothing=zero)
+       call check(ierr==FITPACK_INTERPOLATING_OK .and. curve%knots==M+4,'later fit')
+
+       ! Data on a straight line give this line
+       call curve%new_points(x,one-two*x)
+       do r=END_NOT_A_KNOT,END_SECOND_DERIVATIVE
+          do l=END_NOT_A_KNOT,END_SECOND_DERIVATIVE
+             ierr = curve%interpolate_ends(l,r,merge(-two,zero,l==END_FIRST_DERIVATIVE), &
+                                               merge(-two,zero,r==END_FIRST_DERIVATIVE))
+             call check(FITPACK_SUCCESS(ierr) .and. all(abs(curve%eval(xe)-one+two*xe)<1.0e-13_FP_REAL),'line')
+          end do
+       end do
+
+       ! Errors leave no spline
+       ierr = curve%interpolate_ends(left=3_FP_FLAG)
+       call check(ierr==FITPACK_INPUT_ERROR .and. all(ieee_is_nan(curve%eval(x))),'unknown condition')
+       slope = curve%eval(one)
+       ierr  = curve%interpolate_ends(END_FIRST_DERIVATIVE,left_value=slope)
+       call check(ierr==FITPACK_INPUT_ERROR .and. all(ieee_is_nan(curve%eval(x))),'NaN derivative')
+       call curve%new_points([one,two,two,three],[one,two,three,four])
+       ierr = curve%interpolate_ends()
+       call check(ierr==FITPACK_INPUT_ERROR .and. ieee_is_nan(curve%eval(one)),'repeated abscissae')
+       call curve%new_points([one],[one])
+       call check(curve%interpolate_ends()==FITPACK_INPUT_ERROR,'one point')
+       call curve%destroy()
+       call check(curve%interpolate_ends()==FITPACK_INPUT_ERROR,'no points')
+       call periodic%new_points(x,y)
+       ierr = periodic%interpolate_ends()
+       call check(ierr==FITPACK_INPUT_ERROR .and. periodic%knots==0,'periodic curve')
+       call convex%new_points(x,y)
+       ierr = convex%interpolate_ends()
+       call check(ierr==FITPACK_INPUT_ERROR .and. convex%knots==0,'convex curve')
+
+       ! The degree is that of the last fit
+       ierr = curve%new_fit(x,y,order=5_FP_SIZE)
+       call check(FITPACK_SUCCESS(ierr) .and. curve%order==5,'quintic fit')
+       ierr = curve%interpolate_ends(left=3_FP_FLAG)
+       call check(ierr==FITPACK_INPUT_ERROR .and. curve%order==5,'degree after an unknown condition')
+
+       ! A curve of another type keeps its fit, and continues from it
+       ierr = periodic%fit(smoothing=0.1_FP_REAL)
+       call check(FITPACK_SUCCESS(ierr) .and. periodic%knots>0,'periodic fit')
+       ye   = periodic%eval(xe)
+       ierr = periodic%interpolate_ends()
+       call check(ierr==FITPACK_INPUT_ERROR .and. all(equal(periodic%eval(xe),ye)),'fit of a periodic curve')
+       ierr = periodic%fit(smoothing=0.01_FP_REAL,keep_knots=.true.)
+       call check(FITPACK_SUCCESS(ierr) .and. periodic%knots>0,'periodic curve continued')
+
+       y    = exp(half*x)
+       call convex%new_points(x,y)
+       ierr = convex%set_convexity(spread(-one,1,M))
+       ierr = convex%fit(smoothing=0.1_FP_REAL)
+       call check(FITPACK_SUCCESS(ierr) .and. convex%knots>0,'convex fit')
+       ye   = convex%eval(xe)
+       ierr = convex%interpolate_ends()
+       call check(ierr==FITPACK_INPUT_ERROR .and. all(equal(convex%eval(xe),ye)),'fit of a convex curve')
+       ierr = convex%fit(smoothing=0.01_FP_REAL,keep_knots=.true.)
+       call check(FITPACK_SUCCESS(ierr) .and. convex%knots>0,'convex curve continued')
+
+       contains
+
+          subroutine check(ok,what)
+             logical, intent(in) :: ok
+             character(*), intent(in) :: what
+             if (ok) return
+             print *, '[test_end_conditions_operations] ',what
+             success = .false.
+          end subroutine check
+
+    end function test_end_conditions_operations
 
     ! ODE-style reciprocal error weight
     elemental real(FP_REAL) function rewt(RTOL,ATOL,x)

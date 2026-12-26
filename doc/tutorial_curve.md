@@ -194,6 +194,31 @@ ierr = curve%interpolate()
 Both produce the smoothest spline (minimum roughness integral) that satisfies
 \f$ s(x_i) = y_i \f$ for all \f$ i \f$.
 
+### End Conditions
+
+When the slope or the curvature at an end of the data is known, a cubic
+interpolant can use it:
+
+```fortran
+call curve%new_points(x, y)
+
+! Slope 1 at the first point, no curvature at the last point
+ierr = curve%interpolate_ends(END_FIRST_DERIVATIVE, END_SECOND_DERIVATIVE, &
+                              left_value=one, right_value=zero)
+```
+
+Each end takes one of three conditions. The value is the derivative there, zero
+by default:
+
+| Condition | Meaning |
+|-----------|---------|
+| `END_NOT_A_KNOT` | \f$ s''' \f$ is continuous at the point next to the end (the default, as in `interpolate`) |
+| `END_FIRST_DERIVATIVE` | \f$ s' \f$ at the end is given |
+| `END_SECOND_DERIVATIVE` | \f$ s'' \f$ at the end is given; zero at both ends is the natural spline |
+
+Two data points are enough. The weights are not used. The result is an ordinary
+curve of degree 3 for `eval`, `dfdx`, `integral`, `zeros` and `insert_knot`.
+
 ### Smoothing Sweep
 
 When the appropriate smoothing level is unknown, try a sequence of \f$ S \f$
@@ -227,6 +252,7 @@ A good fit typically shows a "knee" where adding more knots (decreasing
 | `curve\%integral(from, to)` | Definite integral \f$ \int_a^b s(x) \, dx \f$ |
 | `curve\%zeros(ierr)` | All zeros of \f$ s(x) \f$ (cubic splines only) |
 | `curve\%interpolate()` | Exact interpolation (\f$ S = 0 \f$) |
+| `curve\%interpolate_ends(left, right, left_value, right_value)` | Cubic interpolation with a condition at each end |
 | `curve\%knots` | Number of knots in the current fit |
 | `curve\%mse()` | Weighted residual sum of squares \f$ f_p \f$ |
 | `curve\%smoothing` | Current smoothing parameter \f$ S \f$ |

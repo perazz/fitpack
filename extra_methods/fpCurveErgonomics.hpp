@@ -35,6 +35,13 @@
     //! @brief Interpolating fit of the given spline order.
     FP_FLAG interpolate(FP_SIZE order) { return interpolate(&order, nullptr); }
 
+    //! @brief Interpolating cubic with a condition at each end (one of the END_* flags), and the
+    //!        value of the derivative there.
+    FP_FLAG interpolate_ends(FP_FLAG left, FP_FLAG right, FP_REAL left_value = 0.0, FP_REAL right_value = 0.0)
+    {
+        return interpolate_ends(&left, &right, &left_value, &right_value);
+    }
+
     //! @brief Evaluate the curve at x, reporting the status through @p ierr.
     FP_REAL eval(FP_REAL x, FP_FLAG* ierr)
     {

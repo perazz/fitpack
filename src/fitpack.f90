@@ -79,6 +79,9 @@ module fitpack
    ! Public interface: boundary behavior flags
    public :: OUTSIDE_EXTRAPOLATE, OUTSIDE_ZERO, OUTSIDE_NOT_ALLOWED, OUTSIDE_NEAREST_BND
 
+   ! Public interface: end conditions of an interpolating cubic
+   public :: END_NOT_A_KNOT, END_FIRST_DERIVATIVE, END_SECOND_DERIVATIVE
+
    ! Public interface: fitting state flags
    public :: IOPT_NEW_LEASTSQUARES, IOPT_NEW_SMOOTHING, IOPT_OLD_FIT
 

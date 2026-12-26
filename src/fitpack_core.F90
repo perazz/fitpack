@@ -35,6 +35,7 @@ module fitpack_core
 
     ! Curve fitting routines
     public :: curfit ! * General curve fitting
+    public :: cubspl ! Cubic spline interpolation with a condition at each end
     public :: percur ! * Curve fitting with periodic splines
     public :: parcur ! * Smoothing of parametric curves
     public :: clocur ! * Smoothing of closed curves
@@ -102,6 +103,11 @@ module fitpack_core
     integer(FP_FLAG), parameter,  public :: OUTSIDE_ZERO        = 1 ! spline evaluates to zero
     integer(FP_FLAG), parameter,  public :: OUTSIDE_NOT_ALLOWED = 2 ! an error flag is returned
     integer(FP_FLAG), parameter,  public :: OUTSIDE_NEAREST_BND = 3 ! evaluate to value of nearest boundary point
+
+    ! Condition at an end of an interpolating cubic spline
+    integer(FP_FLAG), parameter,  public :: END_NOT_A_KNOT        = 0 ! s''' is continuous at the point next to the end
+    integer(FP_FLAG), parameter,  public :: END_FIRST_DERIVATIVE  = 1 ! s'  is given
+    integer(FP_FLAG), parameter,  public :: END_SECOND_DERIVATIVE = 2 ! s'' is given (0 = natural spline)
 
     ! IOPT defines a curve state
                                   public :: IOPT_MESSAGE
@@ -1303,6 +1309,146 @@ module fitpack_core
                   wrk(ifp),wrk(iz),wrk(ia),wrk(ib),wrk(ig),wrk(iq),iwrk,ier)
 
       end subroutine curfit
+
+      !> @brief Interpolating cubic spline with one condition at each end.
+      !!
+      !! Determines the cubic spline \f$ s(x) \f$ on \f$ [x_1, x_m] \f$ with \f$ s(x_i) = y_i \f$ and,
+      !! at each end, one of the conditions:
+      !!
+      !!   - `END_NOT_A_KNOT`: \f$ s''' \f$ is continuous at the data point next to the end.
+      !!   - `END_FIRST_DERIVATIVE`: \f$ s' \f$ has a given value at the end.
+      !!   - `END_SECOND_DERIVATIVE`: \f$ s'' \f$ has a given value at the end (0: natural spline).
+      !!
+      !! These are the conditions of `cubspl` in de Boor's PPPACK. The spline is computed in its B-spline
+      !! representation. The interior knots are the interior data points, without the point next to a
+      !! not-a-knot end. The coefficients solve one banded system with a row per data point, and a row per
+      !! given derivative: with \f$ h_1 = t_5-t_4 \f$ and \f$ h_2 = t_6-t_4 \f$, the rows at the left end are
+      !! \f[
+      !!    c_2 - c_1 = \frac{h_1}{3}\,s'(x_1), \qquad
+      !!    c_1 - \left(1+\frac{h_1}{h_2}\right) c_2 + \frac{h_1}{h_2}\,c_3 = \frac{h_1^2}{6}\,s''(x_1)
+      !! \f]
+      !!
+      !! Fewer than 4 data and given derivatives do not determine a cubic. The spline is then the parabola
+      !! (3 of them) or the straight line (2 of them) that satisfies them.
+      !!
+      !! @param[in]     m      Number of data points, \f$ m \ge 2 \f$.
+      !! @param[in]     x      Abscissae \f$ x_1 < x_2 < \cdots < x_m \f$.
+      !! @param[in]     y      Ordinates \f$ y_1, y_2, \ldots, y_m \f$.
+      !! @param[in]     left   Condition at \f$ x_1 \f$, one of the `END_*` flags.
+      !! @param[in]     right  Condition at \f$ x_m \f$, one of the `END_*` flags.
+      !! @param[in]     dleft  Derivative at \f$ x_1 \f$. Not used at a not-a-knot end.
+      !! @param[in]     dright Derivative at \f$ x_m \f$. Not used at a not-a-knot end.
+      !! @param[in]     nest   Dimension of `t` and `c`; `nest=max(8,m+6)` always suffices.
+      !! @param[out]    n      Total number of knots; 0 on error.
+      !! @param[in,out] t      Knot positions (length `nest`). On exit: `t(1:n)`.
+      !! @param[in,out] c      B-spline coefficients (length `nest`). On exit: `c(1:n-4)`.
+      !! @param[in,out] wrk    Real workspace, length \f$ \ge 4(m+2) \f$.
+      !! @param[out]    ier    Error flag:
+      !!   - `-1`: normal return.
+      !!   - `1`: `nest` too small.
+      !!   - `10`: invalid input data.
+      !!
+      !! @see de Boor, A Practical Guide to Splines, Ch. IV (end conditions); curfit
+      pure subroutine cubspl(m,x,y,left,right,dleft,dright,nest,n,t,c,wrk,ier)
+      !  ..scalar arguments..
+      integer(FP_SIZE), intent(in)    :: m,nest
+      integer(FP_FLAG), intent(in)    :: left,right
+      real(FP_REAL),    intent(in)    :: dleft,dright
+      integer(FP_SIZE), intent(out)   :: n
+      integer(FP_FLAG), intent(out)   :: ier
+      !  ..array arguments..
+      real(FP_REAL),    intent(in)    :: x(m),y(m)
+      real(FP_REAL),    intent(inout) :: t(nest),c(nest),wrk(m+2,4)
+      !  ..local scalars..
+      real(FP_REAL)    :: dend,yi
+      integer(FP_SIZE) :: first,i,l,last,nk1,rows
+      !  ..local arrays..
+      real(FP_REAL)    :: h(MAX_ORDER+1)
+      !  ..
+      n   = 0
+      ier = FITPACK_INPUT_ERROR
+      if (m<2) return
+      if (min(left,right)<END_NOT_A_KNOT .or. max(left,right)>END_SECOND_DERIVATIVE) return
+      if (.not.all(x(1:m-1)<x(2:m))) return
+
+      !  a not-a-knot end has no knot at the data point next to it.
+      first = 2;   if (left ==END_NOT_A_KNOT) first = 3
+      last  = m-1; if (right==END_NOT_A_KNOT) last  = m-2
+      nk1   = 4+max(0,last-first+1)
+      ier   = FITPACK_INSUFFICIENT_STORAGE
+      if (nest<nk1+4) return
+
+      t(1:4)         = x(1)
+      t(5:nk1)       = x(first:last)
+      t(nk1+1:nk1+4) = x(m)
+
+      !  rotate the row of each condition into the triangular band matrix wrk, whose right hand side is c.
+      !  the rows go from left to right: the band holds only then.
+      wrk      = zero
+      c(1:nk1) = zero
+
+      if (left/=END_NOT_A_KNOT) then
+         call end_row(left,dleft,t(5)-t(4),t(6)-t(4),h,yi)
+         call fp_rotate_row(h,IFOUR,wrk,yi,c,IZERO)
+      end if
+
+      l = 4
+      do i=1,m
+         l  = fp_knot_interval(t,x(i),l,nk1)
+         h  = fpbspl(t,nk1+4,DEGREE_3,x(i),l)
+         yi = y(i)
+         call fp_rotate_row(h,IFOUR,wrk,yi,c,l-IFOUR)
+      end do
+
+      !  seen from the right end, the abscissa and the first derivative change sign.
+      if (right/=END_NOT_A_KNOT) then
+         dend = dright; if (right==END_FIRST_DERIVATIVE) dend = -dright
+         call end_row(right,dend,t(nk1+1)-t(nk1),t(nk1+1)-t(nk1-1),h,yi)
+         h(1:4) = h(4:1:-1)
+         call fp_rotate_row(h,IFOUR,wrk,yi,c,nk1-IFOUR)
+      end if
+
+      !  fewer than 4 rows: the third, then the second difference of the coefficients is zero.
+      rows = m+count([left,right]/=END_NOT_A_KNOT)
+      if (rows<4) then
+         h(1:4) = [-one,three,-three,one]
+         yi     = zero
+         call fp_rotate_row(h,IFOUR,wrk,yi,c,IZERO)
+      end if
+      if (rows<3) then
+         h(1:4) = [one,-two,one,zero]
+         yi     = zero
+         call fp_rotate_row(h,IFOUR,wrk,yi,c,IZERO)
+      end if
+
+      c(1:nk1) = fpback(wrk,c,nk1,IFOUR,m+2)
+
+      !  data or a derivative that are not finite
+      ier = FITPACK_INPUT_ERROR
+      if (.not.all(abs(c(1:nk1))<=huge(one))) return
+
+      n   = nk1+4
+      ier = FITPACK_INTERPOLATING_OK
+
+      contains
+
+         !> Row of a derivative at the left end, scaled to coefficients of order one
+         pure subroutine end_row(condition,derivative,h1,h2,row,rhs)
+            integer(FP_FLAG), intent(in)  :: condition
+            real(FP_REAL),    intent(in)  :: derivative,h1,h2
+            real(FP_REAL),    intent(out) :: row(:),rhs
+
+            row = zero
+            if (condition==END_FIRST_DERIVATIVE) then
+               row(1:2) = [-one,one]
+               rhs      = third*h1*derivative
+            else
+               row(1:3) = [one,-(one+h1/h2),h1/h2]
+               rhs      = h1**2*derivative/six
+            end if
+         end subroutine end_row
+
+      end subroutine cubspl
 
 
 
@@ -17043,6 +17189,7 @@ module fitpack_core
       ier = FITPACK_INPUT_ERROR
       nk1 = n-k1
 
+      if (n<2*k1) return
       if (x<t(k1) .or. x>t(nk1+1)) return
 
       !  search for knot interval t(l) <= x < t(l+1)
