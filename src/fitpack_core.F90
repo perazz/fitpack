@@ -18144,6 +18144,7 @@ module fitpack_core
       !  ..
       !  before starting computations a data check is made. if the input data
       !  are invalid, control is immediately repassed to the calling program.
+      m   = 0
       n4  = n-4
       if (n<8) then
          ier = FITPACK_INSUFFICIENT_KNOTS

@@ -2036,6 +2036,7 @@ module fitpack_curve_tests
        type(fitpack_parametric_curve)   :: pcurve
        type(fitpack_parametric_surface) :: psurf
        real(FP_REAL)    :: x(6),z(6,6,3)
+       integer(FP_FLAG) :: ierr
        integer          :: i
 
        x = linspace(zero,one,6)
@@ -2057,7 +2058,8 @@ module fitpack_curve_tests
        curve%knots  = 7
        pcurve%knots = 7
        psurf%knots  = [8,7]
-       success = success .and. all(ieee_is_nan(curve%dfdx_all(half))) .and. pcurve_is_nan() .and. psurf_is_nan()
+       success = success .and. all(ieee_is_nan(curve%dfdx_all(half))) .and. size(curve%zeros(ierr))==0 &
+                         .and. pcurve_is_nan() .and. psurf_is_nan()
 
        contains
 
