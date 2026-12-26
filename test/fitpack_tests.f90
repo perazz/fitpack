@@ -3541,7 +3541,7 @@ module fitpack_tests
               t(n-k:n) = one
 
               !  the interior knots
-              t(k+1:k+4) = [0.1,0.3,0.4,0.8]
+              t(k1+1:k1+4) = [0.1,0.3,0.4,0.8]
 
               !  generate the b-spline coefficients.
               nk1 = n-k1
@@ -3632,7 +3632,7 @@ module fitpack_tests
               t(n-k:n) = one
 
               !  the interior knots
-              t(k+1:k+4) = [0.1,0.3,0.4,0.8]
+              t(k1+1:k1+4) = [0.1,0.3,0.4,0.8]
 
               !  generate the b-spline coefficients.
               nk1 = n-k1
