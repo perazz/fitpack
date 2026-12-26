@@ -57,7 +57,7 @@ module fitpack_gridded_sphere
         logical     :: pole_present(2) = .false.   ! Is pole data provided?
         logical     :: pole_exct(2)    = .false.   ! Should that be treated as exact
         integer     :: pole_continuity(2) = 1      ! Continuity at pole BC (C0 or C1)
-        logical     :: pole_zero_grad(2) = .true.  ! Should gradients vanish
+        logical     :: pole_zero_grad(2) = .false. ! Should gradients vanish
 
         !> Node weights are not allowed
 
