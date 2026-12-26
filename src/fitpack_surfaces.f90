@@ -246,7 +246,7 @@ module fitpack_surfaces
 
         integer          :: stat
         integer(FP_SIZE) :: lc
-        integer(LONG)    :: uv(2),panels(2),nc,ib1,ib3,km,lwrk,lwrk2,liwrk
+        integer(LONG)    :: uv(2),panels(2),band(2),nc,ib1,ib3,km,lwrk,lwrk2,liwrk
 
         associate(m=>this%m,nest=>this%nest,nmax=>this%nmax,order=>this%order)
 
@@ -255,16 +255,14 @@ module fitpack_surfaces
         if (this%iopt/=IOPT_NEW_SMOOTHING) nest = max(nest,this%knots)
         nest = min(nest,nmax)
 
-        ! With two different orders, the bandwidth that surfit takes is safe for equal spaces only
-        if (order(1)/=order(2)) nest = maxval(nest)
-
-        ! The sizes that surfit uses: one more word of wrk than it tests
+        ! The sizes that surfit asks for
         uv     = nest-order-1
         panels = nest-2*order-1
         km     = maxval(order)+1
         nc     = product(uv)
-        ib1    = min(order(1)*uv(2)+order(2),order(2)*uv(1)+order(1))+1
-        ib3    = (order(1)+1)*uv(2)+1
+        band   = order*uv([2,1])+order([2,1])+1
+        ib1    = minval(band)
+        ib3    = merge((order(1)+1)*uv(2),(order(2)+1)*uv(1),band(1)<=band(2))+1
         lwrk   = nc*(2+ib1+ib3)+2*(sum(panels)+maxval(nest)*(km+1)+m*km)+ib3+1
         lwrk2  = nc*(ib3+1)+ib3
         liwrk  = m+product(panels)
@@ -319,6 +317,9 @@ module fitpack_surfaces
        ! One pass: the smoothing trajectory of a new fit does not apply
        this%iopt = IOPT_NEW_LEASTSQUARES
        ierr = this%fit((this%smoothing))
+
+       ! After a refused fit, the next one starts with new knots
+       if (.not.FITPACK_SUCCESS(ierr)) this%iopt = IOPT_NEW_SMOOTHING
     end function surface_fit_least_squares
 
     !> @brief Evaluate the surface at a list of scattered \f$ (x_i, y_i) \f$ points.
@@ -542,30 +543,20 @@ module fitpack_surfaces
         integer(FP_FLAG), optional, intent(out) :: ierr 
 
         integer(FP_FLAG) :: ier
-        integer(FP_SIZE) :: min_lwrk,min_kwrk,mx,my,maxm,nc
-        real(FP_REAL),    allocatable :: min_wrk(:)
-        integer(FP_SIZE), allocatable :: min_iwrk(:)
+        integer(FP_SIZE) :: lwrk,kwrk,mx,my,maxm,nc
+        real(FP_REAL),    allocatable :: wrk(:)
+        integer(FP_SIZE), allocatable :: iwrk(:)
         real(FP_REAL)    :: xg(max(size(x),size(y)),2),zt(size(x)*size(y))
 
         mx   = size(x,kind=FP_SIZE); my = size(y,kind=FP_SIZE)
         maxm = max(mx,my)
         nc   = product(this%knots(1:2)-this%order(1:2)-1)
 
-        ! Assert real working storage (parder scratch: nc derivative coeffs + per-axis basis cuboid)
-        min_lwrk = nc + maxm*(max(this%order(1)-dx,this%order(2)-dy)+1)*2
-        if (min_lwrk>this%lwrk) then
-            allocate(min_wrk(min_lwrk),source=0.0_FP_REAL)
-            call move_alloc(from=min_wrk,to=this%wrk)
-            this%lwrk = min_lwrk
-        end if
-
-        ! Assert integer working storage
-        min_kwrk = maxm*2
-        if (min_kwrk>this%liwrk) then
-            allocate(min_iwrk(min_kwrk),source=0_FP_SIZE)
-            call move_alloc(from=min_iwrk,to=this%iwrk)
-            this%liwrk = min_kwrk
-        end if
+        ! The workspace of the fit keeps the state for a continued fit: use a local one
+        ! (parder scratch: nc derivative coeffs + per-axis basis cuboid)
+        lwrk = nc + maxm*(max(this%order(1)-dx,this%order(2)-dy)+1)*2
+        kwrk = maxm*2
+        allocate(wrk(lwrk),iwrk(kwrk))
 
         ! grid nodes in the dimension-generic per-axis column layout: xg(1:m(d),d)
         xg(1:mx,1) = x;  xg(1:my,2) = y
@@ -579,8 +570,8 @@ module fitpack_surfaces
                     nu=[dx,dy],                        &    ! order of the derivatives 0<=nu(d)<k(d)
                     xg=xg,m=[mx,my],                   &    ! per-axis grid points xg(1:m(d),d), ascending
                     z=zt,                              &    ! value of the partial derivative, flat row-major
-                    wrk=this%wrk,lwrk=this%lwrk,       &    ! memory
-                    iwrk=this%iwrk,kwrk=this%liwrk,    &    ! memory
+                    wrk=wrk,lwrk=lwrk,                 &    ! memory
+                    iwrk=iwrk,kwrk=kwrk,               &    ! memory
                     ier=ier)                                ! error flag
 
         ! N-D output is flat (x slowest, y fastest): z((i-1)*my+j) = deriv(x_i,y_j) -> f(j,i)
@@ -609,8 +600,8 @@ module fitpack_surfaces
         integer(FP_FLAG), optional, intent(out) :: ierr 
 
         integer(FP_FLAG) :: ier
-        integer(FP_SIZE) :: min_lwrk,nc,npts
-        real(FP_REAL), allocatable :: min_wrk(:)
+        integer(FP_SIZE) :: nc,npts
+        real(FP_REAL), allocatable :: wrk(:)
         real(FP_REAL)    :: xg(2,size(x))
 
         ! Require matching (x,y) point lists
@@ -623,13 +614,9 @@ module fitpack_surfaces
             npts = size(x,kind=FP_SIZE)
             nc   = product(this%knots(1:2)-this%order(1:2)-1)
 
-            ! Assert real working storage (pardeu scratch: nc derivative coefficients)
-            min_lwrk = nc
-            if (min_lwrk>this%lwrk) then
-                allocate(min_wrk(min_lwrk),source=0.0_FP_REAL)
-                call move_alloc(from=min_wrk,to=this%wrk)
-                this%lwrk = min_lwrk
-            end if
+            ! The workspace of the fit keeps the state for a continued fit: use a local one
+            ! (pardeu scratch: nc derivative coefficients)
+            allocate(wrk(nc))
 
             ! scattered points in the dimension-generic column layout: point i = xg(:,i)
             xg(1,:) = x;  xg(2,:) = y
@@ -643,7 +630,7 @@ module fitpack_surfaces
                         nu=[dx,dy],                    &    ! order of the derivatives 0<=nu(d)<k(d)
                         xg=xg,m=npts,                  &    ! scattered points xg(:,i), and their number
                         z=f,                           &    ! value of the partial derivative at the points
-                        wrk=this%wrk,lwrk=this%lwrk,   &    ! memory
+                        wrk=wrk,lwrk=nc,               &    ! memory
                         ier=ier)                            ! error flag
 
         end if

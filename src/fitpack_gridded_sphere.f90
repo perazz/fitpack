@@ -57,7 +57,7 @@ module fitpack_gridded_sphere
         logical     :: pole_present(2) = .false.   ! Is pole data provided?
         logical     :: pole_exct(2)    = .false.   ! Should that be treated as exact
         integer     :: pole_continuity(2) = 1      ! Continuity at pole BC (C0 or C1)
-        logical     :: pole_zero_grad(2) = .true.  ! Should gradients vanish
+        logical     :: pole_zero_grad(2) = .false. ! Should gradients vanish
 
         !> Node weights are not allowed
 
@@ -138,6 +138,9 @@ module fitpack_gridded_sphere
        ! One pass: the smoothing trajectory of a new fit does not apply
        this%iopt = IOPT_NEW_LEASTSQUARES
        ierr = this%fit((this%smoothing))
+
+       ! After a refused fit, the next one starts with new knots
+       if (.not.FITPACK_SUCCESS(ierr)) this%iopt = IOPT_NEW_SMOOTHING
 
     end function spgrid_fit_least_squares
 
@@ -413,7 +416,8 @@ module fitpack_gridded_sphere
     !! @param[in] z0              Optional function value at the pole.
     !! @param[in] exact           Treat z0 as an exact constraint.
     !! @param[in] differentiable  Require C1 continuity at the pole.
-    !! @param[in] zero_grad       Require vanishing gradient at the pole.
+    !! @param[in] zero_grad       Require vanishing gradient at the pole (default `.true.`). It applies with
+    !!                            `differentiable=.true.`: give `.false.` when the gradient is not zero there.
     subroutine pole_BC(this,pole,z0,exact,differentiable,zero_grad)
         class(fitpack_grid_sphere), intent(inout) :: this
         integer, intent(in) :: pole
@@ -421,6 +425,7 @@ module fitpack_gridded_sphere
         logical, optional, intent(in) :: exact,differentiable,zero_grad
 
         this%pole_present(pole) = present(z0)
+        if (present(z0)) this%pole_z0(pole) = z0
         if (present(exact)) then
             this%pole_exct(pole) = exact
         else
@@ -436,12 +441,15 @@ module fitpack_gridded_sphere
         if (present(zero_grad)) then
             this%pole_zero_grad(pole) = zero_grad
         else
-            this%pole_zero_grad = .true.
+            this%pole_zero_grad(pole) = .true.
         end if
 
     end subroutine pole_BC
 
     !> @brief Set boundary conditions at the north pole (\f$ u = 0 \f$).
+    !!
+    !! With `differentiable=.true.`, the gradient at the pole is set to zero by default: give
+    !! `zero_grad=.false.` when it is not zero there.
     subroutine BC_north_pole(this,z0,exact,differentiable,zero_grad)
         class(fitpack_grid_sphere), intent(inout) :: this
         real(FP_REAL), optional, intent(in) :: z0 ! Function value at origin
@@ -450,11 +458,14 @@ module fitpack_gridded_sphere
     end subroutine BC_north_pole
 
     !> @brief Set boundary conditions at the south pole (\f$ u = \pi \f$).
+    !!
+    !! With `differentiable=.true.`, the gradient at the pole is set to zero by default: give
+    !! `zero_grad=.false.` when it is not zero there.
     subroutine BC_south_pole(this,z0,exact,differentiable,zero_grad)
         class(fitpack_grid_sphere), intent(inout) :: this
         real(FP_REAL), optional, intent(in) :: z0 ! Function value at origin
         logical, optional, intent(in) :: exact,differentiable,zero_grad
-        call pole_BC(this,1,z0,exact,differentiable,zero_grad)
+        call pole_BC(this,2,z0,exact,differentiable,zero_grad)
     end subroutine BC_south_pole
 
     !> @brief Write gridded spherical data to a formatted text file.

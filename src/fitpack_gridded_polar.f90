@@ -142,6 +142,9 @@ module fitpack_gridded_polar
        this%iopt = IOPT_NEW_LEASTSQUARES
        ierr = this%fit((this%smoothing))
 
+       ! After a refused fit, the next one starts with new knots
+       if (.not.FITPACK_SUCCESS(ierr)) this%iopt = IOPT_NEW_SMOOTHING
+
     end function polr_fit_least_squares
 
     !> @brief Fit an interpolating gridded polar surface (\f$ s = 0 \f$).
@@ -403,6 +406,7 @@ module fitpack_gridded_polar
         logical, optional, intent(in) :: exact,differentiable
 
         this%z0_present = present(z0)
+        if (present(z0)) this%z0 = z0
         if (present(exact)) then
             this%z0_exact = exact
         else

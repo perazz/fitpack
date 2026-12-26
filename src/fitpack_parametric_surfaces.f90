@@ -282,9 +282,14 @@ module fitpack_parametric_surfaces
         real(FP_REAL) :: f(size(v),size(u),this%idim)
 
         integer :: ier
+        integer(FP_SIZE) :: lwrk,kwrk
+        real(FP_REAL),    allocatable :: wrk(:)
+        integer(FP_SIZE), allocatable :: iwrk(:)
 
-        call grow_workspace(this%wrk,this%lwrk,4*(size(u)+size(v)))
-        call grow_workspace(this%iwrk,this%liwrk,size(u)+size(v))
+        ! The workspace of the fit keeps the state for a continued fit: use a local one
+        kwrk = size(u)+size(v)
+        lwrk = 4*kwrk
+        allocate(wrk(lwrk),iwrk(kwrk))
 
         ! There is no spline before the first fit
         ier = FITPACK_INPUT_ERROR
@@ -296,8 +301,8 @@ module fitpack_parametric_surfaces
                    u=u,mu=size(u),                  &  ! u co-ordinates of the grid points along the u-axis.
                    v=v,mv=size(v),                  &  ! v co-ordinates of the grid points along the v-axis.
                    f=f,mf=size(f),                  &  ! Array of the results
-                   wrk=this%wrk,lwrk=this%lwrk,     &  ! workspace
-                   iwrk=this%iwrk,kwrk=this%liwrk,  &  ! workspace
+                   wrk=wrk,lwrk=lwrk,               &  ! workspace
+                   iwrk=iwrk,kwrk=kwrk,             &  ! workspace
                    ier=ier)
 
         if (.not.FITPACK_SUCCESS(ier)) f = ieee_value(0.0_FP_REAL,ieee_quiet_nan)
@@ -376,6 +381,9 @@ module fitpack_parametric_surfaces
        ! One pass: the smoothing trajectory of a new fit does not apply
        this%iopt = IOPT_NEW_LEASTSQUARES
        ierr = this%fit((this%smoothing))
+
+       ! After a refused fit, the next one starts with new knots
+       if (.not.FITPACK_SUCCESS(ierr)) this%iopt = IOPT_NEW_SMOOTHING
 
     end function surface_fit_least_squares
 

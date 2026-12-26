@@ -120,6 +120,9 @@ module fitpack_sphere_domains
        this%iopt = IOPT_NEW_LEASTSQUARES
        ierr = this%fit((this%smoothing))
 
+       ! After a refused fit, the next one starts with new knots
+       if (.not.FITPACK_SUCCESS(ierr)) this%iopt = IOPT_NEW_SMOOTHING
+
     end function surface_fit_least_squares
 
     !> @brief Fit an interpolating spherical surface (\f$ s = 0 \f$).

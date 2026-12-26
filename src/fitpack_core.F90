@@ -9157,6 +9157,7 @@ module fitpack_core
       sq0 = merge((r0-dr(1))**2,zero,id0==0)
       sq1 = merge((r1-dr(4))**2,zero,id1==0)
       sq  = sq+sq0+sq1      
+      fp  = fp+sq0+sq1
       
       ! in case all derivative values dr(i) are given (step<=0) or in case
       ! we have spline interpolation, we accept this spline as a solution.
@@ -9273,7 +9274,7 @@ module fitpack_core
                   wrk(lb1),wrk(lc0),wrk(lc1),wrk(lcs),nru,nrv)
       if(id0==0) sq0 = (r0-dr(1))**2
       if(id1==0) sq1 = (r1-dr(4))**2
-      sq = sq+sq0+sq1
+      fp = fp+sq0+sq1
       return
       end subroutine fpopsp
 
@@ -14609,8 +14610,8 @@ module fitpack_core
       !! @param[in]     nmax    Max of `nxest`, `nyest`
       !! @param[in]     km1     \f$ \max(k_x, k_y) + 1 \f$
       !! @param[in]     km2     \f$ k_x + k_y + 2 \f$
-      !! @param[in]     ib1     \f$ k_x k_y + 2 \f$
-      !! @param[in]     ib3     \f$ k_x k_y + \max(k_x, k_y) + 2 \f$
+      !! @param[in]     ib1     Column count of `a`: the bandwidth for `nxest`, `nyest` knots
+      !! @param[in]     ib3     Column count of `q`: the bandwidth with the smoothing rows
       !! @param[in]     nc      Length of coefficient array
       !! @param[in]     intest  Length of `fpint`
       !! @param[in]     nrest   Length of `index`
@@ -14666,7 +14667,7 @@ module fitpack_core
       integer(FP_SIZE) :: i,iband,iband1,iband3,iband4,ii,in,iter,i1,j,jrot,&
                  jxy,j1,kx,kx1,kx2,ky,ky1,ky2,l,la,lf,lh,lwest,lx,ly,l1,l2,n,ncof,nk1x,nk1y,nminx,&
                  nminy,nreg,nrint,num,num1,nx,nxe,nxx,ny,nye,nyy,rank
-      logical(FP_BOOL) :: interchanged,check1,check3,success
+      logical(FP_BOOL) :: interchanged,swap,check1,check3,success
 
       !  ..local arrays..
       real(FP_REAL), dimension(MAX_ORDER+1) :: hx,hy
@@ -14762,8 +14763,14 @@ module fitpack_core
           !  if necessary, interchange the variables x and y, in order to obtain a minimal bandwidth.
           iband1 = kx*(ny-ky1)+ky
           l      = ky*(nx-kx1)+kx
+          swap   = iband1>l
 
-          do_interchange: if (iband1>l) then
+          !  with two different orders, the matrix with the smoothing rows may be too wide for q in this
+          !  direction. it always fits in the direction that gave ib1 and ib3.
+          iband4 = 1+merge(ky1*(nx-kx1),kx1*(ny-ky1),swap)
+          if (iband4>ib3) swap = .not.swap
+
+          do_interchange: if (swap) then
               iband1 = l
               interchanged = .not.interchanged
               call fitpack_swap(x,y)
@@ -18961,9 +18968,13 @@ module fitpack_core
       nrint = nmx+nmy
       nreg  = nmx*nmy
       jb1   = ky*nxk+kx1
-      ib1   = min(kx*nyk+ky1,jb1)
+      ib1   = kx*nyk+ky1
       ib3   = kx1*nyk+1
-      lwest = ncest*(2+ib1+ib3)+2*(nrint+nest*km2+m*km1)+ib3
+      if (ib1>jb1) then
+          ib1 = jb1
+          ib3 = ky1*nxk+1
+      end if
+      lwest = ncest*(2+ib1+ib3)+2*(nrint+nest*km2+m*km1)+ib3+1
       kwest = m+nreg
 
       if (.not.(eps>zero .and. eps<one))         return
