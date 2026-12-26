@@ -151,7 +151,7 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memdesc:a86373196ff60d67e15d049beab000d55"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluate the spline at a single point (pure, returns NaN on error).  <br /></td></tr>
 <tr class="separator:a86373196ff60d67e15d049beab000d55"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a43a979718c9a1d8b4b2a5c49663b4066" id="r_a43a979718c9a1d8b4b2a5c49663b4066"><td class="memItemLeft" align="right" valign="top">real(<a class="el" href="namespacefitpack__core.html#ae6ce471487dec031d833fc0e5dfdb065">fp_real</a>) function, dimension(size(x))&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a43a979718c9a1d8b4b2a5c49663b4066">curve_eval_many</a> (this, x, ierr)</td></tr>
-<tr class="memdesc:a43a979718c9a1d8b4b2a5c49663b4066"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluate the spline at multiple points (with error flag).  <br /></td></tr>
+<tr class="memdesc:a43a979718c9a1d8b4b2a5c49663b4066"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluate the spline at multiple points (with error flag, returns NaN on error).  <br /></td></tr>
 <tr class="separator:a43a979718c9a1d8b4b2a5c49663b4066"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a191fca4624f0221835ba534903b31e47" id="r_a191fca4624f0221835ba534903b31e47"><td class="memItemLeft" align="right" valign="top">pure real(<a class="el" href="namespacefitpack__core.html#ae6ce471487dec031d833fc0e5dfdb065">fp_real</a>) function, dimension(size(x))&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a191fca4624f0221835ba534903b31e47">curve_eval_many_pure</a> (this, x)</td></tr>
 <tr class="memdesc:a191fca4624f0221835ba534903b31e47"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluate the spline at multiple points (pure, returns NaN on error).  <br /></td></tr>
@@ -508,7 +508,7 @@ Here is the call graph for this function:</div>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Array of derivative values \( s^{(\text{order})}(x_i) \).</dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Array of derivative values \( s^{(\text{order})}(x_i) \), or NaN on error.</dd></dl>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="namespacefitpack__core.html#a76d523967d0d2a2011719c12c27b2fe7" title="Evaluate the -th derivative of a spline  at a set of points.">splder</a> </dd></dl>
 
 </div>
@@ -545,7 +545,7 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Evaluate the spline at multiple points (with error flag). </p>
+<p>Evaluate the spline at multiple points (with error flag, returns NaN on error). </p>
 
 </div>
 </div>
@@ -629,7 +629,7 @@ Here is the call graph for this function:</div>
 <div class="center"><img src="namespacefitpack__curves_ac9a1d54cba67bb87caf713a5845d5113_cgraph.png" border="0" usemap="#anamespacefitpack__curves_ac9a1d54cba67bb87caf713a5845d5113_cgraph" alt=""/></div>
 <map name="anamespacefitpack__curves_ac9a1d54cba67bb87caf713a5845d5113_cgraph" id="anamespacefitpack__curves_ac9a1d54cba67bb87caf713a5845d5113_cgraph">
 <area shape="rect" title="Evaluate the spline at a single point (with error flag)." alt="" coords="5,5,165,50"/>
-<area shape="rect" href="namespacefitpack__curves.html#a43a979718c9a1d8b4b2a5c49663b4066" title="Evaluate the spline at multiple points (with error flag)." alt="" coords="213,5,372,50"/>
+<area shape="rect" href="namespacefitpack__curves.html#a43a979718c9a1d8b4b2a5c49663b4066" title="Evaluate the spline at multiple points (with error flag, returns NaN on error)." alt="" coords="213,5,372,50"/>
 <area shape="poly" title=" " alt="" coords="165,25,200,27,195,28,165,30"/>
 </map>
 </div>

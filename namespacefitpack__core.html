@@ -16394,7 +16394,7 @@ Here is the call graph for this function:</div>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">t</td><td>Knot positions (length \( n \)). </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">n</td><td>Total number of knots. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">n</td><td>Total number of knots, \( n \ge 2(k+1) \). </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">c</td><td>B-spline coefficients (length \( n \)). </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">k</td><td>Degree of the spline. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">nu</td><td>Order of derivative, \( \nu \ge 0 \). For \( \nu &gt; k \) the derivative vanishes identically and <code>y</code> is returned as zero. </td></tr>
@@ -16496,7 +16496,7 @@ Here is the call graph for this function:</div>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">t</td><td>Knot positions (length \( n \)). </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">n</td><td>Total number of knots. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">n</td><td>Total number of knots. Must satisfy \( n \ge 2(k+1) \). </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">c</td><td>B-spline coefficients (length \( n \)). </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">k</td><td>Degree of the spline. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>Evaluation points (length \( m \)). </td></tr>

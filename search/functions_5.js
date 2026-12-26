@@ -568,7 +568,7 @@ var searchData=
   ['flat_5frow_5fmajor_565',['flat_row_major',['../namespacefitpack__gridded__splines.html#ab80f648e673b3bde31f34de75b5c2dce',1,'fitpack_gridded_splines']]],
   ['fortran_5ftype_5fname_566',['fortran_type_name',['../classfp_fitter.html#a0c2dd6d4cbb06ce18df053949f75919f',1,'fpFitter']]],
   ['fourco_567',['fourco',['../namespacefitpack__core.html#a2256640832da2724f9e5058bcebd6ec2',1,'fitpack_core']]],
-  ['fourco_5fc_568',['fourco_c',['../namespacefitpack__core__c.html#adb502d5e419d54f157f970264720c2f4',1,'fitpack_core_c']]],
+  ['fourco_5fc_568',['fourco_c',['../namespacefitpack__core__c.html#a8184ecafeb19195ccc0917c21fe4d245',1,'fitpack_core_c']]],
   ['fourier_569',['fourier',['../classfp_curve.html#a8e0cbe4d4cf38c85b695305362606d53',1,'fpCurve']]],
   ['fourier_5fcoefficients_570',['fourier_coefficients',['../structfitpack__curves_1_1fitpack__curve.html#a5e6937d5f7577d1e4ab50894d7211c58',1,'fitpack_curves::fitpack_curve::fourier_coefficients()'],['../classfp_curve.html#a02a391e3652602411e7bfab29c5b0d35',1,'fpCurve::fourier_coefficients()'],['../classfp_periodic_curve.html#a95e2b26d57b9b345796f4e3e9988173e',1,'fpPeriodicCurve::fourier_coefficients()'],['../namespacefitpack__curves.html#a8547123979b6f1542dd27c80173c6fd1',1,'fitpack_curves::fourier_coefficients()']]],
   ['fp_571',['fp',['../classfp_fitter.html#a23ebf17c80932f5cff8d8696a33e819c',1,'fpFitter::fp()'],['../classfp_fitter.html#a04b9445c22796c8716d468abe85a3fce',1,'fpFitter::fp() const']]],

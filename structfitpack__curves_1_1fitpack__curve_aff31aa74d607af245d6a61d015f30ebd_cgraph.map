@@ -1,6 +1,6 @@
 <map id="fitpack_curves::fitpack_curve::eval" name="fitpack_curves::fitpack_curve::eval">
 <area shape="rect" id="Node000001" title="Evaluate curve at given coordinates." alt="" coords="5,58,173,103"/>
-<area shape="rect" id="Node000002" href="$namespacefitpack__curves.html#a43a979718c9a1d8b4b2a5c49663b4066" title="Evaluate the spline at multiple points (with error flag)." alt="" coords="428,10,587,55"/>
+<area shape="rect" id="Node000002" href="$namespacefitpack__curves.html#a43a979718c9a1d8b4b2a5c49663b4066" title="Evaluate the spline at multiple points (with error flag, returns NaN on error)." alt="" coords="428,10,587,55"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="123,56,168,31,220,13,269,5,319,3,415,12,410,14,319,8,270,10,221,18,170,36,126,60"/>
 <area shape="rect" id="Node000003" href="$namespacefitpack__curves.html#a191fca4624f0221835ba534903b31e47" title="Evaluate the spline at multiple points (pure, returns NaN on error)." alt="" coords="428,105,587,149"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="173,87,414,114,411,119,173,92"/>
