@@ -17043,6 +17043,7 @@ module fitpack_core
       ier = FITPACK_INPUT_ERROR
       nk1 = n-k1
 
+      if (n<2*k1) return
       if (x<t(k1) .or. x>t(nk1+1)) return
 
       !  search for knot interval t(l) <= x < t(l+1)

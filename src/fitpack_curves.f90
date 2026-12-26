@@ -563,10 +563,11 @@ module fitpack_curves
 
        integer(FP_FLAG) :: ierr0
 
-       ierr0 = FITPACK_OK
-
        !  subroutine splder evaluates in a number of points x(i),i=1,2,...,m the derivative of
        !  order nu of a spline s(x) of degree k, given in its b-spline representation.
+       ! There is no spline before the first fit
+       ierr0 = FITPACK_INPUT_ERROR
+       if (this%knots>0) &
        call spalde(this%t,       & ! Position of the knots
                    this%knots,   & ! Number of knots
                    this%c,       & ! spline coefficients
@@ -574,6 +575,8 @@ module fitpack_curves
                    x,            & ! Point where this should be evaluated
                    ddx,          & ! Evaluated derivatives
                    ierr0)        ! Output flag
+
+       if (.not.FITPACK_SUCCESS(ierr0)) ddx = ieee_value(0.0_FP_REAL,ieee_quiet_nan)
 
        call fitpack_error_handling(ierr0,ierr,'evaluate all derivatives')
 
@@ -593,10 +596,11 @@ module fitpack_curves
 
        integer(FP_FLAG) :: ierr0
 
-       ierr0 = FITPACK_OK
-
        !  subroutine splder evaluates in a number of points x(i),i=1,2,...,m the derivative of
        !  order nu of a spline s(x) of degree k, given in its b-spline representation.
+       ! There is no spline before the first fit
+       ierr0 = FITPACK_INPUT_ERROR
+       if (this%knots>0) &
        call spalde(this%t,       & ! Position of the knots
                    this%knots,   & ! Number of knots
                    this%c,       & ! spline coefficients
@@ -632,11 +636,13 @@ module fitpack_curves
 
     end function curve_derivative
 
-    !> @brief Compute the definite integral \f$ \int_a^b s(x)\,dx \f$ via splint.
+    !> @brief Compute the definite integral \f$ \int_a^b s(x)\,dx \f$ via splint (NaN without a spline).
     real(FP_REAL) function integral(this,from,to)
        class(fitpack_curve), intent(inout) :: this
        real(FP_REAL), intent(in) :: from,to
 
+       integral = ieee_value(0.0_FP_REAL,ieee_quiet_nan)
+       if (this%knots>=2*(this%order+1)) &
        integral = splint(this%t, &  ! array of knots
                          this%knots, & ! number of knots
                          this%c    , & ! array of spline coefficients
@@ -670,6 +676,9 @@ module fitpack_curves
 
         integer(FP_FLAG) :: ier
 
+        ! There is no spline before the first fit
+        ier = FITPACK_INSUFFICIENT_KNOTS
+        if (this%knots>0) &
         call fourco(this%t,this%knots,  & ! Spline knots)
                     this%c,             & ! spline coefficients
                     alpha,size(alpha),  & ! Parameters alpha(i)
@@ -677,6 +686,11 @@ module fitpack_curves
                     this%wrk_fou(:,1),  & ! Working space
                     this%wrk_fou(:,2),  & ! Working space
                     ier)
+
+        if (.not.FITPACK_SUCCESS(ier)) then
+           A = ieee_value(0.0_FP_REAL,ieee_quiet_nan)
+           B = A
+        end if
 
         call fitpack_error_handling(ier,ierr,'fourier_coefficients')
 

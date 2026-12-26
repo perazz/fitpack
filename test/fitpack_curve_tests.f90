@@ -1980,6 +1980,7 @@ module fitpack_curve_tests
        real(FP_REAL)       :: x(5),y(5),wrk(7)
        integer(FP_FLAG)    :: ierr(8)
        integer             :: i
+       real(FP_REAL)       :: a(1),b(1),d(4)
 
        x = linspace(zero,one,5)
 
@@ -2006,9 +2007,11 @@ module fitpack_curve_tests
 
        contains
 
-          !> Values and slopes are NaN, with and without the error flag
+          !> Every evaluation is NaN, with and without the error flag
           logical function nan_results(j)
              integer, intent(in) :: j
+
+             integer(FP_FLAG) :: ier
 
              y = zero
              y = curve%eval(x)
@@ -2019,6 +2022,17 @@ module fitpack_curve_tests
              y = zero
              y = curve%dfdx(x,1,ierr(j+1))
              nan_results = nan_results .and. all(ieee_is_nan(y))
+
+             ! All derivatives, the integral and the Fourier coefficients
+             d = zero
+             d = curve%dfdx_all(half)
+             nan_results = nan_results .and. all(ieee_is_nan(d))
+             d = zero
+             d = curve%dfdx_all(half,ier)
+             nan_results = nan_results .and. all(ieee_is_nan(d)) .and. ier==FITPACK_INPUT_ERROR
+             nan_results = nan_results .and. ieee_is_nan(curve%integral(zero,one))
+             call curve%fourier_coefficients([one],a,b,ier)
+             nan_results = nan_results .and. all(ieee_is_nan([a,b])) .and. ier==FITPACK_INSUFFICIENT_KNOTS
 
           end function nan_results
 
