@@ -10622,6 +10622,9 @@ module fitpack_core
       p     = -one
       mumin = 4-iopt(3) - merge(1,0,ider(1)>=0) - merge(1,0,iopt(2)==1 .and. ider(2)==1)
 
+      ! pole flags: a least-squares fit and a continued fit use them as given.
+      idd   = ider
+
       vb    = v(1)
       ve    = vb+period
 
@@ -10770,7 +10773,6 @@ module fitpack_core
                           nrdatv(j) = 0
                       endif
                   end do
-                  idd = ider
 
               else
 
@@ -10813,9 +10815,10 @@ module fitpack_core
           call fp_periodic_end_knots(tv,nv,vb,ve)
 
           ! find an estimate of the range of possible values for the optimal derivatives at the origin.
+          ! nrdatu is not set for a least-squares fit: its range over all data comes from the caller.
           ktu = max(mumin,merge(mu,nrdatu(1)+ITWO-iopt(2),nrintu==1))
 
-          if (ktu/=lasttu) then
+          if (iopt(1)>=0 .and. ktu/=lasttu) then
               l      = mv*ktu
               zmin   = min(z0,minval(z(:l),1))
               zmax   = max(z0,maxval(z(:l),1))
@@ -12895,6 +12898,9 @@ module fitpack_core
                 - merge(1,0,ider(3)>=0) - merge(1,0,iopt(3)==1 .and. ider(4)==1)
       if (mumin==0) mumin = 1
 
+      ! pole flags: a least-squares fit and a continued fit use them as given.
+      idd   = ider
+
       vb = v(1)
       ve = vb+period
 
@@ -12954,7 +12960,6 @@ module fitpack_core
 
               !  if not all the derivative values g(i,j) are given, we will first
               !  estimate these values by computing a least-squares spline
-              idd = ider
               if(idd(1)==0) idd(1) = 1
               if(idd(1)>0)  dr(1) = r0
               if(idd(3)==0) idd(3) = 1
@@ -13076,7 +13081,6 @@ module fitpack_core
                        nrdatv(j) = 0
                     endif
                   end do
-                  idd = ider
 
               endif
 
@@ -13117,8 +13121,9 @@ module fitpack_core
          end do
 
          ! find an estimate of the range of possible values for the optimal derivatives at the origin.
+         ! nrdatu is not set for a least-squares fit: its range over all data comes from the caller.
          ktu = max(mumin,nrdatu(1)+2-iopt(2))
-         if (ktu/=lastu0) then
+         if (iopt(1)>=0 .and. ktu/=lastu0) then
              l       = min(mr,mv*ktu)
              rmin    = min(r0,minval(r(1:l)))
              rmax    = max(r0,maxval(r(1:l)))
@@ -13127,7 +13132,7 @@ module fitpack_core
          endif
 
          ktu = max(mumin,nrdatu(nrintu)+2-iopt(3))
-         if (ktu/=lastu1) then
+         if (iopt(1)>=0 .and. ktu/=lastu1) then
             l    = min(mr,mv*ktu)
             rmin = min(r1,minval(r(mr-l+1:mr)))
             rmax = max(r1,maxval(r(mr-l+1:mr)))

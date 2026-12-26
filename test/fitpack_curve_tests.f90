@@ -79,6 +79,7 @@ module fitpack_curve_tests
     public :: test_fourier_precision
     public :: test_periodic_end_knots
     public :: test_continued_pole_fit
+    public :: test_least_squares_pole_flags
 
 
     contains
@@ -4014,6 +4015,63 @@ module fitpack_curve_tests
           end function passed
 
     end function test_continued_pole_fit
+
+    ! A least-squares fit of data on a polar or sphere grid uses the data flag of the poles, and does
+    ! not depend on what the workspace contains
+    logical function test_least_squares_pole_flags() result(success)
+
+       integer, parameter          :: mu = 12, mv = 14, nest = 30, lwrk = 5000, kwrk = 200
+       integer(FP_SIZE), parameter :: work(2) = [0,7]
+       real(FP_REAL), parameter    :: pole = 1.1_FP_REAL
+
+       real(FP_REAL)    :: u(mu),v(mv),z(mv,mu),tu(nest),tv(nest),c(nest*nest),wrk(lwrk),fp(2,2),at_pole(3,2,-1:1)
+       integer(FP_SIZE) :: nu,nv,iwrk(kwrk)
+       integer(FP_FLAG) :: ierr(2,2)
+       integer          :: i,j,flag
+
+       success = .false.
+
+       u = [(real(i,FP_REAL)/(mu+1),i=1,mu)]
+       v = [(-pi+(j-1)*pi2/mv,j=1,mv)]
+       z = reshape([((one+u(i)**2*cos(v(j))+0.02_FP_REAL*sin(real(37*i*j,FP_REAL)),j=1,mv),i=1,mu)],[mv,mu])
+
+       ! No data at the poles, a value, an exact value
+       do flag=-1,1
+
+          do i=1,2
+             nu = 10
+             nv = 11
+             tu(5:6) = [0.4_FP_REAL,0.7_FP_REAL]
+             tv(5:7) = [-half*pi,zero,half*pi]
+             wrk  = zero
+             iwrk = work(i)
+             call pogrid([IOPT_NEW_LEASTSQUARES,0,0],[flag,0],mu,u,mv,v,[z],pole,one,zero,nest,nest, &
+                         nu,tu,nv,tv,c,fp(i,1),wrk,lwrk,iwrk,kwrk,ierr(i,1))
+             at_pole(1,i,flag) = c(1)
+
+             tu(5:6) = pi*tu(5:6)
+             wrk  = zero
+             iwrk = work(i)
+             call spgrid([IOPT_NEW_LEASTSQUARES,0,0],[flag,0,flag,0],mu,pi*u,mv,v,[z],pole,pole,zero,nest,nest, &
+                         nu,tu,nv,tv,c,fp(i,2),wrk,lwrk,iwrk,kwrk,ierr(i,2))
+             at_pole(2:3,i,flag) = [c(1),c((nu-4)*(nv-4))]
+          end do
+
+          success = all(FITPACK_SUCCESS(ierr)) .and. all(abs(fp(1,:)-fp(2,:))<=1.0e-12_FP_REAL) &
+                    .and. all(abs(at_pole(:,1,flag)-at_pole(:,2,flag))<=1.0e-12_FP_REAL)
+          if (.not.success) then
+             print *, '[test_least_squares_pole_flags] flag=',flag,' ierr=',ierr,' fp=',fp,' poles=',at_pole(:,:,flag)
+             return
+          end if
+
+       end do
+
+       ! The data are close to 1 at the poles: the value 1.1 there draws the spline, the exact value sets it
+       success = all(at_pole(:,:,0)>at_pole(:,:,-1)+0.01_FP_REAL) .and. all(at_pole(:,:,0)<pole-0.01_FP_REAL) &
+                 .and. all(abs(at_pole(:,:,1)-pole)<=1.0e-12_FP_REAL)
+       if (.not.success) print *, '[test_least_squares_pole_flags] poles=',at_pole
+
+    end function test_least_squares_pole_flags
 
     ! Cubic knots on [0,3] for the splev/splder tests. The short vector has 7 intervals, so every
     ! knot search takes the linear path; the long one (step 0.1, a double knot at 1 and a triple
