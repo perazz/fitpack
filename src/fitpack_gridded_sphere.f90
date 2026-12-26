@@ -421,6 +421,7 @@ module fitpack_gridded_sphere
         logical, optional, intent(in) :: exact,differentiable,zero_grad
 
         this%pole_present(pole) = present(z0)
+        if (present(z0)) this%pole_z0(pole) = z0
         if (present(exact)) then
             this%pole_exct(pole) = exact
         else
@@ -436,7 +437,7 @@ module fitpack_gridded_sphere
         if (present(zero_grad)) then
             this%pole_zero_grad(pole) = zero_grad
         else
-            this%pole_zero_grad = .true.
+            this%pole_zero_grad(pole) = .true.
         end if
 
     end subroutine pole_BC
@@ -454,7 +455,7 @@ module fitpack_gridded_sphere
         class(fitpack_grid_sphere), intent(inout) :: this
         real(FP_REAL), optional, intent(in) :: z0 ! Function value at origin
         logical, optional, intent(in) :: exact,differentiable,zero_grad
-        call pole_BC(this,1,z0,exact,differentiable,zero_grad)
+        call pole_BC(this,2,z0,exact,differentiable,zero_grad)
     end subroutine BC_south_pole
 
     !> @brief Write gridded spherical data to a formatted text file.

@@ -403,6 +403,7 @@ module fitpack_gridded_polar
         logical, optional, intent(in) :: exact,differentiable
 
         this%z0_present = present(z0)
+        if (present(z0)) this%z0 = z0
         if (present(exact)) then
             this%z0_exact = exact
         else

@@ -82,6 +82,7 @@ module fitpack_curve_tests
     public :: test_grid_knot_counts
     public :: test_continued_pole_fit
     public :: test_least_squares_pole_flags
+    public :: test_grid_class_pole_values
     public :: test_end_conditions
     public :: test_end_conditions_polynomial
     public :: test_end_conditions_operations
@@ -4224,6 +4225,84 @@ module fitpack_curve_tests
        if (.not.success) print *, '[test_least_squares_pole_flags] poles=',at_pole
 
     end function test_least_squares_pole_flags
+    ! The polar and sphere grid classes pass the pole values of the caller to the fit. The value of one
+    ! pole of the sphere leaves the settings of the other pole as they are, in both call orders.
+    logical function test_grid_class_pole_values() result(success)
+
+       integer, parameter       :: mu = 11, mv = 14
+       real(FP_REAL), parameter :: at_pole(2) = [3.2_FP_REAL,-1.7_FP_REAL]
+
+       type(fitpack_grid_polar)  :: disk
+       type(fitpack_grid_sphere) :: ball
+
+       real(FP_REAL)    :: u(mu),v(mv),z(mv,mu),found(2),free
+       integer(FP_FLAG) :: ierr
+       integer          :: i,j,first
+
+       success = .false.
+
+       ! Data close to 3 at the origin or north pole, to -1.5 at the south pole
+       u = [(pi*i/(mu+1),i=1,mu)]
+       v = [(-pi+(j-1)*pi2/mv,j=1,mv)]
+       z = reshape([((0.75_FP_REAL+2.25_FP_REAL*cos(u(i))+0.2_FP_REAL*sin(u(i))**2*cos(v(j)),j=1,mv),i=1,mu)],[mv,mu])
+
+       ! A value at the origin that is a data point draws the spline towards it
+       ierr  = disk%new_fit(u/pi,v,one,z,smoothing=0.01_FP_REAL)
+       free  = disk%eval(zero,zero)
+       if (.not.passed('disk, no value',free,3.0_FP_REAL,0.1_FP_REAL)) return
+       ierr  = disk%new_fit(u/pi,v,one,z,at_pole(1),smoothing=0.01_FP_REAL)
+       found = disk%eval(zero,zero)
+       if (.not.passed('disk, data value',found(1),half*(free+at_pole(1)),half*(at_pole(1)-free))) return
+
+       ! An exact value is reproduced
+       call disk%set_origin_BC(at_pole(1),exact=.true.,differentiable=.true.)
+       ierr = disk%fit(0.01_FP_REAL)
+       if (.not.passed('disk, exact value',disk%eval(zero,zero),at_pole(1),1.0e-10_FP_REAL)) return
+
+       do first=1,2
+
+          call ball%new_points(u,v,z)
+          call set_pole(first,zero_grad=.false.)
+          call set_pole(3-first)
+
+          success = all(ball%pole_present) .and. all(ball%pole_exct) .and. all(ball%pole_continuity==1) &
+                    .and. (ball%pole_zero_grad(first) .neqv. ball%pole_zero_grad(3-first))
+          if (.not.success) then
+             print *, '[test_grid_class_pole_values] first pole=',first,' present=',ball%pole_present, &
+                      ' exact=',ball%pole_exct,' order=',ball%pole_continuity,' zero gradient=',ball%pole_zero_grad
+             return
+          end if
+
+          ierr  = ball%fit(0.01_FP_REAL)
+          found = [ball%eval(zero,zero),ball%eval(pi,zero)]
+          do i=1,2
+             success = passed('ball, exact value',found(i),at_pole(i),1.0e-10_FP_REAL)
+             if (.not.success) return
+          end do
+
+       end do
+
+       contains
+
+          subroutine set_pole(pole,zero_grad)
+             integer, intent(in) :: pole
+             logical, optional, intent(in) :: zero_grad
+             if (pole==1) then
+                call ball%BC_north_pole(at_pole(1),exact=.true.,differentiable=.true.,zero_grad=zero_grad)
+             else
+                call ball%BC_south_pole(at_pole(2),exact=.true.,differentiable=.true.,zero_grad=zero_grad)
+             end if
+          end subroutine set_pole
+
+          logical function passed(what,value,expected,tolerance)
+             character(*), intent(in) :: what
+             real(FP_REAL), intent(in) :: value,expected,tolerance
+             passed = FITPACK_SUCCESS(ierr) .and. abs(value-expected)<=tolerance
+             if (.not.passed) print *, '[test_grid_class_pole_values] ',what,': ierr=',ierr,' value=',value, &
+                                       ' expected=',expected
+          end function passed
+
+    end function test_grid_class_pole_values
 
     ! Cubic knots on [0,3] for the splev/splder tests. The short vector has 7 intervals, so every
     ! knot search takes the linear path; the long one (step 0.1, a double knot at 1 and a triple
