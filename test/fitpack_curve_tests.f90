@@ -26,7 +26,7 @@ module fitpack_curve_tests
     use fitpack_core_c, only: splint_c,fourco_c,sproot_c,surfit_c,regrid_c,polar_c,pogrid_c, &
                               sphere_c,spgrid_c,parsur_c,bispeu_c,bispev_c,parder_c
     use iso_c_binding, only: c_int8_t,c_funloc,c_associated
-    use ieee_arithmetic, only: ieee_is_nan,ieee_value,ieee_quiet_nan
+    use ieee_arithmetic, only: ieee_is_nan,ieee_value,ieee_quiet_nan,ieee_positive_inf
     use iso_fortran_env, only: output_unit,int64
 
 
@@ -733,6 +733,13 @@ module fitpack_curve_tests
             c(2)     = ieee_value(one,ieee_quiet_nan)
             call check('NaN coefficient',none,zero,flag=FITPACK_INPUT_ERROR)
             c(2)     = one
+            t(1:k+1) = -huge(one)/1.5_FP_REAL
+            t(nk1+1:MAXN) = huge(one)/1.5_FP_REAL
+            call check('range of the knots overflows',none,zero,flag=FITPACK_INPUT_ERROR)
+            t(1:k+1) = zero
+            t(nk1+1:MAXN) = ieee_value(one,ieee_positive_inf)
+            call check('infinite last knots',none,zero,flag=FITPACK_INPUT_ERROR)
+            t(nk1+1:MAXN) = four
             t(k+3)   = half
             call check('decreasing knots',none,zero,flag=FITPACK_INPUT_ERROR)
             n        = 2*k+1

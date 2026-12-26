@@ -18690,7 +18690,9 @@ module fitpack_core
       !!   - `0`: normal return.
       !!   - `1`: number of zeros exceeds `mest`; the first `mest` zeros are returned.
       !!   - `3`: too many parts of a knot interval.
-      !!   - `10`: invalid input data.
+      !!   - `10`: invalid input data: \f$ k \f$ outside its range, a coefficient that is not finite,
+      !!     knots that decrease, or \f$ t_{k+1} = t_{n-k} \f$, or \f$ t_n - t_1 \f$ not finite (the
+      !!     difference of finite knots can overflow).
       !!   - `13`: fewer than \f$ 2k+2 \f$ knots.
       !!
       !! @see sproot — zeros of a cubic spline
@@ -18726,6 +18728,7 @@ module fitpack_core
          return
       end if
       if (.not.all(t(1:n-1)<=t(2:n)) .or. .not.t(k+1)<t(nk1+1)) return
+      if (.not.t(n)-t(1)<=huge(one)) return
       if (.not.all(abs(c(1:nk1))<=huge(one))) return
       ier = FITPACK_OK
 
