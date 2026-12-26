@@ -85,6 +85,7 @@ module fitpack_curve_tests
     public :: test_grid_class_pole_values
     public :: test_pole_residuals
     public :: test_refused_least_squares
+    public :: test_evaluation_keeps_fit_state
     public :: test_end_conditions
     public :: test_end_conditions_polynomial
     public :: test_end_conditions_operations
@@ -4453,6 +4454,79 @@ module fitpack_curve_tests
           end function unit_disk
 
     end function test_refused_least_squares
+
+    ! An evaluation between two fits does not change the continued fit
+    logical function test_evaluation_keeps_fit_state() result(success)
+
+       integer, parameter       :: m = 14, me = 60
+       real(FP_REAL), parameter :: s(2) = [2.0_FP_REAL,0.02_FP_REAL]
+
+       type(fitpack_surface)            :: surf(0:4)
+       type(fitpack_grid_surface)       :: grid(0:4)
+       type(fitpack_gridded_spline)     :: nd(0:4)
+       type(fitpack_parametric_surface) :: psurf(0:4)
+
+       real(FP_REAL)    :: x(m),xe(me),z(m,m),fp(4,0:4),f1(me),f2(me,me),f3(me,me,1)
+       integer(FP_FLAG) :: ierr(4,0:4)
+       integer          :: i,j,step
+
+       x  = linspace(zero,one,m)
+       xe = linspace(zero,one,me)
+       z  = reshape([((sin(8*x(i))*cos(5*x(j)),j=1,m),i=1,m)],[m,m])
+
+       do i=0,4
+
+          call surf(i)%new_points([spread(x,1,m)],[spread(x,2,m)],[z])
+          call grid(i)%new_points(x,x,z)
+          call nd(i)%new_points(spread(x,2,2),z)
+          call psurf(i)%new_points(x,x,reshape(z,[m,m,1]))
+
+          do step=1,2
+
+             ierr(:,i) = [surf(i)%fit(s(step),keep_knots=step>1),grid(i)%fit(s(step),keep_knots=step>1), &
+                          nd(i)%fit(s(step)),psurf(i)%fit(s(step),keep_knots=step>1)]
+
+             ! Evaluate on more points than the data have, in one way per object; none for object 0
+             select case (i)
+                case (1)
+                   f2 = surf(i)%dfdx_ongrid(xe,xe,1,0)
+                   f2 = grid(i)%dfdx_ongrid(xe,xe,1,0)
+                   f2 = reshape(nd(i)%dfdx_ongrid(spread(xe,2,2),[me,me],[1,0]),[me,me])
+                   f3 = psurf(i)%eval(xe,xe)
+                case (2)
+                   f1 = surf(i)%dfdx(xe,xe,1,0)
+                   f1 = grid(i)%dfdx(xe,xe,1,0)
+                   f1 = nd(i)%dfdx(spread(xe,1,2),[1,0])
+                case (3)
+                   f2 = surf(i)%eval_ongrid(xe,xe)
+                   f2 = grid(i)%eval_ongrid(xe,xe)
+                   f2 = reshape(nd(i)%eval_ongrid(spread(xe,2,2),[me,me]),[me,me])
+                case (4)
+                   f1 = surf(i)%eval(xe,xe)
+                   f1 = grid(i)%eval(xe,xe)
+                   f1 = nd(i)%eval(spread(xe,1,2))
+             end select
+
+          end do
+
+          fp(:,i) = [surf(i)%mse(),grid(i)%mse(),nd(i)%mse(),psurf(i)%mse()]
+
+       end do
+
+       success = all(FITPACK_SUCCESS(ierr)) .and. all(abs(fp-spread(fp(:,0),2,5))<=zero)
+       do i=1,4
+          success = success .and. all(surf(i)%knots==surf(0)%knots) .and. all(grid(i)%knots==grid(0)%knots) &
+                            .and. all(nd(i)%knots==nd(0)%knots)     .and. all(psurf(i)%knots==psurf(0)%knots)
+       end do
+       if (.not.success) then
+          print *, '[test_evaluation_keeps_fit_state] ierr =',ierr
+          do i=0,4
+             print *, '[test_evaluation_keeps_fit_state] fp   =',fp(:,i),surf(i)%knots(1:2),grid(i)%knots(1:2), &
+                      nd(i)%knots(1:2),psurf(i)%knots(1:2)
+          end do
+       end if
+
+    end function test_evaluation_keeps_fit_state
 
     ! Cubic knots on [0,3] for the splev/splder tests. The short vector has 7 intervals, so every
     ! knot search takes the linear path; the long one (step 0.1, a double knot at 1 and a triple
