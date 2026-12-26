@@ -216,8 +216,9 @@ hull of their neighbours&mdash;a key property that preserves shape.
 
 Knot insertion is the basis of the **Oslo algorithm** (Cohen, Lyche, and
 Schumaker, 1986), which generalizes the operation to insert several knots at
-once. In FITPACK the `insert` routine performs single knot insertion and is used
-both for refinement and for the zero-finding algorithm in `sproot`.
+once. In FITPACK the `insert` routine performs single knot insertion, for
+refinement (`insert_knot` of a curve). `concur` uses the same step, `fpinst`, to
+add the polynomial that satisfies the end conditions to the spline.
 
 @see Dierckx, Ch. 6, &sect;6.2 (pp. 114&ndash;118)
 
