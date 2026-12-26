@@ -293,14 +293,14 @@ var NAVTREEINDEX =
 "functions_o.html",
 "interfacefitpack__parametric__curves__c_1_1f__pointer.html#a84d2425708b593af4921933825905584",
 "namespacefitpack__core.html#a91926262dc58e19b1b4345d9696c90db",
-"namespacefitpack__fitters.html#a7e4442da15bd9575206116a727e81ee6",
-"namespacefitpack__gridded__surfaces.html#af9a4a75aebeadc74976dbac4b9a688df",
-"namespacefitpack__polar__domains__c.html#a042a4235cb85c4b116c1248306a6b5a3",
+"namespacefitpack__fitters.html#a627282de0a389ddfcbd961bc8eb2497e",
+"namespacefitpack__gridded__surfaces.html#ae63e8d908fec192d552b4c58db4321fe",
+"namespacefitpack__polar__domains__c.html",
 "structfitpack__curves_1_1fitpack__curve.html#a0aeb31255bd721c2333fba4565f8c9e9",
 "structfitpack__gridded__sphere_1_1fitpack__grid__sphere.html#a50736b5a5ff3a1d4539dcc993c030b7c",
 "structfitpack__parametric__curves_1_1fitpack__parametric__curve.html#a2f53ab7f2eda5e372cb55570801ab690",
 "structfitpack__sphere__domains_1_1fitpack__sphere.html#aa8dba44b26f9b4c94e4e4d1118925b06",
-"tutorial_parametric_curves.html#autotoc_md113"
+"tutorial_parametric_curves.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

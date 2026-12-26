@@ -1,5 +1,6 @@
 var NAVTREEINDEX14 =
 {
+"tutorial_parametric_curves.html":[8],
 "tutorial_parametric_curves.html#autotoc_md113":[8,0],
 "tutorial_parametric_curves.html#autotoc_md114":[8,1],
 "tutorial_parametric_curves.html#autotoc_md115":[8,1,0],

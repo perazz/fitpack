@@ -1,5 +1,6 @@
 var NAVTREEINDEX8 =
 {
+"namespacefitpack__gridded__surfaces.html#ae63e8d908fec192d552b4c58db4321fe":[14,0,22,2],
 "namespacefitpack__gridded__surfaces.html#af9a4a75aebeadc74976dbac4b9a688df":[14,0,22,21],
 "namespacefitpack__gridded__surfaces__c.html":[14,0,23],
 "namespacefitpack__gridded__surfaces__c.html#a06b89e4f9cede79cc7ee67fd1729936b":[14,0,23,39],
@@ -248,6 +249,5 @@ var NAVTREEINDEX8 =
 "namespacefitpack__polar__domains.html#aa524f738d653f463d4150e5bc27ef1b1":[14,0,31,4],
 "namespacefitpack__polar__domains.html#aade5d2c37b54c50acc3301144d185249":[14,0,31,8],
 "namespacefitpack__polar__domains.html#aafdc195d698bcfc3fc0975c5e6c2e45c":[14,0,31,12],
-"namespacefitpack__polar__domains.html#ab87954e5439cd167ce02409ecdf31c90":[14,0,31,9],
-"namespacefitpack__polar__domains__c.html":[14,0,32]
+"namespacefitpack__polar__domains.html#ab87954e5439cd167ce02409ecdf31c90":[14,0,31,9]
 };

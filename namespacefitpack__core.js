@@ -32,6 +32,7 @@ var namespacefitpack__core =
     [ "fp_knot_interval", "namespacefitpack__core.html#ab8705afed0d461ae20bf35a10b0579f5", null ],
     [ "fp_knots_to_add", "namespacefitpack__core.html#aebaae2cdfea577725097d51f3aebb2b9", null ],
     [ "fp_outside_rule", "namespacefitpack__core.html#a1b9c153c8e6840175eb193f7bbced203", null ],
+    [ "fp_periodic_end_knots", "namespacefitpack__core.html#ab0384fb853eaed5a6f8dcea3235189ac", null ],
     [ "fp_rank_deficient", "namespacefitpack__core.html#a5ac0fab614ea3098f7e67c6f47fa9b4e", null ],
     [ "fp_rcomms_per_bits", "namespacefitpack__core.html#a7d6e951acad3110eb2c3dfb6e5215d8b", null ],
     [ "fp_real_comm_expand_1d", "namespacefitpack__core.html#af9b714724c236d5cd3698b89edc4aeb6", null ],
