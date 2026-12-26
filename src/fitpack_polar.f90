@@ -266,7 +266,7 @@ module fitpack_polar_domains
         allocate(this%z(m),source=z)
 
         ! Allocate rectangular coordinates
-        allocate(this%u(m),this%v(m))
+        allocate(this%u(m),this%v(m),source=zero)
 
         ! Assign boundary function
         this%rad => boundary

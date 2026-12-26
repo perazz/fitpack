@@ -47,6 +47,7 @@ module fitpack_curve_tests
     public :: test_curve_comm_roundtrip
     public :: test_comm_roundtrips
     public :: test_comm_packed_arrays
+    public :: test_comm_repeatable
     public :: test_umbrella_api
     public :: test_convex_fit
     public :: test_convex_least_squares
@@ -1859,6 +1860,95 @@ module fitpack_curve_tests
        end do
 
     end function test_comm_packed_arrays
+
+    ! Two objects with the same data pack the same buffer, whatever their memory held before
+    logical function test_comm_repeatable() result(success)
+
+       integer, parameter :: m = 40
+
+       type(fitpack_curve)             :: curve(2)
+       type(fitpack_convex_curve)      :: convex(2)
+       type(fitpack_parametric_curve)  :: pcurve(2)
+       type(fitpack_constrained_curve) :: ccurve(2)
+       type(fitpack_polar)             :: disk(2)
+
+       real(FP_REAL)    :: x(m),r(m),a(m)
+       integer(FP_FLAG) :: ierr(4)
+       integer          :: i
+
+       success = .false.
+
+       x = linspace(zero,one,m)
+       r = sqrt(x)
+       a = modulo([(i*2.4_FP_REAL,i=1,m)],pi2)
+
+       do i = 1, 2
+          call fill_heap(real(i,FP_REAL)); call curve(i)%new_points(x,x**2)
+          call fill_heap(real(i,FP_REAL)); call convex(i)%new_points(x,x**2)
+          call fill_heap(real(i,FP_REAL)); call pcurve(i)%new_points(reshape([x,x**2],[2,m],order=[2,1]))
+          call fill_heap(real(i,FP_REAL)); call ccurve(i)%new_points(reshape([x,x**2],[2,m],order=[2,1]))
+          call fill_heap(real(i,FP_REAL)); call disk(i)%new_points(r*cos(a),r*sin(a),r**2,unit_disk)
+       end do
+
+       if (.not.all([same(curve(1),curve(2),'curve'),same(convex(1),convex(2),'convex curve'), &
+                     same(pcurve(1),pcurve(2),'parametric curve'), &
+                     same(ccurve(1),ccurve(2),'constrained curve'),same(disk(1),disk(2),'polar')])) return
+
+       do i = 1, 2
+          call fill_heap(real(i,FP_REAL))
+          ierr = [curve(i)%fit(smoothing=0.1_FP_REAL),convex(i)%fit(smoothing=0.1_FP_REAL), &
+                  int(pcurve(i)%fit(smoothing=0.1_FP_REAL),FP_FLAG),int(ccurve(i)%fit(smoothing=0.1_FP_REAL),FP_FLAG)]
+          if (.not.all(FITPACK_SUCCESS(ierr))) then
+             print *, '[test_comm_repeatable] fit: ierr=',ierr
+             return
+          end if
+       end do
+
+       success = all([same(curve(1),curve(2),'fitted curve'),same(convex(1),convex(2),'fitted convex curve'), &
+                      same(pcurve(1),pcurve(2),'fitted parametric curve'), &
+                      same(ccurve(1),ccurve(2),'fitted constrained curve')])
+
+       contains
+
+          pure real(FP_REAL) function unit_disk(v)
+             real(FP_REAL), intent(in) :: v
+             unit_disk = one
+          end function unit_disk
+
+          ! Leave a value in the free memory
+          subroutine fill_heap(value)
+             real(FP_REAL), intent(in) :: value
+             type :: block_of_reals
+                real(FP_REAL), allocatable :: x(:)
+             end type block_of_reals
+             type(block_of_reals), allocatable :: blocks(:)
+             integer :: j
+             allocate(blocks(400))
+             do j = 1, size(blocks)
+                allocate(blocks(j)%x(2*j),source=value)
+             end do
+          end subroutine fill_heap
+
+          ! Compare all bits of the buffers of two objects
+          logical function same(one_object,other,name)
+             class(fitpack_fitter), intent(in) :: one_object,other
+             character(*), intent(in) :: name
+             real(FP_COMM), allocatable :: buf1(:),buf2(:)
+             integer(FP_SIZE), allocatable :: bits1(:),bits2(:)
+
+             allocate(buf1(one_object%comm_size()),buf2(other%comm_size()),source=0.0_FP_COMM)
+             call one_object%comm_pack(buf1)
+             call other%comm_pack(buf2)
+             bits1 = transfer(buf1,[0_FP_SIZE])
+             bits2 = transfer(buf2,[0_FP_SIZE])
+
+             same = size(bits1)==size(bits2)
+             if (same) same = all(bits1==bits2)
+             if (.not.same) print *, '[test_comm_repeatable] two buffers of the same ',name,' differ'
+          end function same
+
+    end function test_comm_repeatable
+
 
 
     ! Test that `use fitpack` alone provides access to constants, error flags,

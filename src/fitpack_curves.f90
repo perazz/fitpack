@@ -249,14 +249,15 @@ module fitpack_curves
         ! Reset estimated knots
         nest = max(SAFE*2*MAX_K+2,ceiling(1.4*this%m))
         this%liwrk = nest
-        allocate(this%iwrk(nest),this%t(nest),this%c(nest))
+        allocate(this%iwrk(nest),source=0)
+        allocate(this%t(nest),this%c(nest),source=zero)
 
         ! Setup working space.
         ! percur needs m*(k+1)+nest*(8+5*k), curfit needs m*(k+1)+nest*(7+3*k).
         ! Use the larger (percur) formula to support both periodic and non-periodic curves.
         lwrk = (m*(MAX_K+1)+nest*(8+5*MAX_K))
         allocate(this%wrk(lwrk),source=0.0_FP_REAL)
-        allocate(this%wrk_fou(nest,2))
+        allocate(this%wrk_fou(nest,2),source=zero)
 
         endassociate
 

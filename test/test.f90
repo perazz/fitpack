@@ -62,6 +62,7 @@ program test
         call add_test(test_curve_comm_roundtrip())
         call add_test(test_comm_roundtrips())
         call add_test(test_comm_packed_arrays())
+        call add_test(test_comm_repeatable())
         call add_test(test_umbrella_api())
         call add_test(test_convex_fit())
         call add_test(test_convex_least_squares())
