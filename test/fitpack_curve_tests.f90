@@ -22,6 +22,7 @@ module fitpack_curve_tests
     use fitpack_core
     use fitpack_test_data, only: dapola,dasphe,daregr_x,daregr_y,daregr_z,dapogr, &
                                  daspgr_r,daspgr_u,daspgr_v,dapasu
+    use iso_c_binding, only: c_int8_t
     use iso_fortran_env, only: output_unit
 
 
@@ -45,6 +46,7 @@ module fitpack_curve_tests
     public :: test_fpknot_crash
     public :: test_curve_comm_roundtrip
     public :: test_comm_roundtrips
+    public :: test_comm_packed_arrays
     public :: test_umbrella_api
     public :: test_convex_fit
     public :: test_convex_least_squares
@@ -1766,8 +1768,8 @@ module fitpack_curve_tests
                 return
             end if
 
-            ! Check buffer contents (use epsilon tolerance for workspace padding)
-            if (maxval(abs(buf1 - buf2)) > epsilon(1.0_FP_COMM)) then
+            ! Check buffer contents, bit for bit
+            if (any(transfer(buf1,[0_FP_SIZE]) /= transfer(buf2,[0_FP_SIZE]))) then
                 print *, PREFIX//name//': buffer contents mismatch, max diff = ', maxval(abs(buf1-buf2))
                 return
             end if
@@ -1805,6 +1807,59 @@ module fitpack_curve_tests
         end function unit_disk_boundary
 
     end function test_comm_roundtrips
+
+    ! Integer and logical arrays return from the communication buffer with their size and their
+    ! lower bound, and zeros fill the rest of the last slot
+    logical function test_comm_packed_arrays() result(success)
+
+       integer(FP_SIZE), parameter :: first(3) = [1,0,-2]
+
+       integer(FP_SIZE), allocatable :: ints(:),ints2(:)
+       logical(FP_BOOL), allocatable :: flags(:),flags2(:)
+       integer(c_int8_t), allocatable :: bytes(:)
+       real(FP_COMM), allocatable :: buffer(:)
+       integer(FP_SIZE) :: i,j,n
+
+       success = .true.
+
+       do n = 0, 17
+          do j = 1, size(first)
+
+             allocate(ints(first(j):first(j)+n-1),flags(first(j):first(j)+n-1))
+             ints(:)  = [(-7*i,i=1,n)]
+             flags(:) = [(mod(i,3)/=0,i=1,n)]
+
+             allocate(buffer(FP_COMM_SIZE(ints)),source=huge(0.0_FP_COMM))
+             call FP_COMM_PACK(ints,buffer)
+             call FP_COMM_EXPAND(ints2,buffer)
+             bytes = transfer(buffer(2:),[0_c_int8_t])
+             success = success .and. all(bytes(4*n+1:)==0)
+             success = success .and. size(ints2)==n .and. lbound(ints2,1)==lbound(ints,1)
+             if (success) success = all(ints2==ints)
+             deallocate(buffer)
+
+             allocate(buffer(FP_COMM_SIZE(flags)),source=huge(0.0_FP_COMM))
+             call FP_COMM_PACK(flags,buffer)
+             call FP_COMM_EXPAND(flags2,buffer)
+             bytes = transfer(buffer(2:),[0_c_int8_t])
+             success = success .and. all(bytes(n+1:)==0)
+             success = success .and. size(flags2)==n .and. lbound(flags2,1)==lbound(flags,1)
+             if (success) success = all(flags2.eqv.flags)
+             deallocate(buffer)
+
+             if (.not.success) then
+                print *, '[test_comm_packed_arrays] n=',n,' lower bound=',lbound(ints,1),' returned: ', &
+                         'integers ',size(ints2),lbound(ints2,1),', logicals ',size(flags2),lbound(flags2,1)
+                return
+             end if
+
+             deallocate(ints,flags)
+
+          end do
+       end do
+
+    end function test_comm_packed_arrays
+
 
     ! Test that `use fitpack` alone provides access to constants, error flags,
     ! and new methods (eval, mse, interpolate, least_squares on surface/curve)
