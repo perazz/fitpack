@@ -4620,16 +4620,29 @@ module fitpack_curve_tests
           call psurf(i)%new_points(x,x,reshape(z,[m,m,1]))
 
           ! There are no knots yet
-          if (i==1) &
-          refused   = [curve(i)%least_squares(),pcurve(i)%least_squares(),surf(i)%least_squares(), &
-                       grid(i)%least_squares(),nd(i)%least_squares(),disk(i)%least_squares(), &
-                       grid_disk(i)%least_squares(),ball(i)%least_squares(),grid_ball(i)%least_squares(), &
-                       psurf(i)%least_squares()]
+          if (i==1) then
+             refused(1)  = curve(i)%least_squares()
+             refused(2)  = pcurve(i)%least_squares()
+             refused(3)  = surf(i)%least_squares()
+             refused(4)  = grid(i)%least_squares()
+             refused(5)  = nd(i)%least_squares()
+             refused(6)  = disk(i)%least_squares()
+             refused(7)  = grid_disk(i)%least_squares()
+             refused(8)  = ball(i)%least_squares()
+             refused(9)  = grid_ball(i)%least_squares()
+             refused(10) = psurf(i)%least_squares()
+          end if
 
-          ierr(:,i) = [curve(i)%fit(s),pcurve(i)%fit(s),surf(i)%fit(s),grid(i)%fit(s),nd(i)%fit(s),disk(i)%fit(s), &
-                       grid_disk(i)%fit(s),ball(i)%fit(s),grid_ball(i)%fit(s),psurf(i)%fit(s)]
-          fp(:,i)   = [curve(i)%mse(),pcurve(i)%mse(),surf(i)%mse(),grid(i)%mse(),nd(i)%mse(),disk(i)%mse(), &
-                       grid_disk(i)%mse(),ball(i)%mse(),grid_ball(i)%mse(),psurf(i)%mse()]
+          ierr(1,i)  = curve(i)%fit(s);     fp(1,i)  = curve(i)%mse()
+          ierr(2,i)  = pcurve(i)%fit(s);    fp(2,i)  = pcurve(i)%mse()
+          ierr(3,i)  = surf(i)%fit(s);      fp(3,i)  = surf(i)%mse()
+          ierr(4,i)  = grid(i)%fit(s);      fp(4,i)  = grid(i)%mse()
+          ierr(5,i)  = nd(i)%fit(s);        fp(5,i)  = nd(i)%mse()
+          ierr(6,i)  = disk(i)%fit(s);      fp(6,i)  = disk(i)%mse()
+          ierr(7,i)  = grid_disk(i)%fit(s); fp(7,i)  = grid_disk(i)%mse()
+          ierr(8,i)  = ball(i)%fit(s);      fp(8,i)  = ball(i)%mse()
+          ierr(9,i)  = grid_ball(i)%fit(s); fp(9,i)  = grid_ball(i)%mse()
+          ierr(10,i) = psurf(i)%fit(s);     fp(10,i) = psurf(i)%mse()
 
        end do
 
@@ -4678,8 +4691,10 @@ module fitpack_curve_tests
 
           do step=1,2
 
-             ierr(:,i) = [surf(i)%fit(s(step),keep_knots=step>1),grid(i)%fit(s(step),keep_knots=step>1), &
-                          nd(i)%fit(s(step)),psurf(i)%fit(s(step),keep_knots=step>1)]
+             ierr(1,i) = surf(i)%fit(s(step),keep_knots=step>1)
+             ierr(2,i) = grid(i)%fit(s(step),keep_knots=step>1)
+             ierr(3,i) = nd(i)%fit(s(step))
+             ierr(4,i) = psurf(i)%fit(s(step),keep_knots=step>1)
 
              ! Evaluate on more points than the data have, in one way per object; none for object 0
              select case (i)
