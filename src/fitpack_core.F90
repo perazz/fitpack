@@ -8915,6 +8915,7 @@ module fitpack_core
       sq0 = merge((r0-dr(1))**2,zero,id0==0)
       sq1 = merge((r1-dr(4))**2,zero,id1==0)
       sq  = sq+sq0+sq1      
+      fp  = fp+sq0+sq1
       
       ! in case all derivative values dr(i) are given (step<=0) or in case
       ! we have spline interpolation, we accept this spline as a solution.
@@ -9031,7 +9032,7 @@ module fitpack_core
                   wrk(lb1),wrk(lc0),wrk(lc1),wrk(lcs),nru,nrv)
       if(id0==0) sq0 = (r0-dr(1))**2
       if(id1==0) sq1 = (r1-dr(4))**2
-      sq = sq+sq0+sq1
+      fp = fp+sq0+sq1
       return
       end subroutine fpopsp
 

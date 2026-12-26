@@ -83,6 +83,7 @@ module fitpack_curve_tests
     public :: test_continued_pole_fit
     public :: test_least_squares_pole_flags
     public :: test_grid_class_pole_values
+    public :: test_pole_residuals
     public :: test_end_conditions
     public :: test_end_conditions_polynomial
     public :: test_end_conditions_operations
@@ -4303,6 +4304,82 @@ module fitpack_curve_tests
           end function passed
 
     end function test_grid_class_pole_values
+
+    ! The misfit of a gridded fit with data values at the origin or at the poles includes theirs, as in
+    ! the sum that the smoothing factor bounds
+    logical function test_pole_residuals() result(success)
+
+       integer, parameter       :: mu = 11, mv = 14, nest = 30, lwrk = 5000, kwrk = 200
+       real(FP_REAL), parameter :: s(4) = [1.0e3_FP_REAL,2.0_FP_REAL,0.2_FP_REAL,0.05_FP_REAL]
+
+       real(FP_REAL)    :: u(mu),v(mv),z(mv,mu),pole(2),fp
+       real(FP_REAL)    :: tu(nest),tv(nest),c(nest*nest),wrk(lwrk)
+       integer(FP_SIZE) :: nu,nv,iwrk(kwrk),iopt(3)
+       integer(FP_FLAG) :: ierr
+       integer          :: i,j,order,step,north,south
+
+       success = .false.
+
+       u = [(pi*i/(mu+1),i=1,mu)]
+       v = [(-pi+(j-1)*pi2/mv,j=1,mv)]
+
+       ! The values at the poles are far from the data around them
+       pole = [3.2_FP_REAL,-1.7_FP_REAL]
+       z    = reshape([((0.75_FP_REAL+2.25_FP_REAL*cos(u(i))+0.2_FP_REAL*sin(u(i))**2*cos(v(j)) &
+                         +0.02_FP_REAL*sin(real(37*i*j,FP_REAL)),j=1,mv),i=1,mu)],[mv,mu])
+
+       do order=0,1
+
+          ! Smoothing fits, then a least-squares fit on the knots of the last one
+          do step=1,size(s)+1
+
+             iopt = [merge(0,-1,step<=size(s)),order,0]
+             call pogrid(iopt,[0,0],mu,u/pi,mv,v,[z],pole(1),one,s(min(step,size(s))),nest,nest, &
+                         nu,tu,nv,tv,c,fp,wrk,lwrk,iwrk,kwrk,ierr)
+             if (.not.passed('pogrid',one/pi,[.true.,.false.])) return
+
+          end do
+
+          do north=-1,0
+             do south=-1,0
+                do step=1,size(s)+1
+
+                   iopt = [merge(0,-1,step<=size(s)),order,order]
+                   call spgrid(iopt,[north,0,south,0],mu,u,mv,v,[z],pole(1),pole(2),s(min(step,size(s))),nest,nest, &
+                               nu,tu,nv,tv,c,fp,wrk,lwrk,iwrk,kwrk,ierr)
+                   if (.not.passed('spgrid',one,[north,south]==0)) return
+
+                end do
+             end do
+          end do
+
+       end do
+
+       success = .true.
+
+       contains
+
+          ! The returned misfit is the sum over the grid and over the poles with a data value, and it
+          ! meets the smoothing factor
+          logical function passed(what,scale,at_pole)
+             character(*), intent(in) :: what
+             real(FP_REAL), intent(in) :: scale
+             logical, intent(in) :: at_pole(2)
+             real(FP_REAL)    :: fit(mv,mu),ends(1,2),sq,wk(8*(mu+mv))
+             integer(FP_SIZE) :: iw(mu+mv)
+             integer(FP_FLAG) :: ier(2)
+
+             call bispev(tu,nu,tv,nv,c,3,3,u*scale,mu,v,mv,fit,wk,size(wk),iw,size(iw),ier(1))
+             call bispev(tu,nu,tv,nv,c,3,3,[zero,pi*scale],2,v,1,ends,wk,size(wk),iw,size(iw),ier(2))
+             sq = sum((fit-z)**2)+sum((ends(1,:)-pole)**2,mask=at_pole)
+
+             passed = FITPACK_SUCCESS(ierr) .and. all(FITPACK_SUCCESS(ier)) .and. abs(fp-sq)<=1.0e-9_FP_REAL*(one+sq)
+             if (step<=size(s)) passed = passed .and. fp<=1.001_FP_REAL*s(step)
+             if (.not.passed) print *, '[test_pole_residuals] ',what,' iopt=',iopt,' values at the poles=',at_pole, &
+                                       ' s=',s(min(step,size(s))),' ierr=',ierr,ier,' fp=',fp,' sum=',sq
+          end function passed
+
+    end function test_pole_residuals
 
     ! Cubic knots on [0,3] for the splev/splder tests. The short vector has 7 intervals, so every
     ! knot search takes the linear path; the long one (step 0.1, a double knot at 1 and a triple

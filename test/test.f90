@@ -96,6 +96,7 @@ program test
         call add_test(test_continued_pole_fit())
         call add_test(test_least_squares_pole_flags())
         call add_test(test_grid_class_pole_values())
+        call add_test(test_pole_residuals())
         call add_test(test_end_conditions())
         call add_test(test_end_conditions_polynomial())
         call add_test(test_end_conditions_operations())
