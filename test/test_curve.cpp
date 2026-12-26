@@ -809,6 +809,13 @@ FP_BOOL test_cpp_new_fit()
         l.new_points(t,v,nb,na,z);
         if (!FITPACK_SUCCESS_c(l.fit(&s)))                    FAIL("grid sphere new_points")
         if (l.eval(t[i],v[j]) != k.eval(t[i],v[j]))           FAIL("grid sphere new_points value")
+
+        // One column less than the first axis has points
+        if (g.new_fit(x,y,nb,na-1,z) != FITPACK_INPUT_ERROR)              FAIL("grid surface shape")
+        if (p.new_fit(u,v,one,nb,na-1,z) != FITPACK_INPUT_ERROR)          FAIL("grid polar shape")
+        if (k.new_fit(t,v,nb,na-1,z) != FITPACK_INPUT_ERROR)              FAIL("grid sphere shape")
+        l.new_points(t,v,nb,na-1,z);
+        if (l.fit() != FITPACK_INPUT_ERROR)                               FAIL("grid sphere shape, new_points")
     }
 
     // The convex curve is always cubic, and new_fit is new_points and fit

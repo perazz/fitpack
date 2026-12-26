@@ -65,6 +65,7 @@ module fitpack_curve_tests
     public :: test_grow_workspace
     public :: test_surface_knot_space
     public :: test_fine_grid_evaluation
+    public :: test_grid_shape_mismatch
     public :: test_least_squares_one_pass
     public :: test_polar_comm_boundary
     public :: test_fourier_precision
@@ -3360,6 +3361,75 @@ module fitpack_curve_tests
           end function passed
 
     end function test_fine_grid_evaluation
+
+    ! Data that do not match the second axis of a grid leave the object empty, and an empty object has
+    ! no fit
+    logical function test_grid_shape_mismatch() result(success)
+
+       integer, parameter :: nu = 9, nv = 12
+
+       type(fitpack_grid_surface) :: grid
+       type(fitpack_grid_polar)   :: polar
+       type(fitpack_grid_sphere)  :: sphere
+
+       real(FP_REAL)    :: u(nu),v(nv),t(nu),z(nv,nu+1)
+       integer          :: i,j,columns
+       integer(FP_FLAG) :: ierr(4)
+
+       success = .false.
+
+       u = [(real(i,FP_REAL)/nu,i=1,nu)]
+       v = [(-pi+(j-1)*pi2/nv,j=1,nv)]
+       t = pi*nu/(nu+one)*u
+       z = reshape([((one+(real(i,FP_REAL)/nu)**2*cos(2*v(j)),j=1,nv),i=1,nu+1)],[nv,nu+1])
+
+       ! No data yet
+       ierr(1:3) = [int(grid%fit(),FP_FLAG),int(polar%fit(),FP_FLAG),int(sphere%fit(),FP_FLAG)]
+       if (any(ierr(1:3)/=FITPACK_INPUT_ERROR)) then
+          print *, '[test_grid_shape_mismatch] no data: ierr=',ierr(1:3)
+          return
+       end if
+
+       ! One column less, the right shape, one column more
+       do columns = nu-1, nu+1
+
+          ierr(1) = grid%new_fit(u,v,z(:,:columns))
+          ierr(2) = grid%fit(one)
+          ierr(3) = grid%least_squares()
+          ierr(4) = grid%interpolate()
+          if (.not.passed('grid surface',allocated(grid%z))) return
+
+          ierr(1) = polar%new_fit(u,v,one,z(:,:columns))
+          ierr(2) = polar%fit(one)
+          ierr(3) = polar%least_squares()
+          ierr(4) = polar%interpolate()
+          if (.not.passed('grid polar',allocated(polar%z))) return
+
+          ierr(1) = sphere%new_fit(t,v,z(:,:columns))
+          ierr(2) = sphere%fit(one)
+          ierr(3) = sphere%least_squares()
+          ierr(4) = sphere%interpolate()
+          if (.not.passed('grid sphere',allocated(sphere%z))) return
+
+       end do
+
+       success = .true.
+
+       contains
+
+          logical function passed(what,has_data)
+             character(*), intent(in) :: what
+             logical, intent(in) :: has_data
+             if (columns==nu) then
+                passed = has_data .and. all(FITPACK_SUCCESS(ierr))
+             else
+                passed = .not.has_data .and. all(ierr==FITPACK_INPUT_ERROR)
+             end if
+             if (.not.passed) print *, '[test_grid_shape_mismatch] ',what,', ',columns,' columns for ',nu, &
+                                       ' points: ierr=',ierr,' data=',has_data
+          end function passed
+
+    end function test_grid_shape_mismatch
 
     ! A least-squares fit on the present knots does not depend on the smoothing parameter
     logical function test_least_squares_one_pass() result(success)

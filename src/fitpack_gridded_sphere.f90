@@ -180,6 +180,9 @@ module fitpack_gridded_sphere
         real(FP_REAL) :: smooth_now(3)
         logical :: do_guard
 
+        ierr = FITPACK_INPUT_ERROR
+        if (.not.allocated(this%z)) return
+
         call get_smoothing(this%smoothing,smoothing,nit,smooth_now)
 
         !> Ensure we start with new knots (unless caller wants to keep them)
@@ -246,6 +249,8 @@ module fitpack_gridded_sphere
 
     !> @brief Load new gridded spherical data and allocate working storage.
     !!
+    !! With `size(z,2)/=size(u)` the object stays empty, and the fit returns `FITPACK_INPUT_ERROR`.
+    !!
     !! @param[in] u  Colatitude grid \f$ u_i \in [0, \pi] \f$.
     !! @param[in] v  Longitude grid \f$ v_j \f$ (\f$ 2\pi \f$-periodic).
     !! @param[in] z  Function values \f$ z(j, i) \f$, dimensioned `(size(v), size(u))`.
@@ -260,6 +265,7 @@ module fitpack_gridded_sphere
         associate(nest=>this%nest,nmax=>this%nmax)
 
         call this%destroy()
+        if (size(z,2)/=size(u)) return
 
         m = [size(u),size(v)] ! /= shape(z), == shape(transpose(z))
 

@@ -175,6 +175,9 @@ module fitpack_gridded_polar
         real(FP_REAL) :: smooth_now(3)
         logical :: do_guard
 
+        ierr = FITPACK_INPUT_ERROR
+        if (.not.allocated(this%z)) return
+
         call get_smoothing(this%smoothing,smoothing,nit,smooth_now)
 
         !> Ensure we start with new knots (unless caller wants to keep them)
@@ -241,6 +244,8 @@ module fitpack_gridded_polar
 
     !> @brief Load new gridded polar data and allocate workspace.
     !!
+    !! With `size(z,2)/=size(u)` the object stays empty, and the fit returns `FITPACK_INPUT_ERROR`.
+    !!
     !! @param[in,out] this  The grid polar surface (destroyed and reinitialized).
     !! @param[in]     u     Radial grid values \f$ u_i \in [0, 1] \f$.
     !! @param[in]     v     Angular grid values \f$ v_j \in [-\pi, \pi] \f$.
@@ -261,6 +266,7 @@ module fitpack_gridded_polar
         associate(nest=>this%nest,nmax=>this%nmax)
 
         call this%destroy()
+        if (size(z,2)/=size(u)) return
 
         m = [size(u),size(v)] ! /= shape(z), == shape(transpose(z))
 
