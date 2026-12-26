@@ -64,6 +64,7 @@ module fitpack_curve_tests
     public :: test_surface_knot_space
     public :: test_fine_grid_evaluation
     public :: test_least_squares_one_pass
+    public :: test_polar_comm_boundary
 
 
     contains
@@ -3377,6 +3378,61 @@ module fitpack_curve_tests
           end function unit_disk
 
     end function test_least_squares_one_pass
+
+    ! The boundary function of a polar surface does not travel in a communication buffer
+    logical function test_polar_comm_boundary() result(success)
+
+        integer, parameter :: m = 200
+        type(fitpack_polar) :: sent,received
+        real(FP_REAL), allocatable :: buffer(:)
+        real(FP_REAL) :: x(m),y(m),z(m),u,v,value
+        integer(FP_FLAG) :: ierr
+        integer :: i
+
+        ! Points on a spiral cover the unit disk
+        do i=1,m
+            u = sqrt((i-half)/m)
+            v = 2.4_FP_REAL*i
+            x(i) = u*cos(v)
+            y(i) = u*sin(v)
+        end do
+        z = x**2+y
+
+        success = FITPACK_SUCCESS(sent%new_fit(x,y,z,unit_circle,smoothing=0.1_FP_REAL))
+        if (.not.success) then
+            print *, '[test_polar_comm_boundary] first fit failed'
+            return
+        end if
+
+        allocate(buffer(sent%comm_size()))
+        call sent%comm_pack(buffer)
+        call received%comm_expand(buffer)
+
+        ! Without a boundary: an error, and no value
+        value = received%eval(half,fourth,ierr)
+        success = ierr==FITPACK_INPUT_ERROR .and. value/=value
+        ierr = received%fit(smoothing=0.05_FP_REAL)
+        success = success .and. ierr==FITPACK_INPUT_ERROR
+        if (.not.success) then
+            print *, '[test_polar_comm_boundary] no error without a boundary function, ierr=',ierr
+            return
+        end if
+
+        ! With the boundary, the received surface is the one sent
+        received%rad => unit_circle
+        success = equal(received%eval(half,fourth,ierr),sent%eval(half,fourth))
+        ierr    = received%fit(smoothing=0.05_FP_REAL)
+        success = success .and. ierr==sent%fit(smoothing=0.05_FP_REAL) .and. equal(received%fp,sent%fp)
+        if (.not.success) print *, '[test_polar_comm_boundary] received surface differs, ierr=',ierr
+
+        contains
+
+           pure real(FP_REAL) function unit_circle(theta)
+              real(FP_REAL), intent(in) :: theta
+              unit_circle = one
+           end function unit_circle
+
+    end function test_polar_comm_boundary
 
     ! Cubic knots on [0,3] for the splev/splder tests. The short vector has 7 intervals, so every
     ! knot search takes the linear path; the long one (step 0.1, a double knot at 1 and a triple
