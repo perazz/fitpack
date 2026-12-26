@@ -163,7 +163,7 @@ quadrature error).
 
 ### Zero Finding
 
-Find all zeros (roots) of a cubic spline within the data range:
+Find all zeros (roots) of the spline within the data range:
 
 ```fortran
 real(FP_REAL), allocatable :: roots(:)
@@ -173,8 +173,16 @@ print '(a,i0)', 'Number of zeros: ', size(roots)
 ```
 
 The `curve\%zeros(ierr)` function returns an allocatable array containing
-every root of \f$ s(x) = 0 \f$. This operation requires a cubic spline
-(\f$ k = 3 \f$).
+every root of \f$ s(x) = 0 \f$, in increasing order, for a spline of each
+degree \f$ k = 1, \ldots, 5 \f$.
+
+Two kinds of zeros depend on the degree: a zero that is exactly at a knot or at
+an end of the range, and a zero where the spline touches the axis and does not
+cross it. For \f$ k = 1, 2, 4, 5 \f$ each of them is returned once. For
+\f$ k = 3 \f$ the zeros come from the formula for the roots of a cubic
+polynomial, one knot interval at a time. Because of the rounding, such a zero can
+be missing, or be returned as two values that are almost equal. The core routine
+`sprootk` also takes \f$ k = 3 \f$ and returns each of them once.
 
 ### Interpolation
 
@@ -272,7 +280,7 @@ A good fit typically shows a "knee" where adding more knots (decreasing
 | `curve\%eval(x, ierr)` | Evaluate \f$ s(x) \f$ at a scalar or array of points |
 | `curve\%dfdx(x, order, ierr)` | Evaluate derivative of order 1, 2, or 3 |
 | `curve\%integral(from, to)` | Definite integral \f$ \int_a^b s(x) \, dx \f$ |
-| `curve\%zeros(ierr)` | All zeros of \f$ s(x) \f$ (cubic splines only) |
+| `curve\%zeros(ierr)` | All zeros of \f$ s(x) \f$ |
 | `curve\%interpolate()` | Exact interpolation (\f$ S = 0 \f$) |
 | `curve\%interpolate_ends(left, right, left_value, right_value)` | Cubic interpolation with a condition at each end |
 | `curve\%interpolate_taut(gamma)` | Taut cubic interpolation, with less overshoot near steep changes |
