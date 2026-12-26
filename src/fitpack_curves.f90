@@ -22,7 +22,7 @@
 !! Provides fitpack_curve for fitting and evaluating a spline \f$ y = s(x) \f$ to data,
 !! and fitpack_periodic_curve for periodic splines. Wraps curfit / percur for fitting,
 !! splev for evaluation, splder / spalde for derivatives, splint for integration,
-!! sproot for zero-finding, and fourco for Fourier coefficients.
+!! sproot and sprootk for zero-finding, and fourco for Fourier coefficients.
 !!
 !! @see Dierckx, Ch. 4–5 (smoothing curves), Ch. 6 §6.1–6.2 (periodic curves)
 module fitpack_curves
@@ -109,7 +109,7 @@ module fitpack_curves
            !> Fourier coefficients
            procedure :: fourier_coefficients
 
-           !> Find the zeros of a spline s(x), only if it is cubic
+           !> Find the zeros of a spline s(x)
            procedure :: zeros
 
            !> Evaluate derivative at given coordinates
@@ -786,13 +786,13 @@ module fitpack_curves
     !!     A_i = \int_{t_4}^{t_{n-3}} s(x) \sin(\alpha_i x) \, dx, \quad
     !!     B_i = \int_{t_4}^{t_{n-3}} s(x) \cos(\alpha_i x) \, dx
     !! \f]
-    !! Requires at least 10 knots.
+    !! Requires a cubic spline (\f$ k = 3 \f$) with at least 10 knots.
     !!
-    !! @param[in,out] this   The fitted curve (must have \f$ \geq 10 \f$ knots).
+    !! @param[in,out] this   The fitted curve (must be cubic, with \f$ \geq 10 \f$ knots).
     !! @param[in]     alpha  Array of frequency values \f$ \alpha_i \f$.
-    !! @param[out]    A      Sine coefficients, same size as `alpha`.
-    !! @param[out]    B      Cosine coefficients, same size as `alpha`.
-    !! @param[out]    ierr   Optional error flag.
+    !! @param[out]    A      Sine coefficients, same size as `alpha`. NaN after an error.
+    !! @param[out]    B      Cosine coefficients, same size as `alpha`. NaN after an error.
+    !! @param[out]    ierr   Optional error flag: `FITPACK_INPUT_ERROR` for another degree.
     !!
     !! @see fourco
     subroutine fourier_coefficients(this,alpha,A,B,ierr)
@@ -809,9 +809,9 @@ module fitpack_curves
         end if
         if (.not.allocated(this%wrk_fou)) allocate(this%wrk_fou(this%knots,2),source=zero)
 
-        ! There is no spline before the first fit
-        ier = FITPACK_INSUFFICIENT_KNOTS
-        if (this%knots>0) &
+        ! There is no spline before the first fit; fourco takes cubic splines only
+        ier = merge(FITPACK_INPUT_ERROR,FITPACK_INSUFFICIENT_KNOTS,this%knots>0)
+        if (this%knots>0 .and. this%order==DEGREE_3) &
         call fourco(this%t,this%knots,  & ! Spline knots)
                     this%c,             & ! spline coefficients
                     alpha,size(alpha),  & ! Parameters alpha(i)
@@ -829,16 +829,23 @@ module fitpack_curves
 
     end subroutine fourier_coefficients
 
-    !> @brief Find all real zeros of a cubic spline \f$ s(x) = 0 \f$.
+    !> @brief Find all real zeros of the spline, \f$ s(x) = 0 \f$.
     !!
-    !! Only valid for cubic splines (\f$ k = 3 \f$). Iteratively grows storage until all
-    !! zeros are found.
+    !! The zeros are in increasing order. Iteratively grows storage until all zeros are found.
     !!
-    !! @param[in]  this  The fitted cubic curve.
+    !! Some zeros depend on the degree:
+    !!   - degree 1, 2, 4, 5 (`sprootk`): a zero at a knot or at an end of the range, and a double
+    !!     zero, are returned once. An interval where \f$ s(x) = 0 \f$ gives its two ends, but not
+    !!     an end of the range.
+    !!   - degree 3 (`sproot`): because of the rounding, a zero that is exactly at a knot or at an end
+    !!     of the range, or a double zero, can be missing, or be returned as two values that are almost
+    !!     equal. An interval where \f$ s(x) = 0 \f$ can give only one of its ends, or none.
+    !!
+    !! @param[in]  this  The fitted curve.
     !! @param[out] ierr  Optional error flag.
     !! @return Allocatable array of zero locations (empty if none found).
     !!
-    !! @see sproot
+    !! @see sproot, sprootk
     function zeros(this,ierr)
         class(fitpack_curve), intent(in) :: this
         real(FP_REAL), allocatable :: zeros(:)
@@ -864,11 +871,19 @@ module fitpack_curves
             deallocate(tmp_zeros,stat=i)
             allocate(tmp_zeros(mest))
 
-            call sproot(this%t,this%knots,   & ! Spline knots
-                        this%c,              & ! the spline coefficients
-                        tmp_zeros,mest,      & ! Temporary storage
-                        m,                   & ! Actual number of zeros
-                        ier)
+            if (this%order==DEGREE_3) then
+               call sproot(this%t,this%knots,   & ! Spline knots
+                           this%c,              & ! the spline coefficients
+                           tmp_zeros,mest,      & ! Temporary storage
+                           m,                   & ! Actual number of zeros
+                           ier)
+            else
+               call sprootk(this%t,this%knots,  & ! Spline knots
+                            this%c,this%order,  & ! the spline coefficients and degree
+                            tmp_zeros,mest,     & ! Temporary storage
+                            m,                  & ! Actual number of zeros
+                            ier)
+            end if
 
         end do storage_attempts
 

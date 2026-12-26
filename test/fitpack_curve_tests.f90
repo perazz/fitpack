@@ -26,8 +26,8 @@ module fitpack_curve_tests
     use fitpack_core_c, only: splint_c,fourco_c,sproot_c,surfit_c,regrid_c,polar_c,pogrid_c, &
                               sphere_c,spgrid_c,parsur_c,bispeu_c,bispev_c,parder_c
     use iso_c_binding, only: c_int8_t,c_funloc,c_associated
-    use ieee_arithmetic, only: ieee_is_nan
-    use iso_fortran_env, only: output_unit
+    use ieee_arithmetic, only: ieee_is_nan,ieee_value,ieee_quiet_nan,ieee_positive_inf
+    use iso_fortran_env, only: output_unit,int64
 
 
     implicit none
@@ -35,6 +35,10 @@ module fitpack_curve_tests
 
     public :: test_sine_fit
     public :: test_zeros
+    public :: test_zeros_and_fourier_degrees
+    public :: test_zeros_every_degree
+    public :: test_sprootk_special_zeros
+    public :: test_sprootk_random_splines
     public :: test_periodic_fit
     public :: test_periodic_degrees
     public :: test_parametric_fit
@@ -569,6 +573,314 @@ module fitpack_curve_tests
                  .and. all(abs(x0(1:3)-[zero,one,two])<sqrt(epsilon(zero)))
 
     end function test_zeros
+
+    !> Zeros and Fourier integrals for each degree: only a cubic spline has the integrals, the others give an error
+    logical function test_zeros_and_fourier_degrees() result(success)
+
+        integer, parameter :: N = 41
+
+        type(fitpack_curve)          :: curve
+        type(fitpack_periodic_curve) :: periodic
+        real(FP_REAL)    :: x(N)
+        integer(FP_SIZE) :: degree
+
+        success = .true.
+
+        x = linspace(zero,one,N)
+
+        do degree=1,5
+           call check(curve,sin(7*x+0.3_FP_REAL),2,'curve')
+           call check(periodic,sin(pi2*x+0.3_FP_REAL),2,'periodic curve')
+        end do
+
+        contains
+
+            subroutine check(spline,y,nzeros,name)
+                class(fitpack_curve), intent(inout) :: spline
+                real(FP_REAL), intent(in) :: y(N)
+                integer, intent(in) :: nzeros
+                character(*), intent(in) :: name
+
+                integer(FP_FLAG) :: ierr(3)
+                real(FP_REAL)    :: sine(2),cosine(2)
+                real(FP_REAL), allocatable :: roots(:)
+                logical :: ok
+
+                call spline%new_points(x,y)
+                ierr(1) = spline%fit(smoothing=1.0e-3_FP_REAL,order=degree)
+                roots   = spline%zeros(ierr(2))
+                call spline%fourier_coefficients([zero,one],sine,cosine,ierr(3))
+
+                ok = all(FITPACK_SUCCESS(ierr(1:2))) .and. spline%order==degree .and. size(roots)==nzeros
+                ok = ok .and. all(abs(spline%eval(roots))<1.0e-14_FP_REAL)
+                if (degree==3) then
+                    ok = ok .and. FITPACK_SUCCESS(ierr(3))
+                    ok = ok .and. abs(cosine(1)-spline%integral(zero,one))<1.0e-14_FP_REAL
+                else
+                    ok = ok .and. ierr(3)==FITPACK_INPUT_ERROR .and. all(ieee_is_nan([sine,cosine]))
+                end if
+
+                if (ok) return
+                print *, '[test_zeros_and_fourier_degrees] ',name,', degree ',degree,': ierr=',ierr, &
+                         ' zeros=',roots,' sine=',sine,' cosine=',cosine
+                success = .false.
+
+            end subroutine check
+
+    end function test_zeros_and_fourier_degrees
+
+    !> A spline of each degree interpolates a polynomial of that degree with known zeros
+    logical function test_zeros_every_degree() result(success)
+
+        integer, parameter :: N = 21
+        real(FP_REAL), parameter :: ROOTS(5) = [0.52_FP_REAL,0.13_FP_REAL,0.91_FP_REAL,0.34_FP_REAL,0.77_FP_REAL]
+
+        type(fitpack_curve) :: curve
+        real(FP_REAL)       :: x(N),y(N)
+        real(FP_REAL), allocatable :: x0(:)
+        integer(FP_FLAG)    :: ierr(2)
+        integer(FP_SIZE)    :: degree,i
+        logical             :: ok
+
+        success = .true.
+
+        x = linspace(zero,one,N)
+
+        do degree=1,5
+
+            y = one
+            do i=1,degree
+                y = y*(x-ROOTS(i))
+            end do
+
+            ierr(1) = curve%new_fit(x,y,smoothing=zero,order=degree)
+            x0      = curve%zeros(ierr(2))
+
+            ok = all(FITPACK_SUCCESS(ierr)) .and. curve%order==degree .and. size(x0)==degree
+            if (ok) ok = all(x0(1:degree-1)<x0(2:degree))
+            do i=1,degree
+                if (ok) ok = minval(abs(x0-ROOTS(i)))<1.0e-12_FP_REAL
+            end do
+
+            if (ok) cycle
+            print *, '[test_zeros_every_degree] degree ',degree,': ierr=',ierr,' zeros=',x0
+            success = .false.
+
+        end do
+
+    end function test_zeros_every_degree
+
+    !> sprootk on the knots 0,1,2,3,4: zeros at a knot and at the ends, multiple zeros, intervals of zeros,
+    !> no zero, too many zeros, invalid input
+    logical function test_sprootk_special_zeros() result(success)
+
+        integer(FP_SIZE), parameter :: MAXN = 18
+        real(FP_REAL),    parameter :: none(0) = zero
+
+        integer(FP_SIZE) :: i,j,k,n,nk1
+        real(FP_REAL)    :: t(MAXN),c(MAXN),a,eps
+
+        success = .true.
+        eps     = epsilon(one)
+
+        degrees: do k=1,5
+
+            nk1 = k+4
+            n   = nk1+k+1
+            c   = zero
+            t(1:k+1)     = zero
+            t(k+2:k+4)   = [one,two,three]
+            t(nk1+1:MAXN) = four
+
+            ! zeros at the two ends and at the middle knot
+            c(2:k+3) = [(real(sign(1,k+5-2*i),FP_REAL),i=2,k+3)]
+            if (mod(k,2)==1) c((k+5)/2) = zero
+            call check('knot and both ends',[zero,two,four],10*eps)
+            call check('no space for the last zero',[zero,two],10*eps,flag=FITPACK_INSUFFICIENT_STORAGE)
+
+            ! (x-a)**k
+            c(1:nk1) = [(product(t(i+1:i+k)-1.3_FP_REAL),i=1,nk1)]
+            call check('multiplicity k',[1.3_FP_REAL],three*(16*k*eps)**(one/k))
+
+            ! rounding errors in the coefficients: a zero at a knot, and a double zero (x-a)**2 at many
+            ! points, with the knots and the two ends
+            if (k>1) then
+                do j=0,40
+                    a = 0.1_FP_REAL*j
+                    c(1:nk1) = [(quadratic(t(i+1:i+k)-two,t(i+1:i+k)+a+one),i=1,nk1)]
+                    call check('zero at a knot',[two],100*eps)
+                    c(1:nk1) = [(quadratic(t(i+1:i+k)-a,t(i+1:i+k)-a),i=1,nk1)]
+                    call check('double zero',[a],1.0e-6_FP_REAL)
+                end do
+            else
+                c(1:nk1) = [one,one,zero,one,one]
+                call check('double zero at a knot',[two],10*eps)
+            end if
+
+            ! the spline is zero on a knot interval (k+1 coefficients)
+            do i=1,4
+                c(1:nk1)  = one
+                c(i:i+k)  = zero
+                select case (i)
+                   case (1);      call check('zero on the first interval',[one],10*eps)
+                   case (4);      call check('zero on the last interval',[three],10*eps)
+                   case default;  call check('zero on one interval',[(real(j,FP_REAL),j=i-1,i)],10*eps)
+                end select
+            end do
+            c(1:nk1) = zero;              call check('zero everywhere',none,zero)
+
+            ! no zero
+            c(1:nk1) = one;               call check('positive',none,zero)
+            c(1:nk1) = -tiny(one);        call check('negative and small',none,zero)
+
+            ! invalid input
+            c(1:nk1) = one
+            c(2)     = ieee_value(one,ieee_quiet_nan)
+            call check('NaN coefficient',none,zero,flag=FITPACK_INPUT_ERROR)
+            c(2)     = one
+            t(1:k+1) = -huge(one)/1.5_FP_REAL
+            t(nk1+1:MAXN) = huge(one)/1.5_FP_REAL
+            call check('range of the knots overflows',none,zero,flag=FITPACK_INPUT_ERROR)
+            t(1:k+1) = zero
+            t(nk1+1:MAXN) = ieee_value(one,ieee_positive_inf)
+            call check('infinite last knots',none,zero,flag=FITPACK_INPUT_ERROR)
+            t(nk1+1:MAXN) = four
+            t(k+3)   = half
+            call check('decreasing knots',none,zero,flag=FITPACK_INPUT_ERROR)
+            n        = 2*k+1
+            call check('too few knots',none,zero,flag=FITPACK_INSUFFICIENT_KNOTS)
+
+            ! a jump from 1 to -1 at a knot of multiplicity k+1 is not a zero
+            n = 3*(k+1)
+            t(k+2:2*k+2) = two
+            t(2*k+3:n)   = four
+            c(1:k+1)     = one
+            c(k+2:n)     = -one
+            call check('jump',none,zero)
+
+        end do degrees
+
+        ! the degree is not between 1 and 5
+        n = 14
+        t(1:n) = [(real(i,FP_REAL),i=1,n)]
+        c = one
+        k = 0; call check('degree',none,zero,flag=FITPACK_INPUT_ERROR)
+        k = 6; call check('degree',none,zero,flag=FITPACK_INPUT_ERROR)
+
+        contains
+
+            !> A B-spline coefficient of the polynomial (x-a)*(x-b), from its k knots minus a and minus b
+            pure real(FP_REAL) function quadratic(ta,tb)
+                real(FP_REAL), intent(in) :: ta(:),tb(:)
+                quadratic = (sum(ta)*sum(tb)-sum(ta*tb))/(size(ta)*(size(ta)-1))
+            end function quadratic
+
+            subroutine check(name,expected,tolerance,flag)
+                character(*),     intent(in) :: name
+                real(FP_REAL),    intent(in) :: expected(:),tolerance
+                integer(FP_FLAG), intent(in), optional :: flag
+
+                real(FP_REAL)    :: z(MAXN)
+                integer(FP_SIZE) :: m,mest
+                integer(FP_FLAG) :: ier,ier0
+                logical :: ok
+
+                ier0 = FITPACK_OK
+                if (present(flag)) ier0 = flag
+
+                mest = merge(size(expected),MAXN,ier0==FITPACK_INSUFFICIENT_STORAGE)
+                call sprootk(t,n,c,k,z,mest,m,ier)
+
+                ok = ier==ier0 .and. m==size(expected)
+                if (ok) ok = all(abs(z(1:m)-expected)<=tolerance)
+                if (ok) return
+
+                print *, '[test_sprootk_special_zeros] degree ',k,', ',name,': ier=',ier,' zeros=',z(1:m)
+                success = .false.
+
+            end subroutine check
+
+    end function test_sprootk_special_zeros
+
+    !> sprootk on splines with random coefficients: the zeros are zeros, the sign of the spline changes at
+    !> each of them and nowhere else, and for degree 3 they are the zeros of sproot
+    logical function test_sprootk_random_splines() result(success)
+
+        integer(FP_SIZE), parameter :: INTERVALS = 8, MAXN = INTERVALS+11, GRID = 801, NSPLINES = 400
+
+        integer(int64)   :: seed
+        integer(FP_SIZE) :: i,trial,k,n,nk1,m,m3
+        integer(FP_FLAG) :: ier,ier3
+        real(FP_REAL)    :: t(MAXN),c(MAXN),z(MAXN),z3(MAXN),x(GRID+MAXN),s(GRID+MAXN),bound
+        logical          :: ok
+
+        success = .true.
+        seed    = 12345_int64
+
+        degrees: do k=1,5
+
+            nk1 = INTERVALS+k
+            n   = nk1+k+1
+
+            splines: do trial=1,NSPLINES
+
+                c = zero
+                do i=1,nk1
+                    seed = mod(16807_int64*seed,2147483647_int64)
+                    c(i) = two*(real(seed,FP_REAL)/2147483647.0_FP_REAL)-one
+                end do
+
+                ! knots 0,1,...,8; in each second spline of degree 2 or more, 3 is a double knot instead of 4
+                t(1:k)     = zero
+                t(k+1:nk1) = [(real(i,FP_REAL),i=0,INTERVALS-1)]
+                t(nk1+1:)  = INTERVALS
+                if (k>1 .and. mod(trial,2)==0) t(k+5) = three
+
+                call sprootk(t,n,c,k,z,MAXN,m,ier)
+
+                ! an error of one unit in the last place of z is included
+                bound = 32*k*epsilon(one)*maxval(abs(c(1:nk1)))
+
+                ok = ier==FITPACK_OK
+                if (ok .and. m>0) then
+                    ok = z(1)>=zero .and. z(m)<=INTERVALS .and. all(z(1:m-1)<z(2:m))
+                    call splev(t,n,c,k,z,s,m,OUTSIDE_EXTRAPOLATE,ier)
+                    ok = ok .and. all(abs(s(1:m))<=bound)
+                end if
+
+                ! a grid, and one point between each two zeros
+                if (ok) then
+                    x(1:GRID) = linspace(zero,real(INTERVALS,FP_REAL),GRID)
+                    i = GRID+max(m-1,0)
+                    x(GRID+1:i) = half*(z(1:i-GRID)+z(2:i-GRID+1))
+                    call splev(t,n,c,k,x,s,i,OUTSIDE_EXTRAPOLATE,ier)
+                    ok = all(abs(s(1:i))<=bound .or. (s(1:i)*c(1)>zero .eqv. zeros_before(x(1:i))==0))
+                end if
+
+                if (ok .and. k==3) then
+                    call sproot(t,n,c,z3,MAXN,m3,ier3)
+                    ok = ier3==FITPACK_OK .and. m3==m
+                    if (ok) ok = all(abs(z(1:m)-z3(1:m))<1.0e-10_FP_REAL)
+                end if
+
+                if (ok) cycle splines
+                print *, '[test_sprootk_random_splines] degree ',k,', spline ',trial,': ier=',ier,' zeros=',z(1:m)
+                success = .false.
+                return
+
+            end do splines
+
+        end do degrees
+
+        contains
+
+            !> The number of zeros before a point, modulo 2
+            elemental integer function zeros_before(point)
+                real(FP_REAL), intent(in) :: point
+                zeros_before = mod(count(z(1:m)<point),2)
+            end function zeros_before
+
+    end function test_sprootk_random_splines
 
     ! Periodic test: fit a cosine function
     logical function test_periodic_fit() result(success)

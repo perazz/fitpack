@@ -55,6 +55,7 @@ module fitpack_core
     public :: splint ! * Integration of a spline function
     public :: fourco ! * Fourier coefficients of a cubic spline
     public :: sproot ! * The roots of a cubic spline
+    public :: sprootk ! The roots of a spline of degree 1 to 5
 
     ! Surface fitting routines
     public :: surfit ! * Surface fitting to scattered data
@@ -18666,6 +18667,227 @@ module fitpack_core
          end subroutine value_and_slope
 
       end subroutine sproot
+
+      !> @brief Find the zeros of a spline \f$ s(x) \f$ of degree 1 to 5 given in B-spline representation.
+      !!
+      !! On a knot interval \f$ [t_l, t_{l+1}] \f$, and on each part of it, \f$ s(x) \f$ is between the smallest
+      !! and the largest of its Bernstein coefficients. A part where all of them have the same sign has no
+      !! zero. The other parts are halved, until all coefficients are zero within the rounding of their
+      !! evaluation: \f$ |b_j| \le 8 k \epsilon \max |c_i| \f$, with the \f$ k+1 \f$ B-spline coefficients
+      !! \f$ c_i \f$ of the knot interval. No sign change of a continuous spline is lost, and each value
+      !! returned is a zero of \f$ s(x) \f$ within this rounding, and that of \f$ x \f$ itself.
+      !!
+      !! Zeros between which \f$ s(x) \f$ stays within this rounding count as one zero:
+      !!   - A zero at a knot is returned once. The two ends of the range are included.
+      !!   - A zero of multiplicity \f$ q \f$ is returned once, with an error of about \f$ \epsilon^{1/q} \f$.
+      !!     The same is true for a point where \f$ s(x) \f$ comes this near to zero and does not reach it.
+      !!   - An interval where \f$ s(x) = 0 \f$ gives its two ends, but not an end of the range. A spline
+      !!     that is zero everywhere has no zeros.
+      !!
+      !! A jump of the sign at a knot of multiplicity \f$ k+1 \f$ is not a zero.
+      !!
+      !! @param[in]  t      Knot positions (length \f$ n \f$). A knot inside the range can be multiple.
+      !! @param[in]  n      Total number of knots. Must satisfy \f$ n \ge 2k+2 \f$.
+      !! @param[in]  c      B-spline coefficients (length \f$ n \f$).
+      !! @param[in]  k      Degree of the spline, \f$ 1 \le k \le 5 \f$.
+      !! @param[out] zeros  Array of zeros found, in increasing order (length `mest`).
+      !! @param[in]  mest   Maximum number of zeros that can be stored.
+      !! @param[out] m      Actual number of zeros found; 0 for invalid input data.
+      !! @param[out] ier    Error flag:
+      !!   - `0`: normal return.
+      !!   - `1`: number of zeros exceeds `mest`; the first `mest` zeros are returned.
+      !!   - `3`: too many parts of a knot interval.
+      !!   - `10`: invalid input data: \f$ k \f$ outside its range, a coefficient that is not finite,
+      !!     knots that decrease, or \f$ t_{k+1} = t_{n-k} \f$, or \f$ t_n - t_1 \f$ not finite (the
+      !!     difference of finite knots can overflow).
+      !!   - `13`: fewer than \f$ 2k+2 \f$ knots.
+      !!
+      !! @see sproot — zeros of a cubic spline
+      pure subroutine sprootk(t,n,c,k,zeros,mest,m,ier)
+
+      !  ..scalar arguments..
+      integer(FP_SIZE), intent(in)  :: n,k,mest
+      integer(FP_SIZE), intent(out) :: m
+      integer(FP_FLAG), intent(out) :: ier
+      !  ..array arguments..
+      real(FP_REAL), intent(in)  :: t(n),c(n)
+      real(FP_REAL), intent(out) :: zeros(mest)
+      !  ..local scalars..
+      !  a part that is halved LEVELS times has the width epsilon, relative to its knot interval: if one
+      !  of its coefficients is zero within the rounding, all are within tol.
+      integer(FP_SIZE), parameter :: LEVELS = digits(one)-1
+      integer(FP_SIZE) :: i,l,nk1,part,top
+      logical(FP_BOOL) :: found,same
+      real(FP_REAL)    :: rounding,tol,cmax,bmax,u,w,x,sx,z,sz,ztol,peak
+      !  ..local arrays..
+      real(FP_REAL) :: b(0:DEGREE_5),left(0:DEGREE_5)
+      !  the parts that are not examined yet, first part on top: coefficients, start and width
+      real(FP_REAL) :: bs(0:DEGREE_5,LEVELS+1),us(LEVELS+1),ws(LEVELS+1)
+      !  ..
+      !  before starting computations a data check is made. if the input data
+      !  are invalid, control is immediately repassed to the calling program.
+      m   = 0
+      ier = FITPACK_INPUT_ERROR
+      if (k<1 .or. k>DEGREE_5) return
+      nk1 = n-k-1
+      if (nk1<=k) then
+         ier = FITPACK_INSUFFICIENT_KNOTS
+         return
+      end if
+      if (.not.all(t(1:n-1)<=t(2:n)) .or. .not.t(k+1)<t(nk1+1)) return
+      if (.not.t(n)-t(1)<=huge(one)) return
+      if (.not.all(abs(c(1:nk1))<=huge(one))) return
+      ier = FITPACK_OK
+
+      !  bounds relative to the largest b-spline coefficient of a knot interval
+      rounding = 6*k*epsilon(one)
+      tol      = 8*k*epsilon(one)
+
+      !  the last zero z is stored when s(x) has left it: only then its best value is known. sz is
+      !  |s(z)|, or -1 if z is the right end of an interval where s(x) is zero; ztol is the tolerance at
+      !  z, and peak is the bound of |s(x)| after z.
+      found = .false.
+      z     = zero
+      sz    = zero
+      ztol  = zero
+      peak  = zero
+
+      !  main loop for the different knot intervals.
+      knot_intervals: do l=k+1,nk1
+
+         !  no interval between two coincident knots
+         if (.not.t(l)<t(l+1)) cycle knot_intervals
+
+         cmax    = maxval(abs(c(l-k:l)))
+         bs(:,1) = bernstein(l,cmax)
+         us(1)   = zero
+         ws(1)   = one
+         top     = 1
+
+         !  in exact arithmetic, at most 2*k parts of the same width are halved: the circle on each has a
+         !  root of the polynomial minus or plus the rounding bound inside.
+         parts: do part=1,8*k*LEVELS
+
+            if (top==0) exit parts
+            b    = bs(:,top)
+            u    = us(top)
+            w    = ws(top)
+            top  = top-1
+            bmax = maxval(abs(b(0:k)))
+
+            if (minval(b(0:k))>rounding .or. maxval(b(0:k))<-rounding) then
+
+               !  no zero in this part
+               peak = max(peak,bmax*cmax)
+
+            elseif (bmax>tol .and. w>epsilon(one)) then
+
+               !  halve this part: b becomes the right half
+               left(0) = b(0)
+               do i=1,k
+                  b(0:k-i) = half*(b(0:k-i)+b(1:k-i+1))
+                  left(i)  = b(0)
+               end do
+               w = half*w
+               bs(:,top+1) = b
+               us(top+1)   = u+w
+               ws(top+1)   = w
+               bs(:,top+2) = left
+               us(top+2)   = u
+               ws(top+2)   = w
+               top = top+2
+
+            else
+
+               !  s(x) is zero in this part. it is still the last zero if s(x) did not leave it.
+               same = found .and. peak<=max(ztol,tol*cmax)
+               if (found .and. .not.same) call store(z,zeros,mest,m,ier)
+
+               if (w<one) then
+                  !  the best point: the zero of the chord, or one of the two ends
+                  if (b(0)*b(k)<zero) then
+                     x  = u+w*(b(0)/(b(0)-b(k)))
+                     sx = zero
+                  else
+                     x  = merge(u,u+w,abs(b(0))<=abs(b(k)))
+                     sx = min(abs(b(0)),abs(b(k)))*cmax
+                  end if
+                  if (.not.same .or. sx<sz) then
+                     z  = merge(t(l)+(t(l+1)-t(l))*x,t(l+1)-(t(l+1)-t(l))*(one-x),x<half)
+                     sz = sx
+                  end if
+               else
+                  !  the whole knot interval: its left end is a zero if s(x) came from other values
+                  if (same .and. .not.sz<zero) call store(t(l),zeros,mest,m,ier)
+                  z  = t(l+1)
+                  sz = -one
+               end if
+
+               found = .true.
+               ztol  = tol*cmax
+               peak  = zero
+
+            end if
+
+         end do parts
+
+         if (top>0) then
+            ier = FITPACK_MAXIT
+            return
+         end if
+
+      end do knot_intervals
+
+      !  the last zero, but not the end of the range if s(x) is zero there over an interval
+      if (found .and. (.not.sz<zero .or. peak>ztol)) call store(z,zeros,mest,m,ier)
+
+      contains
+
+         !  the Bernstein coefficients of s(x)/cmax on the knot interval t(l)<=x<=t(l+1). coefficient j is
+         !  the result of de Boor's recursion with x=t(l+1) in j steps and x=t(l) in the others.
+         pure function bernstein(l,cmax) result(b)
+            integer(FP_SIZE), intent(in) :: l
+            real(FP_REAL), intent(in) :: cmax
+            real(FP_REAL) :: b(0:DEGREE_5)
+
+            integer(FP_SIZE) :: i,j,r
+            real(FP_REAL) :: d(0:DEGREE_5),x,ti,tj
+
+            b = zero
+            if (.not.cmax>zero) return
+
+            coefficients: do j=0,k
+               d(0:k) = c(l-k:l)/cmax
+               do r=1,k
+                  x = merge(t(l+1),t(l),r<=j)
+                  do i=k,r,-1
+                     ti   = t(l-k+i)
+                     tj   = t(l+1-r+i)
+                     d(i) = ((tj-x)*d(i-1)+(x-ti)*d(i))/(tj-ti)
+                  end do
+               end do
+               b(j) = d(k)
+            end do coefficients
+
+         end function bernstein
+
+         pure subroutine store(z,zeros,mest,m,ier)
+            real(FP_REAL), intent(in) :: z
+            integer(FP_SIZE), intent(in) :: mest
+            real(FP_REAL), intent(inout) :: zeros(mest)
+            integer(FP_SIZE), intent(inout) :: m
+            integer(FP_FLAG), intent(inout) :: ier
+
+            if (m<mest) then
+               m = m+1
+               zeros(m) = z
+            else
+               ier = FITPACK_INSUFFICIENT_STORAGE
+            end if
+
+         end subroutine store
+
+      end subroutine sprootk
 
       !> @brief Evaluate a parametric bicubic spline surface on a grid.
       !!

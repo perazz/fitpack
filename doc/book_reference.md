@@ -43,6 +43,7 @@ in the primary reference:
 | `splder` | Ch. 1, &sect;1.3 | Evaluate spline derivatives |
 | `splint` | Ch. 1, &sect;1.4 | Definite integral of spline |
 | `sproot` | Ch. 6, &sect;6.3 (pp. 118&ndash;123) | Zeros of a cubic spline |
+| `sprootk` | &mdash; | Zeros of a spline of degree 1 to 5 |
 | `fourco` | Ch. 7, &sect;7.3 (pp. 153&ndash;165) | Fourier coefficients of spline |
 | `curev` | Ch. 9 | Evaluate parametric spline curve |
 | `cualde` | Ch. 9 | All derivatives of parametric curve |

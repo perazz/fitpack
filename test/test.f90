@@ -46,6 +46,10 @@ program test
         ! Sine function interpolant: test f(x) and df/dx
         call add_test(test_sine_fit())
         call add_test(test_zeros())
+        call add_test(test_zeros_and_fourier_degrees())
+        call add_test(test_zeros_every_degree())
+        call add_test(test_sprootk_special_zeros())
+        call add_test(test_sprootk_random_splines())
         call add_test(test_periodic_fit())
         call add_test(test_periodic_degrees())
         call add_test(test_parametric_fit())
