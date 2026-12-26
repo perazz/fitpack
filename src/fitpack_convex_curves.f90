@@ -267,6 +267,9 @@ module fitpack_convex_curves
 
         logical :: do_keep
 
+        ierr = FITPACK_INPUT_ERROR
+        if (this%m<=0) return
+
         call grow_constraint_storage(this)
 
         ! Set smoothing if provided
@@ -310,6 +313,9 @@ module fitpack_convex_curves
         logical :: do_reset
         integer(FP_SIZE) :: j, n6
         real(FP_REAL) :: e(this%nest)
+
+        ierr = FITPACK_INPUT_ERROR
+        if (this%m<=0) return
 
         ! Optionally recompute knots via concon first
         do_reset = .false.; if (present(reset_knots)) do_reset = reset_knots

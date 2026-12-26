@@ -60,6 +60,7 @@ module fitpack_curve_tests
     public :: test_insert_knot
     public :: test_insert_knot_periodic
     public :: test_insert_many_knots
+    public :: test_cross_section_operations
     public :: test_surface_integral
     public :: test_cross_section
     public :: test_derivative_spline
@@ -2458,6 +2459,134 @@ module fitpack_curve_tests
             end subroutine insert_many
 
     end function test_insert_many_knots
+
+    !> The curve of a surface cross-section has a spline, and no data points: all operations on the spline
+    !> give the values of the surface, also after many knot insertions; a fit is refused and changes nothing
+    logical function test_cross_section_operations() result(success)
+
+        integer, parameter :: N = 12, M = 25, PANELS = 500
+        real(FP_REAL), parameter :: TOL = 1.0e-12_FP_REAL
+
+        type(fitpack_surface)      :: surf
+        type(fitpack_grid_surface) :: gsurf
+        type(fitpack_curve)        :: section
+        real(FP_REAL), dimension(N*N) :: xs,ys
+        real(FP_REAL), dimension(M)   :: xe,fixed
+        real(FP_REAL)    :: xg(N),zg(N,N)
+        integer(FP_FLAG) :: ierr(2)
+
+        success = .true.
+
+        xg = linspace(zero,one,N)
+        call meshgrid(xg,xg,ys,xs)
+        zg = reshape(sin(three*xs+one)*cos(two*ys),[N,N])
+
+        xe    = linspace(zero,one,M)
+        fixed = 0.4_FP_REAL
+
+        ierr(1) = surf%new_fit(xs,ys,reshape(zg,[N*N]),smoothing=1.0e-6_FP_REAL)
+        section = surf%cross_section(fixed(1),along_y=.true.,ierr=ierr(2))
+        call check(logical(all(FITPACK_SUCCESS(ierr))),'surface','fit')
+        call operations('surface',section,surf%eval(fixed,xe),surf%dfdx(fixed,xe,0,1))
+
+        ierr(1) = gsurf%new_fit(xg,xg,zg,smoothing=zero)
+        section = gsurf%cross_section(fixed(1),along_y=.false.,ierr=ierr(2))
+        call check(logical(all(FITPACK_SUCCESS(ierr))),'grid surface','fit')
+        call operations('grid surface',section,gsurf%eval(xe,fixed),gsurf%dfdx(xe,fixed,1,0))
+
+        contains
+
+            subroutine operations(name,curve,value,slope)
+                character(*), intent(in) :: name
+                type(fitpack_curve), intent(inout) :: curve
+                real(FP_REAL), dimension(M), intent(in) :: value,slope
+
+                type(fitpack_curve) :: received
+                real(FP_COMM), allocatable :: buffer(:)
+                integer(FP_SIZE) :: knots,nest
+                integer(FP_FLAG) :: ierr
+                integer          :: i,growths
+
+                knots = curve%knots
+                call check(curve%m==0 .and. knots>=10,name,'section')
+                call spline_values(name,curve,value,slope)
+
+                call check(all([curve%fit(),curve%fit(smoothing=one,order=DEGREE_5), &
+                                curve%interpolate(),curve%interpolate(order=DEGREE_5), &
+                                curve%interpolate_ends(),curve%interpolate_taut(), &
+                                curve%least_squares(),curve%least_squares(reset_knots=.true.)] &
+                               ==FITPACK_INPUT_ERROR),name,'fit without data points')
+                call check(curve%knots==knots .and. curve%order==DEGREE_3,name,'spline after a refused fit')
+                call spline_values(name//', refused fit',curve,value,slope)
+
+                allocate(buffer(curve%comm_size()))
+                call curve%comm_pack(buffer)
+                call received%comm_expand(buffer)
+                call received%insert_knot([0.23_FP_REAL,0.57_FP_REAL],ierr)
+                call check(FITPACK_SUCCESS(ierr) .and. received%knots==knots+2,name,'insertion after expand')
+                call spline_values(name//', expanded',received,value,slope)
+
+                ! Different positions, that are not knots, until the storage has grown twice
+                growths = 0
+                do i=1,1000
+                    nest = curve%nest
+                    call curve%insert_knot(modulo(i*0.618033988749895_FP_REAL,one),ierr)
+                    if (curve%nest>nest) growths = growths+1
+                    if (growths==2 .or. .not.FITPACK_SUCCESS(ierr)) exit
+                end do
+                call check(growths==2 .and. curve%knots==knots+i,name,'insertions')
+                call spline_values(name//', more knots',curve,value,slope)
+
+                call curve%destroy()
+                call check(curve%knots==0 .and. .not.allocated(curve%t),name,'destroy')
+
+            end subroutine operations
+
+            !> All values of the spline; its integrals are compared with those of the Simpson rule
+            subroutine spline_values(name,curve,value,slope)
+                character(*), intent(in) :: name
+                type(fitpack_curve), intent(inout) :: curve
+                real(FP_REAL), dimension(M), intent(in) :: value,slope
+
+                real(FP_REAL), parameter   :: alpha(3) = [zero,one,four]
+                real(FP_REAL), allocatable :: roots(:)
+                real(FP_REAL)    :: x(0:2*PANELS),weighted(0:2*PANELS),sine(3),cosine(3),taylor(4)
+                integer(FP_FLAG) :: ierr
+                integer          :: i
+
+                call check(all(abs(curve%eval(xe)-value)<TOL),name,'values')
+                call check(all(abs(curve%dfdx(xe,1)-slope)<100*TOL),name,'slopes')
+
+                taylor = curve%dfdx_all(xe(2),ierr)
+                call check(all(abs(taylor(1:2)-[value(2),slope(2)])<100*TOL),name,'all derivatives')
+
+                roots = curve%zeros(ierr)
+                call check(FITPACK_SUCCESS(ierr) .and. size(roots)==1,name,'number of zeros')
+                call check(all(abs(curve%eval(roots))<TOL),name,'zeros')
+
+                x = linspace(zero,one,2*PANELS+1)
+                weighted = curve%eval(x)*merge(four,two,mod([(i,i=0,2*PANELS)],2)==1)/(6*PANELS)
+                weighted([0,2*PANELS]) = half*weighted([0,2*PANELS])
+                call check(abs(curve%integral(zero,one)-sum(weighted))<100*TOL,name,'integral')
+
+                call curve%fourier_coefficients(alpha,sine,cosine,ierr)
+                call check(logical(FITPACK_SUCCESS(ierr)),name,'Fourier coefficients')
+                do i=1,3
+                    call check(abs(sine(i)-sum(weighted*sin(alpha(i)*x)))<100*TOL .and. &
+                               abs(cosine(i)-sum(weighted*cos(alpha(i)*x)))<100*TOL,name,'Fourier integrals')
+                end do
+
+            end subroutine spline_values
+
+            subroutine check(ok,name,what)
+                logical, intent(in) :: ok
+                character(*), intent(in) :: name,what
+                if (ok) return
+                print *, '[test_cross_section_operations] ',name,': ',what
+                success = .false.
+            end subroutine check
+
+    end function test_cross_section_operations
 
     !> Test double integration of surface over rectangular domain
     logical function test_surface_integral() result(success)
