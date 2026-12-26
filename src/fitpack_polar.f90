@@ -134,8 +134,9 @@ module fitpack_polar_domains
            if (.not.FITPACK_SUCCESS(ierr)) return
        end if
 
+       ! One pass: the smoothing trajectory of a new fit does not apply
        this%iopt = IOPT_NEW_LEASTSQUARES
-       ierr = this%fit()
+       ierr = this%fit((this%smoothing))
 
     end function surface_fit_least_squares
 

@@ -538,8 +538,9 @@ module fitpack_parametric_curves
             if (.not.FITPACK_SUCCESS(ierr)) return
         end if
 
+        ! One pass: the smoothing trajectory of a new fit does not apply
         this%iopt = IOPT_NEW_LEASTSQUARES
-        ierr = this%fit()
+        ierr = this%fit((this%smoothing))
     end function parcur_fit_least_squares
 
     !> @brief Fit a smoothing parametric spline with automatic knot placement.

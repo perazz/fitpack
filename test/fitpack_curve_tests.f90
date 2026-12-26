@@ -63,6 +63,7 @@ module fitpack_curve_tests
     public :: test_eval_order_independent
     public :: test_surface_knot_space
     public :: test_fine_grid_evaluation
+    public :: test_least_squares_one_pass
 
 
     contains
@@ -3290,6 +3291,92 @@ module fitpack_curve_tests
           end function passed
 
     end function test_fine_grid_evaluation
+
+    ! A least-squares fit on the present knots does not depend on the smoothing parameter
+    logical function test_least_squares_one_pass() result(success)
+
+       integer, parameter :: m = 15, ms = 100
+       real(FP_REAL), parameter :: s = 5.0e+2_FP_REAL
+       real(FP_REAL), parameter :: smooth(2) = [2.0e+3_FP_REAL,one]
+
+       type(fitpack_curve)              :: curve
+       type(fitpack_parametric_curve)   :: pcurve
+       type(fitpack_surface)            :: surf
+       type(fitpack_grid_surface)       :: grid
+       type(fitpack_gridded_spline)     :: nd
+       type(fitpack_polar)              :: disk
+       type(fitpack_grid_polar)         :: grid_disk
+       type(fitpack_sphere)             :: ball
+       type(fitpack_grid_sphere)        :: grid_ball
+       type(fitpack_parametric_surface) :: psurf
+
+       real(FP_REAL)    :: x(m),u(m),v(m),z(m,m),p(m,m,1),r(ms),a(ms),q(ms),fp(2,10)
+       integer(FP_FLAG) :: ierr(2,10)
+       integer          :: i,j
+
+       success = .false.
+
+       x = [(real(i-1,FP_REAL)/(m-1),i=1,m)]
+       z = reshape([((40*sin(6*x(i))*cos(5*x(j)),j=1,m),i=1,m)],[m,m])
+       p(:,:,1) = z
+
+       ! Scattered points of the unit disk; their polar angles also cover the sphere
+       r = [(sqrt((i-half)/ms),i=1,ms)]
+       a = [(modulo(i*2.399963229728653_FP_REAL,pi2),i=1,ms)]
+       q = 40*r**2*sin(3*a)*cos(4*r)
+
+       ierr(1,1) = curve%new_fit(x,z(1,:),smoothing=s)
+       ierr(1,2) = pcurve%new_fit(z(1:2,:),smoothing=s)
+       ierr(1,3) = surf%new_fit([spread(x,1,m)],[spread(x,2,m)],[z],smoothing=s)
+       ierr(1,4) = grid%new_fit(x,x,z,smoothing=s)
+       ierr(1,5) = nd%new_fit(spread(x,2,2),z,smoothing=s)
+       ierr(1,6) = disk%new_fit(r*cos(a),r*sin(a),q,unit_disk,smoothing=s)
+       u         = [(real(i,FP_REAL)/m,i=1,m)]
+       v         = [(-pi+(j-1)*pi2/m,j=1,m)]
+       ierr(1,7) = grid_disk%new_fit(u,v,one,reshape([((40*u(i)**2*cos(2*v(j)),j=1,m),i=1,m)],[m,m]),smoothing=s)
+       ierr(1,8) = ball%new_fit(acos(one-2*r**2),a,q,smoothing=s)
+       u         = [(pi*i/(m+1),i=1,m)]
+       ierr(1,9) = grid_ball%new_fit(u,v,reshape([((40*sin(u(i))**2*cos(2*v(j)),j=1,m),i=1,m)],[m,m]),smoothing=s)
+       ierr(1,10) = psurf%new_fit(x,x,p,smoothing=s)
+
+       if (.not.all(FITPACK_SUCCESS(ierr(1,:)))) then
+          print *, '[test_least_squares_one_pass] fit: ierr=',ierr(1,:)
+          return
+       end if
+
+       do i = 1, 2
+          curve%smoothing     = smooth(i)
+          pcurve%smoothing    = smooth(i)
+          surf%smoothing      = smooth(i)
+          grid%smoothing      = smooth(i)
+          nd%smoothing        = smooth(i)
+          disk%smoothing      = smooth(i)
+          grid_disk%smoothing = smooth(i)
+          ball%smoothing      = smooth(i)
+          grid_ball%smoothing = smooth(i)
+          psurf%smoothing     = smooth(i)
+          ierr(i,:) = [curve%least_squares(),pcurve%least_squares(),surf%least_squares(),grid%least_squares(), &
+                       nd%least_squares(),disk%least_squares(),grid_disk%least_squares(),ball%least_squares(), &
+                       grid_ball%least_squares(),psurf%least_squares()]
+          fp(i,:)   = [curve%mse(),pcurve%mse(),surf%mse(),grid%mse(),nd%mse(),disk%mse(),grid_disk%mse(), &
+                       ball%mse(),grid_ball%mse(),psurf%mse()]
+       end do
+
+       success = all(FITPACK_SUCCESS(ierr)) .and. all(fp(1,:)==fp(2,:))
+       if (.not.success) then
+          print *, '[test_least_squares_one_pass] ierr  =',ierr
+          print *, '[test_least_squares_one_pass] fp(1) =',fp(1,:)
+          print *, '[test_least_squares_one_pass] fp(2) =',fp(2,:)
+       end if
+
+       contains
+
+          pure real(FP_REAL) function unit_disk(v)
+             real(FP_REAL), intent(in) :: v
+             unit_disk = one
+          end function unit_disk
+
+    end function test_least_squares_one_pass
 
     ! Cubic knots on [0,3] for the splev/splder tests. The short vector has 7 intervals, so every
     ! knot search takes the linear path; the long one (step 0.1, a double knot at 1 and a triple
