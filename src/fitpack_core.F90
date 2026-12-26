@@ -18234,12 +18234,13 @@ module fitpack_core
       !! \f$ [t_l, t_{l+1}] \f$. Uses continuity of the spline and its derivative to
       !! propagate endpoint values across intervals, calling fpcuro for each cubic piece.
       !!
-      !! @param[in]  t      Knot positions (length \f$ n \f$). Must satisfy \f$ n \ge 8 \f$.
+      !! @param[in]  t      Knot positions (length \f$ n \f$). Must satisfy \f$ n \ge 8 \f$. A knot inside
+      !!                    the range can be multiple.
       !! @param[in]  n      Total number of knots.
       !! @param[in]  c      B-spline coefficients (length \f$ n \f$).
       !! @param[out] zeros  Array of zeros found (length `mest`).
       !! @param[in]  mest   Maximum number of zeros that can be stored.
-      !! @param[out] m      Actual number of zeros found.
+      !! @param[out] m      Actual number of zeros found; 0 for invalid input data.
       !! @param[out] ier    Error flag:
       !!   - `0`: normal return.
       !!   - `1`: number of zeros exceeds `mest`.
@@ -18260,13 +18261,14 @@ module fitpack_core
       real(FP_REAL), intent(out) :: zeros(mest)
       !  ..local scalars..
       integer(FP_SIZE) :: i,j,l,n4
-      real   (FP_REAL) :: ah,a0,a1,a2,a3,bh,b0,b1,c1,c2,c3,c4,c5,d4,d5,h1,h2,t1,t2,t3,t4,t5
+      real   (FP_REAL) :: ah,a0,a1,a2,a3,bh,b0,b1,h1
       logical(FP_BOOL) :: z0,z1,z2,z3,z4,nz0,nz1,nz2,nz3,nz4
       !  ..local array..
       real(FP_REAL) :: y(3)
       !  ..
       !  before starting computations a data check is made. if the input data
       !  are invalid, control is immediately repassed to the calling program.
+      m   = 0
       n4  = n-4
       if (n<8) then
          ier = FITPACK_INSUFFICIENT_KNOTS
@@ -18280,61 +18282,31 @@ module fitpack_core
         if (t(j)<t(j-1)) return
         j = j-1
       end do
-      if (any(t(4:n4)>=t(5:n4+1))) return
+      if (any(t(4:n4)>t(5:n4+1)) .or. .not.t(4)<t(n4+1)) return
 
       !  the problem considered reduces to finding the zeros of the cubic polynomials pl(x) which define
       !  the cubic spline in each knot interval t(l)<=x<=t(l+1). a zero of pl(x) is also a zero of s(x) on
       !  the condition that it belongs to the knot interval. the cubic polynomial pl(x) is determined by
       !  computing s(t(l)), s'(t(l)),s(t(l+1)) and s'(t(l+1)). in fact we only have to compute s(t(l+1))
       !  and s'(t(l+1)); because of the continuity conditions of splines and their derivatives, the value
-      !  of s(t(l)) and s'(t(l)) is already known from the foregoing knot interval.
+      !  of s(t(l)) and s'(t(l)) is already known from the foregoing knot interval, unless t(l) is a
+      !  multiple knot: s'(x) can jump there.
       ier = FITPACK_OK
 
-      !  evaluate some constants for the first knot interval
-      h1 = t(4)-t(3)
-      h2 = t(5)-t(4)
-      t1 = t(4)-t(2)
-      t2 = t(5)-t(3)
-      t3 = t(6)-t(4)
-      t4 = t(5)-t(2)
-      t5 = t(6)-t(3)
-      !  calculate a0 = s(t(4)) and ah = s'(t(4)).
-      c1 = c(1)
-      c2 = c(2)
-      c3 = c(3)
-      c4 = (c2-c1)/t4
-      c5 = (c3-c2)/t5
-      d4 = (h2*c1+t1*c2)/t4
-      d5 = (t3*c2+h1*c3)/t5
-      a0 = (h2*d4+h1*d5)/t2
-      ah = three*(h2*c4+h1*c5)/t2
-
-      z1  = .not.ah<zero
-      nz1 = .not.z1
-
-      m = 0
       !  main loop for the different knot intervals.
       knot_intervals: do l=4,n4
 
-      !  evaluate some constants for the knot interval t(l) <= x <= t(l+1).
-        h1 = h2
-        h2 = t(l+2)-t(l+1)
-        t1 = t2
-        t2 = t3
-        t3 = t(l+3)-t(l+1)
-        t4 = t5
-        t5 = t(l+3)-t(l)
+        !  no interval between two coincident knots
+        if (.not.t(l)<t(l+1)) cycle knot_intervals
+        h1 = t(l+1)-t(l)
 
         !  find a0 = s(t(l)), ah = s'(t(l)), b0 = s(t(l+1)) and bh = s'(t(l+1)).
-        c1 = c2
-        c2 = c3
-        c3 = c(l)
-        c4 = c5
-        c5 = (c3-c2)/t5
-        d4 = (h2*c1+t1*c2)/t4
-        d5 = (h1*c3+t3*c2)/t5
-        b0 = (h2*d4+h1*d5)/t2
-        bh = three*(h2*c4+h1*c5)/t2
+        if (l==4 .or. .not.t(l-1)<t(l)) then
+           call value_and_slope(l,a0,ah)
+           z1  = .not.ah<zero
+           nz1 = .not.z1
+        end if
+        call value_and_slope(l+1,b0,bh)
 
         !  calculate the coefficients a0,a1,a2 and a3 of the cubic polynomial
         !  pl(x) = ql(y) = a0+a1*y+a2*y**2+a3*y**3 ; y = (x-t(l))/(t(l+1)-t(l)).
@@ -18394,6 +18366,32 @@ module fitpack_core
         zeros(m) = zeros(i)
       end do filter_duplicates
       return
+
+      contains
+
+         !  value and slope of s(x) at knot t(i), from B-splines i-3, i-2, i-1. At a multiple knot, i is
+         !  its first index for the values on its left, and its last index for the values on its right.
+         pure subroutine value_and_slope(i,s,ds)
+            integer(FP_SIZE), intent(in) :: i
+            real(FP_REAL), intent(out) :: s,ds
+
+            real(FP_REAL) :: h1,h2,t1,t2,t3,t4,t5,c4,c5,d4,d5
+
+            h1 = t(i)-t(i-1)
+            h2 = t(i+1)-t(i)
+            t1 = t(i)-t(i-2)
+            t2 = t(i+1)-t(i-1)
+            t3 = t(i+2)-t(i)
+            t4 = t(i+1)-t(i-2)
+            t5 = t(i+2)-t(i-1)
+            c4 = (c(i-2)-c(i-3))/t4
+            c5 = (c(i-1)-c(i-2))/t5
+            d4 = (h2*c(i-3)+t1*c(i-2))/t4
+            d5 = (h1*c(i-1)+t3*c(i-2))/t5
+            s  = (h2*d4+h1*d5)/t2
+            ds = three*(h2*c4+h1*c5)/t2
+
+         end subroutine value_and_slope
 
       end subroutine sproot
 
