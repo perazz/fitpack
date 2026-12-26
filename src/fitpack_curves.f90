@@ -814,14 +814,15 @@ module fitpack_curves
     ! KNOT INSERTION
     ! =================================================================================================
 
-    !> @brief Grow the knot and coefficient arrays when storage is insufficient.
-    subroutine grow_knot_storage(this)
+    !> @brief Grow the knots, the coefficients and the workspaces to at least `min_nest` knots.
+    subroutine grow_knot_storage(this,min_nest)
         class(fitpack_curve), intent(inout) :: this
+        integer(FP_SIZE), intent(in) :: min_nest
 
         integer(FP_SIZE) :: new_nest
         real(FP_REAL), allocatable :: tmp(:)
 
-        new_nest = max(this%nest + max(8_FP_SIZE, this%nest/2), this%knots + 2)
+        new_nest = max(this%nest + max(8_FP_SIZE, this%nest/2), min_nest)
 
         ! Grow t(:)
         allocate(tmp(new_nest), source=zero)
@@ -833,7 +834,15 @@ module fitpack_curves
         tmp(1:this%knots) = this%c(1:this%knots)
         call move_alloc(tmp, this%c)
 
+        ! Workspaces, with the sizes of new_points
+        call grow_workspace(this%iwrk, this%liwrk, new_nest)
+        call grow_workspace(this%wrk, this%lwrk, this%m*(MAX_K+1)+new_nest*(8+5*MAX_K))
+        deallocate(this%wrk_fou)
+        allocate(this%wrk_fou(new_nest,2), source=zero)
+
+        ! A fit cannot be continued with another storage size
         this%nest = new_nest
+        this%iopt = IOPT_NEW_SMOOTHING
 
     end subroutine grow_knot_storage
 
@@ -844,7 +853,8 @@ module fitpack_curves
     !!
     !! @param[in,out] this  The fitted curve.
     !! @param[in]     x     Knot position to insert.
-    !! @param[out]    ierr  Optional error flag.
+    !! @param[out]    ierr  Optional error flag: `FITPACK_INPUT_ERROR` for a curve without a spline, and for a
+    !!                      position outside its range.
     !!
     !! @see insert_inplace
     subroutine curve_insert_knot_one(this, x, ierr)
@@ -863,10 +873,16 @@ module fitpack_curves
               iopt = 0
         end select
 
-        ! Ensure there is room for one more knot
-        if (this%knots >= this%nest) call grow_knot_storage(this)
+        ! There is no spline before the first fit
+        ier = FITPACK_INPUT_ERROR
+        if (this%knots>0) then
 
-        call insert_inplace(iopt, this%t, this%knots, this%c, this%order, x, this%nest, ier)
+           ! Ensure there is room for one more knot
+           if (this%knots >= this%nest) call grow_knot_storage(this,this%knots+1)
+
+           call insert_inplace(iopt, this%t, this%knots, this%c, this%order, x, this%nest, ier)
+
+        end if
 
         ! Workspace state is invalidated after knot insertion
         if (FITPACK_SUCCESS(ier)) this%iopt = IOPT_NEW_SMOOTHING

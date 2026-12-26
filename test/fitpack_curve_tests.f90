@@ -59,6 +59,7 @@ module fitpack_curve_tests
     public :: test_convex_least_squares
     public :: test_insert_knot
     public :: test_insert_knot_periodic
+    public :: test_insert_many_knots
     public :: test_surface_integral
     public :: test_cross_section
     public :: test_derivative_spline
@@ -2393,6 +2394,67 @@ module fitpack_curve_tests
         success = .true.
 
     end function test_insert_knot_periodic
+
+    !> More insertions than new_points has storage for: all operations and a later fit still work
+    logical function test_insert_many_knots() result(success)
+
+        integer, parameter :: N = 21
+
+        type(fitpack_curve)          :: curve
+        type(fitpack_periodic_curve) :: periodic
+        type(fitpack_convex_curve)   :: convex
+        real(FP_REAL) :: x(N)
+
+        success = .true.
+
+        x = linspace(zero,pi2,N)
+        call insert_many(curve,sin(x),'curve')
+        call insert_many(periodic,sin(x),'periodic curve')
+        call insert_many(convex,exp(half*x),'convex curve')
+
+        contains
+
+            subroutine insert_many(spline,y,name)
+                class(fitpack_curve), intent(inout) :: spline
+                real(FP_REAL), intent(in) :: y(N)
+                character(*), intent(in) :: name
+
+                integer(FP_FLAG) :: ierr,ierr1
+                integer(FP_SIZE) :: nest,knots
+                real(FP_REAL)    :: xe(50),ye(50),sine(2),cosine(2),sine1(2),cosine1(2),area
+                logical          :: ok
+
+                xe = linspace(0.01_FP_REAL,6.2_FP_REAL,50)
+
+                call spline%new_points(x,y)
+                nest  = spline%nest
+                ierr  = spline%fit(smoothing=1.0e-6_FP_REAL)
+                knots = spline%knots
+                ye    = spline%eval(xe)
+                area  = spline%integral(zero,pi2)
+                call spline%fourier_coefficients([one,two],sine,cosine,ierr1)
+                ok    = FITPACK_SUCCESS(ierr) .and. FITPACK_SUCCESS(ierr1)
+
+                call spline%insert_knot(linspace(0.02_FP_REAL,6.0_FP_REAL,int(nest)),ierr)
+                ok = ok .and. FITPACK_SUCCESS(ierr) .and. spline%knots==knots+nest
+                ok = ok .and. all(abs(spline%eval(xe)-ye)<1.0e-12_FP_REAL)
+                ok = ok .and. abs(spline%integral(zero,pi2)-area)<1.0e-12_FP_REAL
+
+                call spline%fourier_coefficients([one,two],sine1,cosine1,ierr)
+                ok = ok .and. FITPACK_SUCCESS(ierr) .and. all(abs([sine1-sine,cosine1-cosine])<1.0e-10_FP_REAL)
+
+                ierr = spline%fit(smoothing=1.0e-6_FP_REAL)
+                ok   = ok .and. FITPACK_SUCCESS(ierr) .and. spline%knots==knots
+                ok   = ok .and. all(abs(spline%eval(xe)-ye)<1.0e-12_FP_REAL)
+
+                if (ok) return
+                print *, '[test_insert_many_knots] ',name,': ierr=',ierr,ierr1,' knots=',knots,spline%knots, &
+                         ' error=',maxval(abs(spline%eval(xe)-ye)),abs([sine1-sine,cosine1-cosine])
+                success = .false.
+
+            end subroutine insert_many
+
+    end function test_insert_many_knots
 
     !> Test double integration of surface over rectangular domain
     logical function test_surface_integral() result(success)
