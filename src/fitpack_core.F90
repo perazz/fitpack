@@ -10964,15 +10964,16 @@ module fitpack_core
           call fp_periodic_end_knots(tv,nv,vb,ve)
 
           ! find an estimate of the range of possible values for the optimal derivatives at the origin.
-          ! nrdatu is not set for a least-squares fit: its range over all data comes from the caller.
-          ktu = max(mumin,merge(mu,nrdatu(1)+ITWO-iopt(2),nrintu==1))
-
-          if (iopt(1)>=0 .and. ktu/=lasttu) then
-              l      = mv*ktu
-              zmin   = min(z0,minval(z(:l),1))
-              zmax   = max(z0,maxval(z(:l),1))
-              step   = zmax-zmin
-              lasttu = ktu
+          ! a least-squares fit does not set nrdatu: its range over all data comes from the caller.
+          if (iopt(1)>=0) then
+              ktu = max(mumin,merge(mu,nrdatu(1)+ITWO-iopt(2),nrintu==1))
+              if (ktu/=lasttu) then
+                  l      = mv*ktu
+                  zmin   = min(z0,minval(z(:l),1))
+                  zmax   = max(z0,maxval(z(:l),1))
+                  step   = zmax-zmin
+                  lasttu = ktu
+              endif
           endif
 
           ! find the least-squares spline sinf(u,v).
@@ -13270,23 +13271,25 @@ module fitpack_core
          end do
 
          ! find an estimate of the range of possible values for the optimal derivatives at the origin.
-         ! nrdatu is not set for a least-squares fit: its range over all data comes from the caller.
-         ktu = max(mumin,nrdatu(1)+2-iopt(2))
-         if (iopt(1)>=0 .and. ktu/=lastu0) then
-             l       = min(mr,mv*ktu)
-             rmin    = min(r0,minval(r(1:l)))
-             rmax    = max(r0,maxval(r(1:l)))
-             step(1) = rmax-rmin
-             lastu0  = ktu
-         endif
+         ! a least-squares fit does not set nrdatu: its range over all data comes from the caller.
+         if (iopt(1)>=0) then
+             ktu = max(mumin,nrdatu(1)+2-iopt(2))
+             if (ktu/=lastu0) then
+                 l       = min(mr,mv*ktu)
+                 rmin    = min(r0,minval(r(1:l)))
+                 rmax    = max(r0,maxval(r(1:l)))
+                 step(1) = rmax-rmin
+                 lastu0  = ktu
+             endif
 
-         ktu = max(mumin,nrdatu(nrintu)+2-iopt(3))
-         if (iopt(1)>=0 .and. ktu/=lastu1) then
-            l    = min(mr,mv*ktu)
-            rmin = min(r1,minval(r(mr-l+1:mr)))
-            rmax = max(r1,maxval(r(mr-l+1:mr)))
-            step(2) = rmax-rmin
-            lastu1 = ktu
+             ktu = max(mumin,nrdatu(nrintu)+2-iopt(3))
+             if (ktu/=lastu1) then
+                 l       = min(mr,mv*ktu)
+                 rmin    = min(r1,minval(r(mr-l+1:mr)))
+                 rmax    = max(r1,maxval(r(mr-l+1:mr)))
+                 step(2) = rmax-rmin
+                 lastu1  = ktu
+             endif
          endif
 
          ! find the least-squares spline sinf(u,v).
@@ -16557,8 +16560,7 @@ module fitpack_core
           muu = l-8
           ier = fpchec(wrk(9),muu,tu,nu,DEGREE_3); if(ier/=FITPACK_OK) return
 
-          tv(1:4)     = [tv(nv-6:nv-4)-per, v(1)]
-          tv(nv-3:nv) = [ve, tv(5:7)+per]
+          call fp_periodic_end_knots(tv,nv,v(1),ve)
 
           l = 9
           wrk(l:l+mv) = [v,ve]
@@ -17540,8 +17542,7 @@ module fitpack_core
           ier    = fpchec(wrk(13),muu,tu,nu,DEGREE_3); if (ier/=FITPACK_OK) return
 
           ! Init tv: use wrk(13:) as working space
-          tv(1:4)       = [tv(nv-6:nv-4)-per, v(1)]
-          tv(nv-3:nv)   = [ve, tv(5:7)+per]
+          call fp_periodic_end_knots(tv,nv,v(1),ve)
           wrk(13:13+mv) = [v, ve]
           mv1 = mv+1
           ier = fpchep(wrk(13),mv1,tv,nv,DEGREE_3); if (ier/=FITPACK_OK) return

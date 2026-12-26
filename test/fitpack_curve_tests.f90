@@ -4042,16 +4042,20 @@ module fitpack_curve_tests
     logical function test_continued_pole_fit() result(success)
 
        integer, parameter       :: mu = 11, mv = 14, nest = 30, lwrk = 5000, kwrk = 200
-       real(FP_REAL), parameter :: s(3) = [60.0_FP_REAL,0.05_FP_REAL,zero]
+       real(FP_REAL), parameter :: s(3) = [0.2_FP_REAL,0.05_FP_REAL,zero]
 
-       type(fitpack_grid_polar)  :: disk(2)
-       type(fitpack_grid_sphere) :: ball(2)
+       ! Three fits in turn: other data with another pole value and flag, the continued fit, the new
+       ! fit. The first one replaces what the last new fit left in memory.
+       real(FP_REAL), parameter :: side(0:2) = [-one,one,one]
 
-       real(FP_REAL)    :: u(mu),v(mv),z(mv,mu,2),zfit(mv,mu),pole(2),fp(2)
-       real(FP_REAL)    :: tu(nest,2),tv(nest,2),c(nest*nest,2),wrk(lwrk,2)
-       integer(FP_SIZE) :: nu(2),nv(2),iwrk(kwrk,2),iopt(3)
-       integer(FP_FLAG) :: ierr(2)
-       integer          :: i,j,order,flag,step,new
+       type(fitpack_grid_polar)  :: disk(0:2)
+       type(fitpack_grid_sphere) :: ball(0:2)
+
+       real(FP_REAL)    :: u(mu),v(mv),z(mv,mu,2),zfit(mv,mu),pole(2),fp(0:2)
+       real(FP_REAL)    :: tu(nest,0:2),tv(nest,0:2),c(nest*nest,0:2),wrk(lwrk,0:2)
+       integer(FP_SIZE) :: nu(0:2),nv(0:2),iwrk(kwrk,0:2),iopt(3)
+       integer(FP_FLAG) :: ierr(0:2)
+       integer          :: i,j,order,flag,flags(0:2),step,new
 
        success = .false.
 
@@ -4071,11 +4075,14 @@ module fitpack_curve_tests
        do order=0,1
           do flag=-1,1
 
+             flags = [merge(flag+1,-1,flag<1),flag,flag]
+
              pole = one
              do step=1,size(s)
-                do new=1,2
+                do new=0,2
                    iopt = [merge(1,0,step>1 .and. new==1),order,0]
-                   call pogrid(iopt,[flag,0],mu,u/pi,mv,v,[z(:,:,1)],pole(1),one,s(step),nest,nest, &
+                   call pogrid(iopt,[flags(new),0],mu,u/pi,mv,v,[side(new)*z(:,:,1)],side(new)*pole(1),one, &
+                               s(step),nest,nest, &
                                nu(new),tu(:,new),nv(new),tv(:,new),c(:,new),fp(new),wrk(:,new),lwrk, &
                                iwrk(:,new),kwrk,ierr(new))
                 end do
@@ -4087,9 +4094,10 @@ module fitpack_curve_tests
 
              pole = [two/5.1_FP_REAL,two/3.1_FP_REAL]
              do step=1,size(s)
-                do new=1,2
+                do new=0,2
                    iopt = [merge(1,0,step>1 .and. new==1),order,order]
-                   call spgrid(iopt,[flag,0,flag,0],mu,u,mv,v,[z(:,:,2)],pole(1),pole(2),s(step),nest,nest, &
+                   call spgrid(iopt,[flags(new),0,flags(new),0],mu,u,mv,v,[side(new)*z(:,:,2)], &
+                               side(new)*pole(1),side(new)*pole(2),s(step),nest,nest, &
                                nu(new),tu(:,new),nv(new),tv(:,new),c(:,new),fp(new),wrk(:,new),lwrk, &
                                iwrk(:,new),kwrk,ierr(new))
                 end do
@@ -4104,22 +4112,29 @@ module fitpack_curve_tests
        end do
 
        ! The classes, without data at the poles
-       do new=1,2
-          call disk(new)%new_points(u/pi,v,one,z(:,:,1))
-          call ball(new)%new_points(u,v,z(:,:,2))
+       do new=0,2
+          call disk(new)%new_points(u/pi,v,one,side(new)*z(:,:,1))
+          call ball(new)%new_points(u,v,side(new)*z(:,:,2))
        end do
+       call disk(0)%set_origin_BC(z0=-one)
+       call ball(0)%BC_north_pole(z0=-pole(1))
+       call ball(0)%BC_south_pole(z0=-pole(2))
 
        do step=1,size(s)
 
-          ierr = [disk(1)%fit(s(step),keep_knots=step>1),disk(2)%fit(s(step))]
-          fp   = [disk(1)%mse(),disk(2)%mse()]
+          do new=0,2
+             ierr(new) = disk(new)%fit(s(step),keep_knots=step>1 .and. new==1)
+             fp(new)   = disk(new)%mse()
+          end do
           zfit = disk(1)%eval(u/pi,v)
           if (.not.passed('disk, misfit',s(step),abs(sum((zfit-z(:,:,1))**2)-fp(1)))) return
           if (.not.passed('disk',s(step),maxval(abs(zfit-disk(2)%eval(u/pi,v))))) return
           if (.not.passed('disk, origin',s(step),abs(disk(1)%eval(zero,zero)-disk(2)%eval(zero,zero)))) return
 
-          ierr = [ball(1)%fit(s(step),keep_knots=step>1),ball(2)%fit(s(step))]
-          fp   = [ball(1)%mse(),ball(2)%mse()]
+          do new=0,2
+             ierr(new) = ball(new)%fit(s(step),keep_knots=step>1 .and. new==1)
+             fp(new)   = ball(new)%mse()
+          end do
           zfit = ball(1)%eval(u,v)
           if (.not.passed('ball, misfit',s(step),abs(sum((zfit-z(:,:,2))**2)-fp(1)))) return
           if (.not.passed('ball',s(step),maxval(abs(zfit-ball(2)%eval(u,v))))) return
@@ -4131,24 +4146,24 @@ module fitpack_curve_tests
 
        contains
 
-          ! Largest difference between the coefficients of the two fits; huge if their knots differ
+          ! Largest difference between the coefficients of the two fits; huge if their knots differ, or
+          ! if there are no interior knots to continue with
           real(FP_REAL) function same_spline() result(difference)
              difference = huge(zero)
-             if (nu(1)/=nu(2) .or. nv(1)/=nv(2)) return
+             if (nu(1)/=nu(2) .or. nv(1)/=nv(2) .or. nu(1)+nv(1)<=16) return
              difference = max(maxval(abs(tu(:nu(1),1)-tu(:nu(1),2))), &
                               maxval(abs(tv(:nv(1),1)-tv(:nv(1),2))), &
                               maxval(abs(c(:(nu(1)-4)*(nv(1)-4),1)-c(:(nu(1)-4)*(nv(1)-4),2))))
           end function same_spline
 
-          ! The two fits agree, and their misfit is the smoothing factor (at most, for the first fit)
+          ! The two fits agree, and their misfit is the smoothing factor
           logical function passed(what,smoothing,difference)
              character(*), intent(in) :: what
              real(FP_REAL), intent(in) :: smoothing,difference
-             passed = all(FITPACK_SUCCESS(ierr)) .and. difference<=1.0e-9_FP_REAL &
-                      .and. all(fp<=1.001_FP_REAL*smoothing+1.0e-20_FP_REAL)
-             if (passed .and. smoothing<one) passed = all(fp>=0.999_FP_REAL*smoothing)
-             if (.not.passed) print *, '[test_continued_pole_fit] ',what,' s=',smoothing,' ierr=',ierr, &
-                                       ' difference=',difference,' fp=',fp
+             passed = all(FITPACK_SUCCESS(ierr(1:2))) .and. difference<=1.0e-9_FP_REAL &
+                      .and. all(abs(fp(1:2)-smoothing)<=0.001_FP_REAL*smoothing+1.0e-20_FP_REAL)
+             if (.not.passed) print *, '[test_continued_pole_fit] ',what,' s=',smoothing,' ierr=',ierr(1:2), &
+                                       ' difference=',difference,' fp=',fp(1:2)
           end function passed
 
     end function test_continued_pole_fit
