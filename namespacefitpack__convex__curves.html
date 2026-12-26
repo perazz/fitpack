@@ -142,6 +142,9 @@ Functions/Subroutines</h2></td></tr>
 <tr class="separator:a6dc1f070ce1bf54c3e6f62b092a469d8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a33e52e9b015c6f8681654477aae14811" id="r_a33e52e9b015c6f8681654477aae14811"><td class="memItemLeft" align="right" valign="top">elemental integer(<a class="el" href="namespacefitpack__core.html#ab2b42bf8ab592eaa2ea37a333fd10f54">fp_flag</a>) function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a33e52e9b015c6f8681654477aae14811">remap_concon_error</a> (ier)</td></tr>
 <tr class="separator:a33e52e9b015c6f8681654477aae14811"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae891c888ada72eaa359df00c731291b4" id="r_ae891c888ada72eaa359df00c731291b4"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae891c888ada72eaa359df00c731291b4">grow_constraint_storage</a> (this)</td></tr>
+<tr class="memdesc:ae891c888ada72eaa359df00c731291b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Grow the constraint flags and the workspace after knot insertion has grown the knot storage.  <br /></td></tr>
+<tr class="separator:ae891c888ada72eaa359df00c731291b4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad1874d19a3cac57957949af137618853" id="r_ad1874d19a3cac57957949af137618853"><td class="memItemLeft" align="right" valign="top">integer(<a class="el" href="namespacefitpack__core.html#ab2b42bf8ab592eaa2ea37a333fd10f54">fp_flag</a>) function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad1874d19a3cac57957949af137618853">convex_fit_automatic_knots</a> (this, smoothing, order, keep_knots)</td></tr>
 <tr class="memdesc:ad1874d19a3cac57957949af137618853"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fit a smoothing spline with convexity constraints and automatic knot placement.  <br /></td></tr>
 <tr class="separator:ad1874d19a3cac57957949af137618853"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -345,9 +348,11 @@ Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="namespacefitpack__convex__curves_ad1874d19a3cac57957949af137618853_cgraph.png" border="0" usemap="#anamespacefitpack__convex__curves_ad1874d19a3cac57957949af137618853_cgraph" alt=""/></div>
 <map name="anamespacefitpack__convex__curves_ad1874d19a3cac57957949af137618853_cgraph" id="anamespacefitpack__convex__curves_ad1874d19a3cac57957949af137618853_cgraph">
-<area shape="rect" title="Fit a smoothing spline with convexity constraints and automatic knot placement." alt="" coords="5,5,218,50"/>
-<area shape="rect" href="namespacefitpack__convex__curves.html#a33e52e9b015c6f8681654477aae14811" title=" " alt="" coords="266,5,435,50"/>
-<area shape="poly" title=" " alt="" coords="218,25,253,28,247,28,218,30"/>
+<area shape="rect" title="Fit a smoothing spline with convexity constraints and automatic knot placement." alt="" coords="5,40,218,85"/>
+<area shape="rect" href="namespacefitpack__convex__curves.html#ae891c888ada72eaa359df00c731291b4" title="Grow the constraint flags and the workspace after knot insertion has grown the knot storage." alt="" coords="266,5,455,50"/>
+<area shape="poly" title=" " alt="" coords="218,45,253,42,248,44,219,50"/>
+<area shape="rect" href="namespacefitpack__convex__curves.html#a33e52e9b015c6f8681654477aae14811" title=" " alt="" coords="276,75,445,119"/>
+<area shape="poly" title=" " alt="" coords="218,75,263,83,258,83,218,80"/>
 </map>
 </div>
 
@@ -402,11 +407,13 @@ Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="namespacefitpack__convex__curves_a69211dd61f676952fe18f686ea187ad7_cgraph.png" border="0" usemap="#anamespacefitpack__convex__curves_a69211dd61f676952fe18f686ea187ad7_cgraph" alt=""/></div>
 <map name="anamespacefitpack__convex__curves_a69211dd61f676952fe18f686ea187ad7_cgraph" id="anamespacefitpack__convex__curves_a69211dd61f676952fe18f686ea187ad7_cgraph">
-<area shape="rect" title="Fit a least&#45;squares spline with convexity constraints on the current knots." alt="" coords="5,40,199,85"/>
-<area shape="rect" href="namespacefitpack__convex__curves.html#a19a70c815133f911a81332e6465ba81c" title=" " alt="" coords="247,5,416,50"/>
-<area shape="poly" title=" " alt="" coords="198,45,234,42,229,44,199,50"/>
-<area shape="rect" href="namespacefitpack__convex__curves.html#a33e52e9b015c6f8681654477aae14811" title=" " alt="" coords="247,75,416,119"/>
-<area shape="poly" title=" " alt="" coords="199,74,234,82,228,82,199,80"/>
+<area shape="rect" title="Fit a least&#45;squares spline with convexity constraints on the current knots." alt="" coords="5,75,199,119"/>
+<area shape="rect" href="namespacefitpack__convex__curves.html#ae891c888ada72eaa359df00c731291b4" title="Grow the constraint flags and the workspace after knot insertion has grown the knot storage." alt="" coords="247,5,436,50"/>
+<area shape="poly" title=" " alt="" coords="181,72,250,54,245,56,182,77"/>
+<area shape="rect" href="namespacefitpack__convex__curves.html#a19a70c815133f911a81332e6465ba81c" title=" " alt="" coords="257,75,426,119"/>
+<area shape="poly" title=" " alt="" coords="199,94,243,96,238,98,200,100"/>
+<area shape="rect" href="namespacefitpack__convex__curves.html#a33e52e9b015c6f8681654477aae14811" title=" " alt="" coords="257,144,426,189"/>
+<area shape="poly" title=" " alt="" coords="182,117,250,139,245,140,181,123"/>
 </map>
 </div>
 
@@ -524,6 +531,33 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="namespacefitpack__core.html#a4c04e0266b3011454aef7f491c067036" title="Fit a cubic spline with convexity/concavity constraints and automatic knot placement.">concon</a>, <a class="el" href="namespacefitpack__core.html#ae7347e7f9131cca78d72fe38baba4c92" title="Fit a cubic spline with convexity/concavity constraints and user-specified knots.">cocosp</a> </dd></dl>
+
+</div>
+</div>
+<a id="ae891c888ada72eaa359df00c731291b4" name="ae891c888ada72eaa359df00c731291b4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae891c888ada72eaa359df00c731291b4">&#9670;&#160;</a></span>grow_constraint_storage()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine fitpack_convex_curves::grow_constraint_storage </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structfitpack__convex__curves_1_1fitpack__convex__curve.html">fitpack_convex_curve</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>this</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Grow the constraint flags and the workspace after knot insertion has grown the knot storage. </p>
 
 </div>
 </div>

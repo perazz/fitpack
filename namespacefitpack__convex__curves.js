@@ -9,6 +9,7 @@ var namespacefitpack__convex__curves =
     [ "convex_fit_least_squares", "namespacefitpack__convex__curves.html#a69211dd61f676952fe18f686ea187ad7", null ],
     [ "convex_new_from_points", "namespacefitpack__convex__curves.html#ac4ad07a197aa3c1a62af9a9c04c01c17", null ],
     [ "convex_new_points", "namespacefitpack__convex__curves.html#ab0d1d5d2b8ea80dc037580398b9d7cee", null ],
+    [ "grow_constraint_storage", "namespacefitpack__convex__curves.html#ae891c888ada72eaa359df00c731291b4", null ],
     [ "nearest_constraint", "namespacefitpack__convex__curves.html#a19a70c815133f911a81332e6465ba81c", null ],
     [ "remap_concon_error", "namespacefitpack__convex__curves.html#a33e52e9b015c6f8681654477aae14811", null ],
     [ "set_convexity", "namespacefitpack__convex__curves.html#a6dc1f070ce1bf54c3e6f62b092a469d8", null ]

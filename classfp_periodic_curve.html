@@ -209,6 +209,8 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a39c840fdfb800b345c43b9fb041e70f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a30e667cc01f397141e9d7e85c227c57d" id="r_a30e667cc01f397141e9d7e85c227c57d"><td class="memItemLeft" align="right" valign="top">int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a30e667cc01f397141e9d7e85c227c57d">interpolate_ends</a> (int32_t *left=nullptr, int32_t *right=nullptr, double *left_value=nullptr, double *right_value=nullptr) override</td></tr>
 <tr class="separator:a30e667cc01f397141e9d7e85c227c57d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5a814af73e44263d2bca41501c039547" id="r_a5a814af73e44263d2bca41501c039547"><td class="memItemLeft" align="right" valign="top">int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5a814af73e44263d2bca41501c039547">interpolate_taut</a> (double *gamma=nullptr) override</td></tr>
+<tr class="separator:a5a814af73e44263d2bca41501c039547"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a55ff7c42052bc4f13328278007e7a298" id="r_a55ff7c42052bc4f13328278007e7a298"><td class="memItemLeft" align="right" valign="top">int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a55ff7c42052bc4f13328278007e7a298">least_squares</a> (double *<a class="el" href="classfp_fitter.html#a2e229ae0a3ce6a16a05949e1e13202ec">smoothing</a>=nullptr, bool *reset_knots=nullptr) override</td></tr>
 <tr class="separator:a55ff7c42052bc4f13328278007e7a298"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a10f79eb41ab7edd9722940c445a4c516" id="r_a10f79eb41ab7edd9722940c445a4c516"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a10f79eb41ab7edd9722940c445a4c516">eval</a> (double <a class="el" href="classfp_curve.html#a3a76bed74cb9ab3389037ba209be7656">x</a>, int32_t &amp;ierr) override</td></tr>
@@ -419,6 +421,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a83b727d2c118c4e7b279b0e51a56aaf7 inherit pub_methods_classfp_curve" id="r_a83b727d2c118c4e7b279b0e51a56aaf7"><td class="memItemLeft" align="right" valign="top">FP_FLAG&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfp_curve.html#a83b727d2c118c4e7b279b0e51a56aaf7">interpolate_ends</a> (FP_FLAG left, FP_FLAG right, FP_REAL left_value=0.0, FP_REAL right_value=0.0)</td></tr>
 <tr class="memdesc:a83b727d2c118c4e7b279b0e51a56aaf7 inherit pub_methods_classfp_curve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interpolating cubic with a condition at each end (one of the END_* flags), and the value of the derivative there.  <br /></td></tr>
 <tr class="separator:a83b727d2c118c4e7b279b0e51a56aaf7 inherit pub_methods_classfp_curve"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2d3b32828910b4ababbde667708914b1 inherit pub_methods_classfp_curve" id="r_a2d3b32828910b4ababbde667708914b1"><td class="memItemLeft" align="right" valign="top">FP_FLAG&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfp_curve.html#a2d3b32828910b4ababbde667708914b1">interpolate_taut</a> (FP_REAL gamma)</td></tr>
+<tr class="memdesc:a2d3b32828910b4ababbde667708914b1 inherit pub_methods_classfp_curve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Taut interpolating cubic. gamma: from 0.0 (the cubic of interpolate) to 6.0.  <br /></td></tr>
+<tr class="separator:a2d3b32828910b4ababbde667708914b1 inherit pub_methods_classfp_curve"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af069fe15f8a46cabb496afcbeff5c55a inherit pub_methods_classfp_curve" id="r_af069fe15f8a46cabb496afcbeff5c55a"><td class="memItemLeft" align="right" valign="top">FP_REAL&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfp_curve.html#af069fe15f8a46cabb496afcbeff5c55a">eval</a> (FP_REAL <a class="el" href="classfp_curve.html#a3a76bed74cb9ab3389037ba209be7656">x</a>, FP_FLAG *ierr)</td></tr>
 <tr class="memdesc:af069fe15f8a46cabb496afcbeff5c55a inherit pub_methods_classfp_curve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluate the curve at x, reporting the status through <code class="param">ierr</code>.  <br /></td></tr>
 <tr class="separator:af069fe15f8a46cabb496afcbeff5c55a inherit pub_methods_classfp_curve"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -2239,6 +2244,43 @@ Here is the call graph for this function:</div>
 <area shape="rect" title=" " alt="" coords="5,5,247,33"/>
 <area shape="rect" href="classfp_fitter.html#a7b0d94b1de2ff002624656ef4fb8d8c0" title=" " alt="" coords="295,5,386,33"/>
 <area shape="poly" title=" " alt="" coords="247,17,282,19,276,19,247,22"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a5a814af73e44263d2bca41501c039547" name="a5a814af73e44263d2bca41501c039547"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5a814af73e44263d2bca41501c039547">&#9670;&#160;</a></span>interpolate_taut()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int32_t fpPeriodicCurve::interpolate_taut </td>
+          <td>(</td>
+          <td class="paramtype">double *</td>          <td class="paramname"><span class="paramname"><em>gamma</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Reimplemented from <a class="el" href="classfp_curve.html#a49b41c3c92022374be38d9713ea8eaa8">fpCurve</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="classfp_periodic_curve_a5a814af73e44263d2bca41501c039547_cgraph.png" border="0" usemap="#aclassfp_periodic_curve_a5a814af73e44263d2bca41501c039547_cgraph" alt=""/></div>
+<map name="aclassfp_periodic_curve_a5a814af73e44263d2bca41501c039547_cgraph" id="aclassfp_periodic_curve_a5a814af73e44263d2bca41501c039547_cgraph">
+<area shape="rect" title=" " alt="" coords="5,5,242,33"/>
+<area shape="rect" href="classfp_fitter.html#a7b0d94b1de2ff002624656ef4fb8d8c0" title=" " alt="" coords="290,5,381,33"/>
+<area shape="poly" title=" " alt="" coords="242,17,277,19,272,19,242,22"/>
 </map>
 </div>
 

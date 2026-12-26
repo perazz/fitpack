@@ -153,6 +153,8 @@ Functions/Subroutines</h2></td></tr>
 <tr class="separator:abc8df27999b5dc43f638278c2ad48d21"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4b06097606bf6fbd23b3188eb6a6c43c" id="r_a4b06097606bf6fbd23b3188eb6a6c43c"><td class="memItemLeft" align="right" valign="top">integer(c_int32_t) function, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4b06097606bf6fbd23b3188eb6a6c43c">fitpack_curve_c_interpolate_ends</a> (this, left, right, left_value, right_value)</td></tr>
 <tr class="separator:a4b06097606bf6fbd23b3188eb6a6c43c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3dda3263d7e2ee3697e80d292ca7bef3" id="r_a3dda3263d7e2ee3697e80d292ca7bef3"><td class="memItemLeft" align="right" valign="top">integer(c_int32_t) function, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3dda3263d7e2ee3697e80d292ca7bef3">fitpack_curve_c_interpolate_taut</a> (this, gamma)</td></tr>
+<tr class="separator:a3dda3263d7e2ee3697e80d292ca7bef3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac0679a4e03986140fffaa4dd81308454" id="r_ac0679a4e03986140fffaa4dd81308454"><td class="memItemLeft" align="right" valign="top">integer(c_int32_t) function, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac0679a4e03986140fffaa4dd81308454">fitpack_curve_c_least_squares</a> (this, smoothing, reset_knots)</td></tr>
 <tr class="separator:ac0679a4e03986140fffaa4dd81308454"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac0326c7499269d988dee71a85e09f1ea" id="r_ac0326c7499269d988dee71a85e09f1ea"><td class="memItemLeft" align="right" valign="top">real(c_double) function, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac0326c7499269d988dee71a85e09f1ea">fitpack_curve_c_curve_eval_one</a> (this, x, ierr)</td></tr>
@@ -263,6 +265,8 @@ Functions/Subroutines</h2></td></tr>
 <tr class="separator:acf38f3dd2034e4875ec88195fc80f7fc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1635df996d896e1f94ff98148f8f0e37" id="r_a1635df996d896e1f94ff98148f8f0e37"><td class="memItemLeft" align="right" valign="top">integer(c_int32_t) function, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1635df996d896e1f94ff98148f8f0e37">fitpack_periodic_curve_c_interpolate_ends</a> (this, left, right, left_value, right_value)</td></tr>
 <tr class="separator:a1635df996d896e1f94ff98148f8f0e37"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a36653795fd8271aceb8566fdc2d833d9" id="r_a36653795fd8271aceb8566fdc2d833d9"><td class="memItemLeft" align="right" valign="top">integer(c_int32_t) function, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a36653795fd8271aceb8566fdc2d833d9">fitpack_periodic_curve_c_interpolate_taut</a> (this, gamma)</td></tr>
+<tr class="separator:a36653795fd8271aceb8566fdc2d833d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7e7cb826c282433cc14741958ef70169" id="r_a7e7cb826c282433cc14741958ef70169"><td class="memItemLeft" align="right" valign="top">integer(c_int32_t) function, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7e7cb826c282433cc14741958ef70169">fitpack_periodic_curve_c_least_squares</a> (this, smoothing, reset_knots)</td></tr>
 <tr class="separator:a7e7cb826c282433cc14741958ef70169"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac6d85c2445eae4b7d42531c0603dd499" id="r_ac6d85c2445eae4b7d42531c0603dd499"><td class="memItemLeft" align="right" valign="top">real(c_double) function, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac6d85c2445eae4b7d42531c0603dd499">fitpack_periodic_curve_c_curve_eval_one</a> (this, x, ierr)</td></tr>
@@ -1614,6 +1618,38 @@ Here is the call graph for this function:</div>
 <area shape="poly" title=" " alt="" coords="58,28,56,19,64,10,79,5,103,3,128,5,145,14,139,14,127,10,102,8,80,10,67,15,61,21,63,29"/>
 <area shape="rect" href="namespacefitpack__curves__c.html#a7063355eb9a4d79e8011630724323c48" title=" " alt="" coords="248,29,429,74"/>
 <area shape="poly" title=" " alt="" coords="200,49,234,51,229,52,200,54"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a3dda3263d7e2ee3697e80d292ca7bef3" name="a3dda3263d7e2ee3697e80d292ca7bef3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3dda3263d7e2ee3697e80d292ca7bef3">&#9670;&#160;</a></span>fitpack_curve_c_interpolate_taut()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">integer(c_int32_t) function, public fitpack_curves_c::fitpack_curve_c_interpolate_taut </td>
+          <td>(</td>
+          <td class="paramtype">type(<a class="el" href="structfitpack__curves__c__types_1_1fitpack__curve__c.html">fitpack_curve_c</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(c_double), intent(in), optional</td>          <td class="paramname"><span class="paramname"><em>gamma</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="namespacefitpack__curves__c_a3dda3263d7e2ee3697e80d292ca7bef3_cgraph.png" border="0" usemap="#anamespacefitpack__curves__c_a3dda3263d7e2ee3697e80d292ca7bef3_cgraph" alt=""/></div>
+<map name="anamespacefitpack__curves__c_a3dda3263d7e2ee3697e80d292ca7bef3_cgraph" id="anamespacefitpack__curves__c_a3dda3263d7e2ee3697e80d292ca7bef3_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,195,74"/>
+<area shape="poly" title=" " alt="" coords="55,28,54,19,62,10,77,5,100,3,125,5,142,14,137,14,124,10,100,8,78,10,65,15,59,21,61,29"/>
+<area shape="rect" href="namespacefitpack__curves__c.html#a7063355eb9a4d79e8011630724323c48" title=" " alt="" coords="243,29,424,74"/>
+<area shape="poly" title=" " alt="" coords="195,49,230,51,225,52,195,54"/>
 </map>
 </div>
 
@@ -3219,6 +3255,38 @@ Here is the call graph for this function:</div>
 <area shape="poly" title=" " alt="" coords="78,28,77,19,86,10,104,5,132,3,162,5,182,14,177,14,161,10,132,8,105,10,89,15,82,21,83,30"/>
 <area shape="rect" href="namespacefitpack__curves__c.html#a5672efc8010449b3ba95ce451c23ec52" title=" " alt="" coords="307,29,525,74"/>
 <area shape="poly" title=" " alt="" coords="259,49,293,52,288,52,259,54"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a36653795fd8271aceb8566fdc2d833d9" name="a36653795fd8271aceb8566fdc2d833d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a36653795fd8271aceb8566fdc2d833d9">&#9670;&#160;</a></span>fitpack_periodic_curve_c_interpolate_taut()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">integer(c_int32_t) function, public fitpack_curves_c::fitpack_periodic_curve_c_interpolate_taut </td>
+          <td>(</td>
+          <td class="paramtype">type(<a class="el" href="structfitpack__curves__c__types_1_1fitpack__periodic__curve__c.html">fitpack_periodic_curve_c</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(c_double), intent(in), optional</td>          <td class="paramname"><span class="paramname"><em>gamma</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="namespacefitpack__curves__c_a36653795fd8271aceb8566fdc2d833d9_cgraph.png" border="0" usemap="#anamespacefitpack__curves__c_a36653795fd8271aceb8566fdc2d833d9_cgraph" alt=""/></div>
+<map name="anamespacefitpack__curves__c_a36653795fd8271aceb8566fdc2d833d9_cgraph" id="anamespacefitpack__curves__c_a36653795fd8271aceb8566fdc2d833d9_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,254,74"/>
+<area shape="poly" title=" " alt="" coords="76,28,75,19,84,10,102,5,130,3,159,5,179,14,174,14,158,10,129,8,103,10,86,15,80,21,81,30"/>
+<area shape="rect" href="namespacefitpack__curves__c.html#a5672efc8010449b3ba95ce451c23ec52" title=" " alt="" coords="302,29,520,74"/>
+<area shape="poly" title=" " alt="" coords="254,49,288,52,283,52,254,54"/>
 </map>
 </div>
 

@@ -166,6 +166,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a674f857742f051a827e883f04b194350" id="r_a674f857742f051a827e883f04b194350"><td class="memItemLeft" align="right" valign="top">procedure&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a674f857742f051a827e883f04b194350">interpolate_ends</a> (this, left, right, left_value, right_value)</td></tr>
 <tr class="memdesc:a674f857742f051a827e883f04b194350"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interpolate the data points with a cubic spline that satisfies a condition at each end.  <br /></td></tr>
 <tr class="separator:a674f857742f051a827e883f04b194350"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adb936690f115a945ba90d20f653cb024" id="r_adb936690f115a945ba90d20f653cb024"><td class="memItemLeft" align="right" valign="top">procedure&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adb936690f115a945ba90d20f653cb024">interpolate_taut</a> (this, gamma)</td></tr>
+<tr class="memdesc:adb936690f115a945ba90d20f653cb024"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interpolate the data points with a taut cubic spline.  <br /></td></tr>
+<tr class="separator:adb936690f115a945ba90d20f653cb024"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a70130ea325c5433afb81b230111a2e59" id="r_a70130ea325c5433afb81b230111a2e59"><td class="memItemLeft" align="right" valign="top">procedure&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a70130ea325c5433afb81b230111a2e59">least_squares</a> (this, <a class="el" href="structfitpack__fitters_1_1fitpack__fitter.html#a2ef622360564515e14a40a24a1896163">smoothing</a>, reset_knots)</td></tr>
 <tr class="memdesc:a70130ea325c5433afb81b230111a2e59"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fit a least-squares spline with fixed knots.  <br /></td></tr>
 <tr class="separator:a70130ea325c5433afb81b230111a2e59"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -833,7 +836,7 @@ Private Member Functions</h2></td></tr>
   <table class="params">
     <tr><td class="paramdir">[in,out]</td><td class="paramname">this</td><td>The fitted curve. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>Knot position to insert. </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">ierr</td><td>Optional error flag.</td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">ierr</td><td>Optional error flag: <code>FITPACK_INPUT_ERROR</code> for a curve without a spline, and for a position outside its range.</td></tr>
   </table>
   </dd>
 </dl>
@@ -1212,6 +1215,7 @@ Here is the call graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Generate/update fitting curve, with optional smoothing. </p>
+<p>A curve without data points (e.g. a cross-section of a surface) does not change: <code>FITPACK_INPUT_ERROR</code>. </p>
 
 </div>
 </div>
@@ -1300,7 +1304,7 @@ Here is the call graph for this function:</div>
   <table class="params">
     <tr><td class="paramdir">[in,out]</td><td class="paramname">this</td><td>The fitted curve. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>Knot position to insert. </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">ierr</td><td>Optional error flag.</td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">ierr</td><td>Optional error flag: <code>FITPACK_INPUT_ERROR</code> for a curve without a spline, and for a position outside its range.</td></tr>
   </table>
   </dd>
 </dl>
@@ -1315,7 +1319,7 @@ Here is the call graph for this function:</div>
 <area shape="poly" title=" " alt="" coords="172,46,208,42,203,44,173,51"/>
 <area shape="rect" href="namespacefitpack__curves.html#ad697886ef35b0160a31ad6d1b3213797" title="Insert a single knot into the B&#45;spline representation." alt="" coords="221,75,380,119"/>
 <area shape="poly" title=" " alt="" coords="173,73,208,81,202,82,173,79"/>
-<area shape="rect" href="namespacefitpack__curves.html#a0b26792808063c7ee78d2666d04e690b" title="Grow the knot and coefficient arrays when storage is insufficient." alt="" coords="428,75,583,119"/>
+<area shape="rect" href="namespacefitpack__curves.html#abd8e1e07025d0a55dc0f756034fc7a9b" title="Grow the knots, the coefficients and the workspaces of a fit to at least min_nest knots." alt="" coords="428,75,583,119"/>
 <area shape="poly" title=" " alt="" coords="381,94,416,97,410,97,381,100"/>
 </map>
 </div>
@@ -1461,8 +1465,41 @@ Here is the call graph for this function:</div>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Error flag: <code>FITPACK_INTERPOLATING_OK</code>, or <code>FITPACK_INPUT_ERROR</code> for fewer than 2 points, repeated abscissae, or an unknown condition. Also for a periodic curve, which has no ends, and for a convex curve, whose constraints this spline does not satisfy: these two do not change.</dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Error flag: <code>FITPACK_INTERPOLATING_OK</code>, or <code>FITPACK_INPUT_ERROR</code> for fewer than 2 points, repeated abscissae, or an unknown condition. Also for a curve without data points, for a periodic curve, which has no ends, and for a convex curve, whose constraints this spline does not satisfy: these three do not change.</dd></dl>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="namespacefitpack__core.html#ac3fa9e2b509d743e412cc2473a38e694" title="Interpolating cubic spline with one condition at each end.">cubspl</a> </dd></dl>
+
+</div>
+</div>
+<a id="adb936690f115a945ba90d20f653cb024" name="adb936690f115a945ba90d20f653cb024"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb936690f115a945ba90d20f653cb024">&#9670;&#160;</a></span>interpolate_taut()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">procedure fitpack_curves::fitpack_curve::interpolate_taut </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structfitpack__curves_1_1fitpack__curve.html">fitpack_curve</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacefitpack__core.html#ae6ce471487dec031d833fc0e5dfdb065">fp_real</a>), intent(in), optional</td>          <td class="paramname"><span class="paramname"><em>gamma</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Interpolate the data points with a taut cubic spline. </p>
+<p>Near an abrupt change of the slope of the data, a cubic spline has inflection points that the data do not have. The taut spline puts more knots into the intervals next to such a change, and bends more sharply there. At a double knot its second derivative can jump, at a triple knot also its first derivative; <code>fourier_coefficients</code> refuses a spline with such a knot. The weights are not used. After an error of the data or of <code>gamma</code>, the curve has no spline.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">this</td><td>The curve; its data points come from <code>new_points</code>. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">gamma</td><td>Tautness. 0: the cubic spline of <code>interpolate</code>; larger than 0, up to 3: more knots where they are needed; from 3 to 6: also more knots where a point is close to an inflection point. Default: 2.5. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Error flag: <code>FITPACK_INTERPOLATING_OK</code>, or <code>FITPACK_INPUT_ERROR</code> for fewer than 4 points, repeated abscissae, or <code>gamma</code> outside 0 to 6. Also for a curve without data points, for a periodic curve, which has no ends, and for a convex curve, whose constraints this spline does not satisfy: these three do not change.</dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="namespacefitpack__core.html#a43debb1becec1796f19fae4a5e8ee91a" title="Taut cubic spline interpolant.">tautsp</a> </dd></dl>
 
 </div>
 </div>

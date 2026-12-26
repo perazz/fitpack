@@ -147,6 +147,7 @@ var namespacefitpack__core =
     [ "surfit", "namespacefitpack__core.html#ac3ec431477bdf8868e8aff1cc3f5ab51", null ],
     [ "swap_data", "namespacefitpack__core.html#a4ef02c1455f01a04bc64bed3b5b4309b", null ],
     [ "swap_size", "namespacefitpack__core.html#a50b6ad97b1dc461dd71a0efe495d0538", null ],
+    [ "tautsp", "namespacefitpack__core.html#a43debb1becec1796f19fae4a5e8ee91a", null ],
     [ "concon_maxbin", "namespacefitpack__core.html#a8977b21dfb875ff715ed80ae54eb940f", null ],
     [ "concon_maxtr", "namespacefitpack__core.html#ae25605ee85ee9f332ef8c76fd1b4912f", null ],
     [ "concon_qp_fail", "namespacefitpack__core.html#a34253ec4cac375fd881ce164c7d6f3a5", null ],

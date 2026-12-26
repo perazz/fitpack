@@ -19,13 +19,16 @@ var fitpack__curves_8f90 =
     [ "fitpack_curves::curve_insert_knot_one", "namespacefitpack__curves.html#ad697886ef35b0160a31ad6d1b3213797", null ],
     [ "fitpack_curves::destroy", "namespacefitpack__curves.html#ab47c223cdfdb094f17fcd8db6cb1350c", null ],
     [ "fitpack_curves::fourier_coefficients", "namespacefitpack__curves.html#a8547123979b6f1542dd27c80173c6fd1", null ],
-    [ "fitpack_curves::grow_knot_storage", "namespacefitpack__curves.html#a0b26792808063c7ee78d2666d04e690b", null ],
+    [ "fitpack_curves::grow_knot_storage", "namespacefitpack__curves.html#abd8e1e07025d0a55dc0f756034fc7a9b", null ],
     [ "fitpack_curves::integral", "namespacefitpack__curves.html#a907da13d1bdf6c330e21ca96c4b1b7b0", null ],
     [ "fitpack_curves::interpolate_ends", "namespacefitpack__curves.html#a10edc6e7b69dfd31a18e39efa699ecd9", null ],
+    [ "fitpack_curves::interpolate_taut", "namespacefitpack__curves.html#ae38722e2e4cbc10e9152f5daf04ca201", null ],
     [ "fitpack_curves::interpolating_curve", "namespacefitpack__curves.html#a6aaf1708839635bd3a9d692dd9c3cde4", null ],
     [ "fitpack_curves::new_fit", "namespacefitpack__curves.html#ab9238428a925c15fff13da1cbfe3089b", null ],
     [ "fitpack_curves::new_from_points", "namespacefitpack__curves.html#a66a6d351e3d9165fdcf83b726947c5e9", null ],
     [ "fitpack_curves::new_points", "namespacefitpack__curves.html#a5180b3df72ea1293a7441d4de7dcf598", null ],
+    [ "fitpack_curves::set_cubic_interpolant", "namespacefitpack__curves.html#ac8e1c18bf39957bb8798f5df2e4a3df1", null ],
+    [ "fitpack_curves::start_cubic_interpolant", "namespacefitpack__curves.html#a545fe247158c37bbb1eef26faa3b1acb", null ],
     [ "fitpack_curves::zeros", "namespacefitpack__curves.html#a775612f44532e86d2844d2c74079f456", null ],
     [ "fitpack_curves::max_k", "namespacefitpack__curves.html#abbaa986ed59bf77bf438e8ca1620125a", null ]
 ];

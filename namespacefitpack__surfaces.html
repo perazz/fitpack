@@ -595,7 +595,7 @@ Here is the call graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Extract a 1D cross-section curve from the surface. </p>
-<p>If <code>along_y=.true.</code>, returns \( f(y) = s(u, y) \); otherwise \( g(x) = s(x, u) \). The result is a <a class="el" href="structfitpack__curves_1_1fitpack__curve.html" title="Univariate spline curve .">fitpack_curve</a> with the appropriate knots and coefficients.</p>
+<p>If <code>along_y=.true.</code>, returns \( f(y) = s(u, y) \); otherwise \( g(x) = s(x, u) \). The result is a <a class="el" href="structfitpack__curves_1_1fitpack__curve.html" title="Univariate spline curve .">fitpack_curve</a> with the appropriate knots and coefficients. It has no data points: its fits and interpolations return <code>FITPACK_INPUT_ERROR</code>.</p>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="namespacefitpack__core.html#aca69c8d7519a73e88f9a148c44bfd09d" title="Cross-section of a tensor-product spline: fix one axis (any dimension).">profil</a> </dd></dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>

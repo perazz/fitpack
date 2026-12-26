@@ -42,6 +42,7 @@ var classfp_periodic_curve =
     [ "interpolate", "classfp_periodic_curve.html#a9126ff83ea52ab58791f919cb05efab8", null ],
     [ "interpolate", "classfp_periodic_curve.html#a39c840fdfb800b345c43b9fb041e70f1", null ],
     [ "interpolate_ends", "classfp_periodic_curve.html#a30e667cc01f397141e9d7e85c227c57d", null ],
+    [ "interpolate_taut", "classfp_periodic_curve.html#a5a814af73e44263d2bca41501c039547", null ],
     [ "is_allocated", "classfp_periodic_curve.html#a620916278fd4c259472a4cdfbd73f91a", null ],
     [ "is_pointer", "classfp_periodic_curve.html#a6c1bc8857305b161bf356ac5a15564f0", null ],
     [ "least_squares", "classfp_periodic_curve.html#a55ff7c42052bc4f13328278007e7a298", null ],

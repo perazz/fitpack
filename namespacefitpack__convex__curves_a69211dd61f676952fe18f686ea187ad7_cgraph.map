@@ -1,7 +1,9 @@
 <map id="fitpack_convex_curves::convex_fit_least_squares" name="fitpack_convex_curves::convex_fit_least_squares">
-<area shape="rect" id="Node000001" title="Fit a least&#45;squares spline with convexity constraints on the current knots." alt="" coords="5,40,199,85"/>
-<area shape="rect" id="Node000002" href="$namespacefitpack__convex__curves.html#a19a70c815133f911a81332e6465ba81c" title=" " alt="" coords="247,5,416,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="198,45,234,42,229,44,199,50"/>
-<area shape="rect" id="Node000003" href="$namespacefitpack__convex__curves.html#a33e52e9b015c6f8681654477aae14811" title=" " alt="" coords="247,75,416,119"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="199,74,234,82,228,82,199,80"/>
+<area shape="rect" id="Node000001" title="Fit a least&#45;squares spline with convexity constraints on the current knots." alt="" coords="5,75,199,119"/>
+<area shape="rect" id="Node000002" href="$namespacefitpack__convex__curves.html#ae891c888ada72eaa359df00c731291b4" title="Grow the constraint flags and the workspace after knot insertion has grown the knot storage." alt="" coords="247,5,436,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="181,72,250,54,245,56,182,77"/>
+<area shape="rect" id="Node000003" href="$namespacefitpack__convex__curves.html#a19a70c815133f911a81332e6465ba81c" title=" " alt="" coords="257,75,426,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="199,94,243,96,238,98,200,100"/>
+<area shape="rect" id="Node000004" href="$namespacefitpack__convex__curves.html#a33e52e9b015c6f8681654477aae14811" title=" " alt="" coords="257,144,426,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="182,117,250,139,245,140,181,123"/>
 </map>

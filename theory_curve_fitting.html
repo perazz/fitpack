@@ -228,6 +228,27 @@ End Conditions of an Interpolating Cubic</h1>
 <p>and similar at \( x_m \). Each given derivative adds such a row to the interpolation equations \( s(x_i) = y_i \), and the matrix keeps its bandwidth of four. The Givens rotations of the least-squares fit solve it.</p>
 <dl class="section see"><dt>See also</dt><dd>de Boor, A Practical Guide to Splines, Ch. IV</dd></dl>
 <h1><a class="anchor" id="autotoc_md41"></a>
+Taut Splines</h1>
+<p>Near a steep change of the data, an interpolating cubic overshoots and has inflection points that the data do not have. A taut spline still passes through every point, but it has more knots there, and it bends more sharply. The routine <code>tautsp</code> offers the taut spline of the routine of the same name in de Boor's PPPACK, as an ordinary B-spline.</p>
+<p>Let \( d_i \) be the change of the slope of the data at \( x_i \), and</p>
+<p class="formulaDsp">
+\[    z_i = \frac{|d_{i+1}|}{|d_i| + |d_{i+1}|}, \qquad i = 2, \ldots, m-2
+\]
+</p>
+<p>A value near \( 1/2 \) means that the data bend evenly at both ends of the interval, and one cubic is enough. Outside \( [1/3, 2/3] \), the interval gets one more knot near the end with the sharper bend. The parameter \( \gamma \) controls this:</p>
+<ul>
+<li>\( \gamma = 0 \): no more knots. This is the spline of <code>curfit</code> with \( S = 0 \).</li>
+<li>\( 0 &lt; \gamma \le 3 \): more knots, but not in an interval where the data have an inflection ( \( d_i d_{i+1} &lt; 0 \)). A typical value is 2.5.</li>
+<li>\( 3 &lt; \gamma \le 6 \): also in these intervals, with the bend of \( \gamma - 3 \). A typical value is 5.5.</li>
+</ul>
+<p>The distance of the knot from the near end is \( \bar\gamma \min(z_i, 1-z_i) \) interval lengths, where \( \bar\gamma \) is \( \gamma \) or \( \gamma - 3 \). The spline has a continuous second derivative as long as this distance is not zero. It is zero where three points lie on a line and the next one does not: the two knots become a double knot, and \( s&#39;&#39; \) jumps there. Where two such lines meet, the knot is triple and \( s&#39; \) jumps.</p>
+<p>The figure shows a step between two lines. The dotted lines are the double knots.</p>
+<div class="image">
+<img src="taut_spline.png" alt=""/>
+<div class="caption">
+Interpolation of a step with gamma=0 and gamma=2.5</div></div>
+<dl class="section see"><dt>See also</dt><dd>de Boor, A Practical Guide to Splines, Ch. XVI</dd></dl>
+<h1><a class="anchor" id="autotoc_md42"></a>
 Periodic Splines</h1>
 <p>When the data represent a function that is periodic on \( [x_1, x_m] \) (for example, angular measurements as a function of time), the fitted spline should satisfy periodicity constraints:</p>
 <p class="formulaDsp">
@@ -243,7 +264,7 @@ Periodic Splines</h1>
 <p>This reduces the number of free coefficients from \( n \) to \( n - k \). The modified least-squares problem is solved with the same Givens rotation approach.</p>
 <p>FITPACK's <code>percur</code> routine implements automatic-knot periodic curve fitting. The corresponding type is <code>fitpack_periodic_curve</code>.</p>
 <dl class="section see"><dt>See also</dt><dd>Dierckx, Ch. 6, &sect;6.1 (pp. 105&ndash;114)</dd></dl>
-<h1><a class="anchor" id="autotoc_md42"></a>
+<h1><a class="anchor" id="autotoc_md43"></a>
 Parametric Curves</h1>
 <p>A parametric curve in \( \mathbb{R}^d \) is defined by \( d \) coordinate functions of a common parameter \( u \):</p>
 <p class="formulaDsp">
@@ -251,7 +272,7 @@ Parametric Curves</h1>
 \]
 </p>
 <p>Given data points \( \mathbf{x}_i \in \mathbb{R}^d \) for \( i = 1, \ldots, m \), the first step is to assign parameter values \( u_i \).</p>
-<h2><a class="anchor" id="autotoc_md43"></a>
+<h2><a class="anchor" id="autotoc_md44"></a>
 Chord-Length Parameterization</h2>
 <p>The default choice is cumulative chord length:</p>
 <p class="formulaDsp">
@@ -260,7 +281,7 @@ Chord-Length Parameterization</h2>
 \]
 </p>
 <p>This ensures that parameter increments are proportional to the spacing between successive data points, preventing bunching in regions of high curvature.</p>
-<h2><a class="anchor" id="autotoc_md44"></a>
+<h2><a class="anchor" id="autotoc_md45"></a>
 Shared Knot Vector</h2>
 <p>All \( d \) component splines \( s_j(u) \) share the same knot vector \( \mathbf{t} \) and degree \( k \). The smoothing problem becomes: minimize</p>
 <p class="formulaDsp">
@@ -270,7 +291,7 @@ Shared Knot Vector</h2>
 \]
 </p>
 <p>FITPACK's <code>parcur</code> routine handles this by solving \( d \) coupled least-squares problems with a common knot vector.</p>
-<h2><a class="anchor" id="autotoc_md45"></a>
+<h2><a class="anchor" id="autotoc_md46"></a>
 Closed Curves</h2>
 <p>For closed parametric curves, the spline must satisfy periodic boundary conditions in every component:</p>
 <p class="formulaDsp">
@@ -278,7 +299,7 @@ Closed Curves</h2>
 \]
 </p>
 <p>This is implemented by <code>clocur</code> (type <code>fitpack_closed_curve</code>).</p>
-<h2><a class="anchor" id="autotoc_md46"></a>
+<h2><a class="anchor" id="autotoc_md47"></a>
 Endpoint Constraints</h2>
 <p>In some applications, the tangent vector or higher derivatives at the curve endpoints are prescribed. FITPACK's <code>concur</code> routine supports derivative constraints of the form:</p>
 <p class="formulaDsp">
@@ -287,10 +308,10 @@ Endpoint Constraints</h2>
 </p>
 <p>for selected orders \( l \) and components \( j \), implemented by <code>fitpack_constrained_curve</code>.</p>
 <dl class="section see"><dt>See also</dt><dd>Dierckx, Ch. 9 (pp. 199&ndash;228)</dd></dl>
-<h1><a class="anchor" id="autotoc_md47"></a>
+<h1><a class="anchor" id="autotoc_md48"></a>
 Convexity-Constrained Fitting</h1>
 <p>In many applications the fitted curve must be shape-preserving: convex data should produce a convex spline, concave data a concave spline. FITPACK supports local convexity constraints via the second derivative.</p>
-<h2><a class="anchor" id="autotoc_md48"></a>
+<h2><a class="anchor" id="autotoc_md49"></a>
 B-Spline Coefficient Conditions</h2>
 <p>A spline \( s(x) \) of degree \( k \geq 2 \) is convex on an interval if and only if \( s&#39;&#39;(x) \geq 0 \) there. For B-splines, this translates into conditions on the second-order divided differences of the coefficients:</p>
 <p class="formulaDsp">
@@ -298,7 +319,7 @@ B-Spline Coefficient Conditions</h2>
 \]
 </p>
 <p>for all \( j \) whose corresponding B-splines overlap the interval. Concavity requires \( \Delta^2 c_j \leq 0 \).</p>
-<h2><a class="anchor" id="autotoc_md49"></a>
+<h2><a class="anchor" id="autotoc_md50"></a>
 Per-Interval Convexity Flags</h2>
 <p>FITPACK allows the user to specify convexity constraints independently for each data interval via a flag vector \( v_i \):</p>
 <table class="markdownTable">
@@ -311,7 +332,7 @@ Per-Interval Convexity Flags</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">\( 0 \)   </td><td class="markdownTableBodyNone">No constraint (the spline is free)   </td></tr>
 </table>
-<h2><a class="anchor" id="autotoc_md50"></a>
+<h2><a class="anchor" id="autotoc_md51"></a>
 Quadratic Programming Formulation</h2>
 <p>The constrained fitting problem becomes a quadratic program (QP): minimize the roughness integral (or weighted residual) subject to the linear inequality constraints on \( \Delta^2 c_j \) and the smoothing constraint \( f_p \leq S \). FITPACK solves this QP iteratively, combining the adaptive knot strategy with active-set management for the convexity constraints.</p>
 <p>Two routines are provided:</p>
@@ -320,7 +341,7 @@ Quadratic Programming Formulation</h2>
 <li><b><code>cocosp</code></b>: fixed knot vector with convexity constraints. The user supplies the knots and the routine solves the constrained least-squares problem.</li>
 </ul>
 <dl class="section see"><dt>See also</dt><dd>Dierckx, Ch. 8, &sect;8.3&ndash;8.4 (pp. 173&ndash;196)</dd></dl>
-<h1><a class="anchor" id="autotoc_md51"></a>
+<h1><a class="anchor" id="autotoc_md52"></a>
 Summary</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -332,18 +353,20 @@ Summary</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Interpolation with end conditions   </td><td class="markdownTableBodyNone"><code>cubspl</code>   </td><td class="markdownTableBodyNone"><code>fitpack_curve</code>   </td><td class="markdownTableBodyNone">Condition at each end    </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Taut interpolation   </td><td class="markdownTableBodyNone"><code>tautsp</code>   </td><td class="markdownTableBodyNone"><code>fitpack_curve</code>   </td><td class="markdownTableBodyNone">Tautness \( \gamma \)    </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Fixed-knot least-squares   </td><td class="markdownTableBodyNone"><code>curfit</code>   </td><td class="markdownTableBodyNone"><code>fitpack_curve</code>   </td><td class="markdownTableBodyNone">User knot vector    </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Periodic smoothing   </td><td class="markdownTableBodyNone"><code>percur</code>   </td><td class="markdownTableBodyNone"><code>fitpack_periodic_curve</code>   </td><td class="markdownTableBodyNone">Smoothing factor \( S \)    </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Open parametric   </td><td class="markdownTableBodyNone"><code>parcur</code>   </td><td class="markdownTableBodyNone"><code>fitpack_parametric_curve</code>   </td><td class="markdownTableBodyNone">Smoothing factor \( S \)    </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Closed parametric   </td><td class="markdownTableBodyNone"><code>clocur</code>   </td><td class="markdownTableBodyNone"><code>fitpack_closed_curve</code>   </td><td class="markdownTableBodyNone">Smoothing factor \( S \)    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Endpoint-constrained   </td><td class="markdownTableBodyNone"><code>concur</code>   </td><td class="markdownTableBodyNone"><code>fitpack_constrained_curve</code>   </td><td class="markdownTableBodyNone">Derivative values    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Convex (auto knots)   </td><td class="markdownTableBodyNone"><code>concon</code>   </td><td class="markdownTableBodyNone"><code>fitpack_convex_curve</code>   </td><td class="markdownTableBodyNone">Convexity flags \( v_i \)    </td></tr>
+<td class="markdownTableBodyNone">Endpoint-constrained   </td><td class="markdownTableBodyNone"><code>concur</code>   </td><td class="markdownTableBodyNone"><code>fitpack_constrained_curve</code>   </td><td class="markdownTableBodyNone">Derivative values    </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Convex (auto knots)   </td><td class="markdownTableBodyNone"><code>concon</code>   </td><td class="markdownTableBodyNone"><code>fitpack_convex_curve</code>   </td><td class="markdownTableBodyNone">Convexity flags \( v_i \)    </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Convex (fixed knots)   </td><td class="markdownTableBodyNone"><code>cocosp</code>   </td><td class="markdownTableBodyNone">&mdash;   </td><td class="markdownTableBodyNone">Convexity flags \( v_i \)   </td></tr>
 </table>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="theory_bsplines.html">B-Spline Foundations</a> </dd>

@@ -1,0 +1,4 @@
+<map id="fpCurve::interpolate_taut" name="fpCurve::interpolate_taut">
+<area shape="rect" id="Node000001" title="Taut interpolating cubic. gamma: from 0.0 (the cubic of interpolate) to 6.0." alt="" coords="5,29,190,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="65,28,60,20,64,11,77,5,98,3,119,5,133,14,127,14,118,10,97,8,79,10,68,15,66,20,70,29"/>
+</map>

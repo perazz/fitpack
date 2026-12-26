@@ -1,5 +1,17 @@
 var NAVTREEINDEX7 =
 {
+"namespacefitpack__curves__c__types.html":[14,0,8],
+"namespacefitpack__curves__c__types.html#a6df8873d2ab61d94d7cccf657d409ea8":[14,0,8,10],
+"namespacefitpack__curves__c__types.html#a861ca7514b2e11d5be44983da22b807a":[14,0,8,3],
+"namespacefitpack__curves__c__types.html#aa6cf4bd033299d7e46f7e87a63e1c0e0":[14,0,8,8],
+"namespacefitpack__curves__c__types.html#abdf1af6d9888100db0e533c0b3d816d1":[14,0,8,5],
+"namespacefitpack__curves__c__types.html#ac4e388d3734c5a212f8d6fd69a73b9e6":[14,0,8,6],
+"namespacefitpack__curves__c__types.html#adb3d07ea844272797fbde7e78bf9afb1":[14,0,8,9],
+"namespacefitpack__curves__c__types.html#af41f75b71e16eaf50eab2626dfb3e565":[14,0,8,4],
+"namespacefitpack__curves__c__types.html#af9cd24b1354e3bc2c810e2abce05a7b9":[14,0,8,7],
+"namespacefitpack__fitters.html":[14,0,9],
+"namespacefitpack__fitters.html#a21b7b2ea160ba8920eb98fdb1a7260ad":[14,0,9,6],
+"namespacefitpack__fitters.html#a313f62bf3e894f3a50066b3513dc45a2":[14,0,9,5],
 "namespacefitpack__fitters.html#a627282de0a389ddfcbd961bc8eb2497e":[14,0,9,9],
 "namespacefitpack__fitters.html#a7e4442da15bd9575206116a727e81ee6":[14,0,9,8],
 "namespacefitpack__fitters.html#aaf9f20b5c91d3012959683f942f7f7c1":[14,0,9,10],
@@ -237,17 +249,5 @@ var NAVTREEINDEX7 =
 "namespacefitpack__gridded__surfaces.html#a309786ade281b23c65b2180d668ce520":[14,0,22,16],
 "namespacefitpack__gridded__surfaces.html#a385bac10c12cad35888cea6ab13d7eab":[14,0,22,20],
 "namespacefitpack__gridded__surfaces.html#a3d51ee07d2b34354c07ac4e25f766774":[14,0,22,15],
-"namespacefitpack__gridded__surfaces.html#a4610ab416c403997749fbea808dda04e":[14,0,22,4],
-"namespacefitpack__gridded__surfaces.html#a4c3791ec63a70fd9f9a43a15b574be1e":[14,0,22,7],
-"namespacefitpack__gridded__surfaces.html#a6274e7209e369b17f2afad6f71e04af1":[14,0,22,18],
-"namespacefitpack__gridded__surfaces.html#a670113381515013dc2e7305364d5b673":[14,0,22,14],
-"namespacefitpack__gridded__surfaces.html#a77d8fdd01d1cb95975208f2a60c55ebb":[14,0,22,3],
-"namespacefitpack__gridded__surfaces.html#a91250de8d5ad7db948ed315505c938c6":[14,0,22,8],
-"namespacefitpack__gridded__surfaces.html#aa42cf56f425119e72dc8b48881b0fb58":[14,0,22,19],
-"namespacefitpack__gridded__surfaces.html#ab509ac3f04b8a4a07a5cd22b95594334":[14,0,22,11],
-"namespacefitpack__gridded__surfaces.html#acda627bb6ea49281950bad3febdef1f3":[14,0,22,17],
-"namespacefitpack__gridded__surfaces.html#ad5da38fc48716a946de3b241328cc862":[14,0,22,13],
-"namespacefitpack__gridded__surfaces.html#adc481ae65be18cc6bbff4991406deb42":[14,0,22,5],
-"namespacefitpack__gridded__surfaces.html#ade6d0e101da7c398355018b346c97085":[14,0,22,10],
-"namespacefitpack__gridded__surfaces.html#ae605ac62fb4c1c2631800094801dd946":[14,0,22,1]
+"namespacefitpack__gridded__surfaces.html#a4610ab416c403997749fbea808dda04e":[14,0,22,4]
 };

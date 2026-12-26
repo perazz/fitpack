@@ -187,6 +187,9 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memitem:ac3fa9e2b509d743e412cc2473a38e694" id="r_ac3fa9e2b509d743e412cc2473a38e694"><td class="memItemLeft" align="right" valign="top">pure subroutine, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac3fa9e2b509d743e412cc2473a38e694">cubspl</a> (m, x, y, left, right, dleft, dright, nest, n, t, c, wrk, ier)</td></tr>
 <tr class="memdesc:ac3fa9e2b509d743e412cc2473a38e694"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interpolating cubic spline with one condition at each end.  <br /></td></tr>
 <tr class="separator:ac3fa9e2b509d743e412cc2473a38e694"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a43debb1becec1796f19fae4a5e8ee91a" id="r_a43debb1becec1796f19fae4a5e8ee91a"><td class="memItemLeft" align="right" valign="top">pure subroutine, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a43debb1becec1796f19fae4a5e8ee91a">tautsp</a> (m, x, y, gamma, nest, n, t, c, wrk, ier)</td></tr>
+<tr class="memdesc:a43debb1becec1796f19fae4a5e8ee91a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Taut cubic spline interpolant.  <br /></td></tr>
+<tr class="separator:a43debb1becec1796f19fae4a5e8ee91a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a47a39601be6f179193f5d0a7fa3ef571" id="r_a47a39601be6f179193f5d0a7fa3ef571"><td class="memItemLeft" align="right" valign="top">pure real(<a class="el" href="#ae6ce471487dec031d833fc0e5dfdb065">fp_real</a>) function, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a47a39601be6f179193f5d0a7fa3ef571">dblint</a> (dims, t, n, c, k, xb, xe)</td></tr>
 <tr class="memdesc:a47a39601be6f179193f5d0a7fa3ef571"><td class="mdescLeft">&#160;</td><td class="mdescRight">Integral of a tensor-product spline over an axis-aligned box (any dimension).  <br /></td></tr>
 <tr class="separator:a47a39601be6f179193f5d0a7fa3ef571"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -16883,12 +16886,12 @@ Here is the call graph for this function:</div>
 <p>Locates all real roots of a cubic spline ( \( k = 3 \)) by reducing the problem to finding zeros of the cubic polynomial on each knot interval \( [t_l, t_{l+1}] \). Uses continuity of the spline and its derivative to propagate endpoint values across intervals, calling fpcuro for each cubic piece.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">t</td><td>Knot positions (length \( n \)). Must satisfy \( n \ge 8 \). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">t</td><td>Knot positions (length \( n \)). Must satisfy \( n \ge 8 \). A knot inside the range can be multiple. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">n</td><td>Total number of knots. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">c</td><td>B-spline coefficients (length \( n \)). </td></tr>
     <tr><td class="paramdir">[out]</td><td class="paramname">zeros</td><td>Array of zeros found (length <code>mest</code>). </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">mest</td><td>Maximum number of zeros that can be stored. </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">m</td><td>Actual number of zeros found. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">m</td><td>Actual number of zeros found; 0 for invalid input data. </td></tr>
     <tr><td class="paramdir">[out]</td><td class="paramname">ier</td><td>Error flag:<ul>
 <li><code>0</code>: normal return.</li>
 <li><code>1</code>: number of zeros exceeds <code>mest</code>.</li>
@@ -16905,23 +16908,25 @@ Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="namespacefitpack__core_ab82db7c6b3d5abc2ace2c6e76ec168d7_cgraph.png" border="0" usemap="#anamespacefitpack__core_ab82db7c6b3d5abc2ace2c6e76ec168d7_cgraph" alt=""/></div>
 <map name="anamespacefitpack__core_ab82db7c6b3d5abc2ace2c6e76ec168d7_cgraph" id="anamespacefitpack__core_ab82db7c6b3d5abc2ace2c6e76ec168d7_cgraph">
-<area shape="rect" title="Find the zeros of a cubic spline &#160;given in B&#45;spline representation." alt="" coords="5,112,155,140"/>
+<area shape="rect" title="Find the zeros of a cubic spline &#160;given in B&#45;spline representation." alt="" coords="5,143,155,170"/>
 <area shape="rect" href="namespacefitpack__core.html#a44e0185b61cf87f55a1a6ffb9f10fb98" title="Test whether two reals are equal within machine precision." alt="" coords="571,29,716,57"/>
-<area shape="poly" title=" " alt="" coords="103,109,147,85,202,65,295,47,390,37,480,34,558,37,553,38,480,40,391,42,296,52,203,70,150,90,105,114"/>
+<area shape="poly" title=" " alt="" coords="93,140,138,101,169,80,202,65,247,51,294,41,389,29,479,27,558,33,553,34,479,33,389,35,295,46,248,56,204,70,171,85,142,105,97,144"/>
 <area shape="rect" href="namespacefitpack__core.html#a91926262dc58e19b1b4345d9696c90db" title="In&#45;place quicksort with optional index tracking." alt="" coords="203,104,355,148"/>
-<area shape="poly" title=" " alt="" coords="154,123,190,125,185,127,155,128"/>
+<area shape="poly" title=" " alt="" coords="154,142,190,139,185,141,156,148"/>
 <area shape="rect" href="namespacefitpack__core.html#aef57b5a3a930e0c3aa2eeb311b571aa6" title="Find the real zeros of a cubic polynomial." alt="" coords="204,172,354,200"/>
-<area shape="poly" title=" " alt="" coords="129,138,218,166,214,168,128,143"/>
+<area shape="poly" title=" " alt="" coords="155,165,192,172,187,173,155,170"/>
+<area shape="rect" href="fitpack__core_8_f90.html#a307540b69d677e9f50dfb38b5fe3faca" title=" " alt="" coords="214,224,344,252"/>
+<area shape="poly" title=" " alt="" coords="112,168,204,209,223,218,218,218,202,214,111,174"/>
 <area shape="poly" title=" " alt="" coords="611,28,606,20,610,11,623,5,644,3,666,5,679,14,674,14,664,10,643,8,624,10,614,15,611,20,616,30"/>
 <area shape="poly" title=" " alt="" coords="244,102,243,93,249,85,261,79,279,77,298,79,311,88,306,88,296,84,279,82,262,84,252,89,248,95,249,104"/>
 <area shape="rect" href="fitpack__core_8_f90.html#a6e2d25f0c47b08f7fced619525b1a825" title=" " alt="" coords="403,108,511,136"/>
-<area shape="poly" title=" " alt="" coords="355,121,390,123,385,124,355,127"/>
+<area shape="poly" title=" " alt="" coords="355,121,390,123,385,124,356,127"/>
 <area shape="poly" title=" " alt="" coords="484,105,558,69,579,63,584,62,560,74,486,110"/>
-<area shape="poly" title=" " alt="" coords="426,106,421,99,425,90,437,83,457,81,478,84,491,93,486,92,477,89,457,87,439,89,429,93,426,99,431,108"/>
+<area shape="poly" title=" " alt="" coords="426,107,421,99,425,90,437,83,457,81,478,84,491,93,486,92,477,89,457,87,439,89,429,93,426,99,431,108"/>
 <area shape="rect" href="namespacefitpack__core.html#ab9e559a7491e780d631b07d895b4ff98" title="Test &#160;(strict greater&#45;than)." alt="" coords="565,107,722,134"/>
-<area shape="poly" title=" " alt="" coords="511,119,552,121,547,121,512,124"/>
+<area shape="poly" title=" " alt="" coords="511,119,552,121,547,122,512,124"/>
 <area shape="rect" href="namespacefitpack__core.html#a69c35a8032dd7dfa0b593ce00610d36f" title="Test &#160;(strict less&#45;than)." alt="" coords="559,183,728,210"/>
-<area shape="poly" title=" " alt="" coords="494,134,595,177,590,176,493,139"/>
+<area shape="poly" title=" " alt="" coords="494,134,595,176,590,176,493,139"/>
 <area shape="poly" title=" " alt="" coords="611,105,606,98,610,88,623,82,644,80,666,83,679,92,674,91,664,88,643,85,624,87,614,92,611,97,616,107"/>
 <area shape="poly" title=" " alt="" coords="611,181,606,174,610,164,623,158,644,156,666,159,679,168,674,167,664,164,643,161,624,163,614,168,611,173,616,183"/>
 </map>
@@ -17365,6 +17370,117 @@ Here is the call graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Swap two integer values in place. </p>
+
+</div>
+</div>
+<a id="a43debb1becec1796f19fae4a5e8ee91a" name="a43debb1becec1796f19fae4a5e8ee91a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a43debb1becec1796f19fae4a5e8ee91a">&#9670;&#160;</a></span>tautsp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">pure subroutine, public fitpack_core::tautsp </td>
+          <td>(</td>
+          <td class="paramtype">integer(<a class="el" href="#a813df3760ab07292679bf3d7384ddcb7">fp_size</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>m</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="#ae6ce471487dec031d833fc0e5dfdb065">fp_real</a>), dimension(m), intent(in)</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="#ae6ce471487dec031d833fc0e5dfdb065">fp_real</a>), dimension(m), intent(in)</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="#ae6ce471487dec031d833fc0e5dfdb065">fp_real</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>gamma</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer(<a class="el" href="#a813df3760ab07292679bf3d7384ddcb7">fp_size</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>nest</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer(<a class="el" href="#a813df3760ab07292679bf3d7384ddcb7">fp_size</a>), intent(out)</td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="#ae6ce471487dec031d833fc0e5dfdb065">fp_real</a>), dimension(nest), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>t</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="#ae6ce471487dec031d833fc0e5dfdb065">fp_real</a>), dimension(nest), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>c</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="#ae6ce471487dec031d833fc0e5dfdb065">fp_real</a>), dimension(2*m,7), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>wrk</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer(<a class="el" href="#ab2b42bf8ab592eaa2ea37a333fd10f54">fp_flag</a>), intent(out)</td>          <td class="paramname"><span class="paramname"><em>ier</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Taut cubic spline interpolant. </p>
+<p>Determines a cubic spline \( s(x) \) on \( [x_1, x_m] \) with \( s(x_i) = y_i \), without the wiggles and the overshoot of the plain cubic interpolant near rapid changes of the data. This is <code>tautsp</code> in de Boor's PPPACK, with the spline in its B-spline representation.</p>
+<p>With \( d_i \) the change of the slope of the data at \( x_i \), and \( z_i = |d_{i+1}|/(|d_i|+|d_{i+1}|) \), an interval \( i = 2,\ldots,m-2 \) gets one more knot if \( z_i \) is outside \( [1/3,2/3] \):</p>
+<ul>
+<li>\( \gamma = 0 \): no interval. The spline is the plain interpolant, not-a-knot at both ends.</li>
+<li>\( 0 &lt; \gamma \le 3 \): the intervals without an inflection of the data ( \( d_i\,d_{i+1} \ge 0 \)). The larger \( \gamma \), the sharper the bend. 2.5 is a typical value.</li>
+<li>\( 3 &lt; \gamma \le 6 \): any interval, with the bend of \( \gamma-3 \). 5.5 is a typical value.</li>
+</ul>
+<p>The spline bends between the knot and the near end of the interval, which are \( w = \bar\gamma\,\min(z_i,1-z_i) \) interval lengths apart ( \( \bar\gamma \) is \( \gamma \) or \( \gamma-3 \)). At \( w = 0 \), with three data points in a line, the two coincide in a double knot, where \( s&#39;&#39; \) jumps. If the point is also the end of a line at its other side, the knot is triple, and \( s&#39; \) jumps: the spline follows the two lines. Everywhere else, \( s&#39;&#39; \) is continuous.</p>
+<p>The unknowns are the second derivatives at the data points. The equations are the continuity of \( s&#39; \) at the interior points, and that of \( s&#39;&#39;&#39; \) at \( x_2 \) and \( x_{m-1} \), which are not knots.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">m</td><td>Number of data points, \( m \ge 4 \). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>Abscissae \( x_1 &lt; x_2 &lt; \cdots &lt; x_m \). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">y</td><td>Ordinates \( y_1, y_2, \ldots, y_m \). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">gamma</td><td>Tautness, \( 0 \le \gamma \le 6 \). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">nest</td><td>Dimension of <code>t</code> and <code>c</code>; <code>nest=2*m+1</code> always suffices. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">n</td><td>Total number of knots; 0 on error. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">t</td><td>Knot positions (length <code>nest</code>). On exit: <code>t(1:n)</code>. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">c</td><td>B-spline coefficients (length <code>nest</code>). On exit: <code>c(1:n-4)</code>. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">wrk</td><td>Real workspace, length \( \ge 14\,m \). </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">ier</td><td>Error flag:<ul>
+<li><code>-1</code>: normal return.</li>
+<li><code>1</code>: <code>nest</code> too small.</li>
+<li><code>10</code>: invalid input data.</li>
+</ul>
+</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section see"><dt>See also</dt><dd>de Boor, A Practical Guide to Splines, Ch. XVI (taut splines); <a class="el" href="#ac3fa9e2b509d743e412cc2473a38e694" title="Interpolating cubic spline with one condition at each end.">cubspl</a> </dd></dl>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="namespacefitpack__core_a43debb1becec1796f19fae4a5e8ee91a_cgraph.png" border="0" usemap="#anamespacefitpack__core_a43debb1becec1796f19fae4a5e8ee91a_cgraph" alt=""/></div>
+<map name="anamespacefitpack__core_a43debb1becec1796f19fae4a5e8ee91a_cgraph" id="anamespacefitpack__core_a43debb1becec1796f19fae4a5e8ee91a_cgraph">
+<area shape="rect" title="Taut cubic spline interpolant." alt="" coords="5,56,155,84"/>
+<area shape="rect" href="fitpack__core_8_f90.html#a143009b0c8ea813ef0f74faa0e8edfa2" title="Shape of the spline in an interval, for its left (1) and right (2) end: with the second derivatives d..." alt="" coords="262,5,316,33"/>
+<area shape="poly" title=" " alt="" coords="139,53,249,27,245,31,141,58"/>
+<area shape="rect" href="namespacefitpack__core.html#a44e0185b61cf87f55a1a6ffb9f10fb98" title="Test whether two reals are equal within machine precision." alt="" coords="423,56,567,84"/>
+<area shape="poly" title=" " alt="" coords="155,67,408,67,407,72,155,72"/>
+<area shape="rect" href="namespacefitpack__core.html#a2509dd629f972935555488cd2db1bff2" title="Test whether two reals differ beyond machine precision." alt="" coords="203,131,375,158"/>
+<area shape="poly" title=" " alt="" coords="122,82,235,123,231,126,121,87"/>
+<area shape="poly" title=" " alt="" coords="316,23,424,51,418,52,316,28"/>
+<area shape="poly" title=" " alt="" coords="459,55,454,47,458,37,472,31,495,29,520,32,534,41,529,40,518,37,495,35,474,37,462,41,459,47,464,56"/>
+<area shape="poly" title=" " alt="" coords="329,128,437,90,443,89,330,133"/>
+<area shape="poly" title=" " alt="" coords="253,129,248,122,252,112,266,106,289,104,313,107,328,116,322,115,312,112,289,109,267,111,256,116,253,121,258,131"/>
+</map>
+</div>
 
 </div>
 </div>

@@ -1,0 +1,9 @@
+<map id="fitpack_curves::interpolate_taut" name="fitpack_curves::interpolate_taut">
+<area shape="rect" id="Node000001" title="Interpolate the data points with a taut cubic spline." alt="" coords="5,83,233,111"/>
+<area shape="rect" id="Node000002" href="$namespacefitpack__curves.html#abd8e1e07025d0a55dc0f756034fc7a9b" title="Grow the knots, the coefficients and the workspaces of a fit to at least min_nest knots." alt="" coords="281,5,436,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="168,80,268,53,263,56,170,85"/>
+<area shape="rect" id="Node000003" href="$namespacefitpack__curves.html#ac8e1c18bf39957bb8798f5df2e4a3df1" title="The degree, smoothing and residual of a curve after interpolate_ends or interpolate_taut." alt="" coords="287,75,430,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="233,94,274,96,268,98,234,100"/>
+<area shape="rect" id="Node000004" href="$namespacefitpack__curves.html#a545fe247158c37bbb1eef26faa3b1acb" title="Remove the spline of a curve before interpolate_ends or interpolate_taut." alt="" coords="282,144,435,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="170,109,269,139,264,141,169,114"/>
+</map>

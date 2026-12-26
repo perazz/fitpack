@@ -1,5 +1,7 @@
 <map id="fitpack_convex_curves::convex_fit_automatic_knots" name="fitpack_convex_curves::convex_fit_automatic_knots">
-<area shape="rect" id="Node000001" title="Fit a smoothing spline with convexity constraints and automatic knot placement." alt="" coords="5,5,218,50"/>
-<area shape="rect" id="Node000002" href="$namespacefitpack__convex__curves.html#a33e52e9b015c6f8681654477aae14811" title=" " alt="" coords="266,5,435,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="218,25,253,28,247,28,218,30"/>
+<area shape="rect" id="Node000001" title="Fit a smoothing spline with convexity constraints and automatic knot placement." alt="" coords="5,40,218,85"/>
+<area shape="rect" id="Node000002" href="$namespacefitpack__convex__curves.html#ae891c888ada72eaa359df00c731291b4" title="Grow the constraint flags and the workspace after knot insertion has grown the knot storage." alt="" coords="266,5,455,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="218,45,253,42,248,44,219,50"/>
+<area shape="rect" id="Node000003" href="$namespacefitpack__convex__curves.html#a33e52e9b015c6f8681654477aae14811" title=" " alt="" coords="276,75,445,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="218,75,263,83,258,83,218,80"/>
 </map>

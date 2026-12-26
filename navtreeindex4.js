@@ -1,5 +1,10 @@
 var NAVTREEINDEX4 =
 {
+"functions_i.html":[15,3,0,8],
+"functions_k.html":[15,3,0,9],
+"functions_l.html":[15,3,0,10],
+"functions_m.html":[15,3,0,11],
+"functions_n.html":[15,3,0,12],
 "functions_o.html":[15,3,0,13],
 "functions_p.html":[15,3,0,14],
 "functions_r.html":[15,3,0,15],
@@ -244,10 +249,5 @@ var NAVTREEINDEX4 =
 "interfacefitpack__parametric__curves__c_1_1f__associated.html#a40c95fdc8beee7a87475b7b2c649ee6d":[14,0,26,0,1],
 "interfacefitpack__parametric__curves__c_1_1f__associated.html#a40c95fdc8beee7a87475b7b2c649ee6d":[15,0,24,0,1],
 "interfacefitpack__parametric__curves__c_1_1f__associated.html#ae0b34155e8d1c10a72588694bf7d198d":[14,0,26,0,2],
-"interfacefitpack__parametric__curves__c_1_1f__associated.html#ae0b34155e8d1c10a72588694bf7d198d":[15,0,24,0,2],
-"interfacefitpack__parametric__curves__c_1_1f__pointer.html":[14,0,26,1],
-"interfacefitpack__parametric__curves__c_1_1f__pointer.html":[15,0,24,1],
-"interfacefitpack__parametric__curves__c_1_1f__pointer.html#a71fa732cff56ef1f0e32867935fd9ab1":[14,0,26,1,0],
-"interfacefitpack__parametric__curves__c_1_1f__pointer.html#a71fa732cff56ef1f0e32867935fd9ab1":[15,0,24,1,0],
-"interfacefitpack__parametric__curves__c_1_1f__pointer.html#a84d2425708b593af4921933825905584":[14,0,26,1,2]
+"interfacefitpack__parametric__curves__c_1_1f__associated.html#ae0b34155e8d1c10a72588694bf7d198d":[15,0,24,0,2]
 };

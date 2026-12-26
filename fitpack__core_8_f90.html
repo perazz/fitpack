@@ -196,6 +196,12 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memitem:a81703b7f1d1774c5f23f873c29c587a4" id="r_a81703b7f1d1774c5f23f873c29c587a4"><td class="memItemLeft" align="right" valign="top">pure subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a81703b7f1d1774c5f23f873c29c587a4">end_row</a> (condition, derivative, h1, h2, row, rhs)</td></tr>
 <tr class="memdesc:a81703b7f1d1774c5f23f873c29c587a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Row of a derivative at the left end, scaled to coefficients of order one.  <br /></td></tr>
 <tr class="separator:a81703b7f1d1774c5f23f873c29c587a4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a43debb1becec1796f19fae4a5e8ee91a" id="r_a43debb1becec1796f19fae4a5e8ee91a"><td class="memItemLeft" align="right" valign="top">pure subroutine, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacefitpack__core.html#a43debb1becec1796f19fae4a5e8ee91a">fitpack_core::tautsp</a> (m, x, y, gamma, nest, n, t, c, wrk, ier)</td></tr>
+<tr class="memdesc:a43debb1becec1796f19fae4a5e8ee91a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Taut cubic spline interpolant.  <br /></td></tr>
+<tr class="separator:a43debb1becec1796f19fae4a5e8ee91a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a143009b0c8ea813ef0f74faa0e8edfa2" id="r_a143009b0c8ea813ef0f74faa0e8edfa2"><td class="memItemLeft" align="right" valign="top">pure subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a143009b0c8ea813ef0f74faa0e8edfa2">bend</a> (z, r, e, p, q)</td></tr>
+<tr class="memdesc:a143009b0c8ea813ef0f74faa0e8edfa2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shape of the spline in an interval, for its left (1) and right (2) end: with the second derivatives d2 at the ends, the slope is that of the data minus h*(e(1)*d2(1)+r(2)*d2(2)) at the left end, and plus h*(r(1)*d2(1)+e(2)*d2(2)) at the right end. Next to an end, the second derivative goes to zero as in a cubic with a p times shorter interval; its third derivative away from the bend is q times that of a cubic.  <br /></td></tr>
+<tr class="separator:a143009b0c8ea813ef0f74faa0e8edfa2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a47a39601be6f179193f5d0a7fa3ef571" id="r_a47a39601be6f179193f5d0a7fa3ef571"><td class="memItemLeft" align="right" valign="top">pure real(<a class="el" href="namespacefitpack__core.html#ae6ce471487dec031d833fc0e5dfdb065">fp_real</a>) function, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacefitpack__core.html#a47a39601be6f179193f5d0a7fa3ef571">fitpack_core::dblint</a> (dims, t, n, c, k, xb, xe)</td></tr>
 <tr class="memdesc:a47a39601be6f179193f5d0a7fa3ef571"><td class="mdescLeft">&#160;</td><td class="mdescRight">Integral of a tensor-product spline over an axis-aligned box (any dimension).  <br /></td></tr>
 <tr class="separator:a47a39601be6f179193f5d0a7fa3ef571"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -490,6 +496,8 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memitem:ab82db7c6b3d5abc2ace2c6e76ec168d7" id="r_ab82db7c6b3d5abc2ace2c6e76ec168d7"><td class="memItemLeft" align="right" valign="top">pure subroutine, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacefitpack__core.html#ab82db7c6b3d5abc2ace2c6e76ec168d7">fitpack_core::sproot</a> (t, n, c, zeros, mest, m, ier)</td></tr>
 <tr class="memdesc:ab82db7c6b3d5abc2ace2c6e76ec168d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Find the zeros of a cubic spline \( s(x) \) given in B-spline representation.  <br /></td></tr>
 <tr class="separator:ab82db7c6b3d5abc2ace2c6e76ec168d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a307540b69d677e9f50dfb38b5fe3faca" id="r_a307540b69d677e9f50dfb38b5fe3faca"><td class="memItemLeft" align="right" valign="top">pure subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a307540b69d677e9f50dfb38b5fe3faca">value_and_slope</a> (i, s, ds)</td></tr>
+<tr class="separator:a307540b69d677e9f50dfb38b5fe3faca"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a827820ea1a71f5e6fad5e75bd3016578" id="r_a827820ea1a71f5e6fad5e75bd3016578"><td class="memItemLeft" align="right" valign="top">pure subroutine, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacefitpack__core.html#a827820ea1a71f5e6fad5e75bd3016578">fitpack_core::surev</a> (idim, tu, nu, tv, nv, c, u, mu, v, mv, f, mf, wrk, lwrk, iwrk, kwrk, ier)</td></tr>
 <tr class="memdesc:a827820ea1a71f5e6fad5e75bd3016578"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluate a parametric bicubic spline surface on a grid.  <br /></td></tr>
 <tr class="separator:a827820ea1a71f5e6fad5e75bd3016578"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -730,6 +738,63 @@ Variables</h2></td></tr>
 <tr class="separator:ab1ef41e135e2b19a4fef06743624081d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Function/Subroutine Documentation</h2>
+<a id="a143009b0c8ea813ef0f74faa0e8edfa2" name="a143009b0c8ea813ef0f74faa0e8edfa2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a143009b0c8ea813ef0f74faa0e8edfa2">&#9670;&#160;</a></span>bend()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">pure subroutine tautsp::bend </td>
+          <td>(</td>
+          <td class="paramtype">real(fp_real), intent(in)</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(fp_real), dimension(2), intent(out)</td>          <td class="paramname"><span class="paramname"><em>r</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(fp_real), dimension(2), intent(out)</td>          <td class="paramname"><span class="paramname"><em>e</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(fp_real), dimension(2), intent(out)</td>          <td class="paramname"><span class="paramname"><em>p</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(fp_real), dimension(2), intent(out)</td>          <td class="paramname"><span class="paramname"><em>q</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Shape of the spline in an interval, for its left (1) and right (2) end: with the second derivatives d2 at the ends, the slope is that of the data minus h*(e(1)*d2(1)+r(2)*d2(2)) at the left end, and plus h*(r(1)*d2(1)+e(2)*d2(2)) at the right end. Next to an end, the second derivative goes to zero as in a cubic with a p times shorter interval; its third derivative away from the bend is q times that of a cubic. </p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="fitpack__core_8_f90_a143009b0c8ea813ef0f74faa0e8edfa2_cgraph.png" border="0" usemap="#afitpack__core_8_f90_a143009b0c8ea813ef0f74faa0e8edfa2_cgraph" alt=""/></div>
+<map name="afitpack__core_8_f90_a143009b0c8ea813ef0f74faa0e8edfa2_cgraph" id="afitpack__core_8_f90_a143009b0c8ea813ef0f74faa0e8edfa2_cgraph">
+<area shape="rect" title="Shape of the spline in an interval, for its left (1) and right (2) end: with the second derivatives d..." alt="" coords="5,29,59,57"/>
+<area shape="rect" href="namespacefitpack__core.html#a44e0185b61cf87f55a1a6ffb9f10fb98" title="Test whether two reals are equal within machine precision." alt="" coords="107,29,251,57"/>
+<area shape="poly" title=" " alt="" coords="59,41,93,42,88,44,59,46"/>
+<area shape="poly" title=" " alt="" coords="153,28,149,20,152,11,162,5,179,3,196,5,207,14,202,13,194,10,179,8,164,10,156,14,154,20,158,30"/>
+</map>
+</div>
+
+</div>
+</div>
 <a id="a81703b7f1d1774c5f23f873c29c587a4" name="a81703b7f1d1774c5f23f873c29c587a4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a81703b7f1d1774c5f23f873c29c587a4">&#9670;&#160;</a></span>end_row()</h2>
 
@@ -947,6 +1012,40 @@ Here is the call graph for this function:</div>
 <area shape="poly" title=" " alt="" coords="213,180,208,172,212,163,225,157,246,155,268,157,281,166,276,166,266,162,246,160,227,162,216,167,214,172,218,182"/>
 </map>
 </div>
+
+</div>
+</div>
+<a id="a307540b69d677e9f50dfb38b5fe3faca" name="a307540b69d677e9f50dfb38b5fe3faca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a307540b69d677e9f50dfb38b5fe3faca">&#9670;&#160;</a></span>value_and_slope()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">pure subroutine sproot::value_and_slope </td>
+          <td>(</td>
+          <td class="paramtype">integer(fp_size), intent(in)</td>          <td class="paramname"><span class="paramname"><em>i</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(fp_real), intent(out)</td>          <td class="paramname"><span class="paramname"><em>s</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(fp_real), intent(out)</td>          <td class="paramname"><span class="paramname"><em>ds</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>

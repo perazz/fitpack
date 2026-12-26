@@ -1,0 +1,7 @@
+<map id="fitpack_curves::interpolate_ends" name="fitpack_curves::interpolate_ends">
+<area shape="rect" id="Node000001" title="Interpolate the data points with a cubic spline that satisfies a condition at each end." alt="" coords="5,48,238,76"/>
+<area shape="rect" id="Node000002" href="$namespacefitpack__curves.html#ac8e1c18bf39957bb8798f5df2e4a3df1" title="The degree, smoothing and residual of a curve after interpolate_ends or interpolate_taut." alt="" coords="291,5,434,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="222,45,278,39,273,41,223,50"/>
+<area shape="rect" id="Node000003" href="$namespacefitpack__curves.html#a545fe247158c37bbb1eef26faa3b1acb" title="Remove the spline of a curve before interpolate_ends or interpolate_taut." alt="" coords="286,75,439,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="222,74,273,84,268,84,222,79"/>
+</map>

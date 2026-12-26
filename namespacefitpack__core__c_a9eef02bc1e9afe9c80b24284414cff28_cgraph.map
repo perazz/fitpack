@@ -1,15 +1,17 @@
 <map id="fitpack_core_c::sproot_c" name="fitpack_core_c::sproot_c">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,112,183,140"/>
-<area shape="rect" id="Node000002" href="$namespacefitpack__core.html#ab82db7c6b3d5abc2ace2c6e76ec168d7" title="Find the zeros of a cubic spline &#160;given in B&#45;spline representation." alt="" coords="231,112,380,140"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="183,123,217,125,212,127,184,128"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,143,183,170"/>
+<area shape="rect" id="Node000002" href="$namespacefitpack__core.html#ab82db7c6b3d5abc2ace2c6e76ec168d7" title="Find the zeros of a cubic spline &#160;given in B&#45;spline representation." alt="" coords="231,143,380,170"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="183,154,217,156,212,157,184,159"/>
 <area shape="rect" id="Node000003" href="$namespacefitpack__core.html#a44e0185b61cf87f55a1a6ffb9f10fb98" title="Test whether two reals are equal within machine precision." alt="" coords="797,29,941,57"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="328,109,373,85,427,65,521,47,616,37,705,34,784,38,779,38,705,40,616,42,521,52,429,70,375,90,330,114"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="319,140,364,101,394,80,427,65,472,51,519,41,614,29,704,27,784,33,778,34,704,33,614,35,520,46,474,56,429,70,397,85,367,105,322,144"/>
 <area shape="rect" id="Node000004" href="$namespacefitpack__core.html#a91926262dc58e19b1b4345d9696c90db" title="In&#45;place quicksort with optional index tracking." alt="" coords="428,104,580,148"/>
-<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="380,123,415,126,410,126,381,128"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="380,142,415,139,410,141,381,148"/>
 <area shape="rect" id="Node000008" href="$namespacefitpack__core.html#aef57b5a3a930e0c3aa2eeb311b571aa6" title="Find the real zeros of a cubic polynomial." alt="" coords="430,172,579,200"/>
-<area shape="poly" id="edge13_Node000002_Node000008" title=" " alt="" coords="354,138,444,167,439,167,353,143"/>
+<area shape="poly" id="edge13_Node000002_Node000008" title=" " alt="" coords="380,165,417,172,412,173,380,170"/>
+<area shape="rect" id="Node000009" href="$fitpack__core_8_f90.html#a307540b69d677e9f50dfb38b5fe3faca" title=" " alt="" coords="439,224,569,252"/>
+<area shape="poly" id="edge14_Node000002_Node000009" title=" " alt="" coords="337,168,429,209,449,218,443,218,427,214,336,174"/>
 <area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="836,28,831,20,835,11,848,5,869,3,891,5,904,14,899,14,889,10,869,8,850,10,839,15,837,20,841,30"/>
-<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="470,101,468,93,474,85,486,79,504,77,523,79,536,88,531,88,522,84,504,82,488,84,478,89,474,95,474,104"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="470,102,468,93,474,85,486,79,504,77,523,79,536,88,531,88,522,84,504,82,488,84,478,89,474,95,474,104"/>
 <area shape="rect" id="Node000005" href="$fitpack__core_8_f90.html#a6e2d25f0c47b08f7fced619525b1a825" title=" " alt="" coords="628,108,737,136"/>
 <area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="580,121,616,123,610,124,581,127"/>
 <area shape="poly" id="edge7_Node000005_Node000003" title=" " alt="" coords="709,105,784,69,804,63,809,62,786,74,711,110"/>

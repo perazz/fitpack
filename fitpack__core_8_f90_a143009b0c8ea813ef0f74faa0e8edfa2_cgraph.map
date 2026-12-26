@@ -1,0 +1,6 @@
+<map id="bend" name="bend">
+<area shape="rect" id="Node000001" title="Shape of the spline in an interval, for its left (1) and right (2) end: with the second derivatives d..." alt="" coords="5,29,59,57"/>
+<area shape="rect" id="Node000002" href="$namespacefitpack__core.html#a44e0185b61cf87f55a1a6ffb9f10fb98" title="Test whether two reals are equal within machine precision." alt="" coords="107,29,251,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="59,41,93,42,88,44,59,46"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="153,28,149,20,152,11,162,5,179,3,196,5,207,14,202,13,194,10,179,8,164,10,156,14,154,20,158,30"/>
+</map>
