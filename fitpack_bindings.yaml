@@ -104,6 +104,9 @@ bindings:
     cpp_classes:
       fitpack_convex_curve: fpConvexCurve
     fortran_source: fitpack_convex_curves.f90
+    extra_methods:
+      fpConvexCurve:
+        - file: fpConvexNewFit.hpp
 
   # --- Bivariate surfaces (scattered) ---
   - module: fitpack_surfaces

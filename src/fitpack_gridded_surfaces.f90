@@ -143,8 +143,9 @@ module fitpack_gridded_surfaces
            if (.not.FITPACK_SUCCESS(ierr)) return
        end if
 
+       ! One pass: the smoothing trajectory of a new fit does not apply
        this%iopt = IOPT_NEW_LEASTSQUARES
-       ierr = this%fit()
+       ierr = this%fit((this%smoothing))
 
     end function surface_fit_least_squares
 
@@ -178,8 +179,11 @@ module fitpack_gridded_surfaces
 
         integer(FP_SIZE) :: loop,nit,m2(2)
         real(FP_REAL) :: smooth_now(3)
-        real(FP_REAL) :: xg(max(size(this%x),size(this%y)),2)  ! per-axis grid coords, padded to the wider axis
+        real(FP_REAL), allocatable :: xg(:,:)  ! per-axis grid coords, padded to the wider axis
         logical :: do_guard
+
+        ierr = FITPACK_INPUT_ERROR
+        if (.not.allocated(this%z)) return
 
         call get_smoothing(this%smoothing,smoothing,nit,smooth_now)
 
@@ -187,7 +191,7 @@ module fitpack_gridded_surfaces
         ! z (stored z(iy,ix), y-fast) and t(:,1:2) already match regrid's flat-z and (n,dims) knot
         ! contracts, so they pass through by storage/array association without a copy.
         m2 = [size(this%x),size(this%y)]
-        xg = zero
+        allocate(xg(maxval(m2),2),source=zero)
         xg(1:m2(1),1) = this%x
         xg(1:m2(2),2) = this%y
 
@@ -251,6 +255,8 @@ module fitpack_gridded_surfaces
 
     !> @brief Load new gridded data and allocate workspace.
     !!
+    !! With `size(z,2)/=size(x)` the object stays empty, and the fit returns `FITPACK_INPUT_ERROR`.
+    !!
     !! @param[in,out] this  The grid surface (destroyed and reinitialized).
     !! @param[in]     x     Grid coordinates in the x direction.
     !! @param[in]     y     Grid coordinates in the y direction.
@@ -259,7 +265,7 @@ module fitpack_gridded_surfaces
     !! @see regrid
     subroutine surf_new_points(this,x,y,z)
         class(fitpack_grid_surface), intent(inout) :: this
-        real(FP_REAL), intent(in) :: x(:),y(:),z(size(y),size(x))
+        real(FP_REAL), intent(in) :: x(:),z(:,:),y(size(z,1))  ! z(j,i) at (x(i),y(j))
 
         integer(FP_SIZE) :: clen,m(2)
         integer(FP_SIZE), parameter :: SAFE = 2
@@ -267,6 +273,7 @@ module fitpack_gridded_surfaces
         associate(nest=>this%nest,nmax=>this%nmax,order=>this%order)
 
         call this%destroy()
+        if (size(z,2)/=size(x)) return
 
         m = [size(x),size(y)]
 
@@ -367,7 +374,7 @@ module fitpack_gridded_surfaces
     !! @see regrid
     integer function surf_new_fit(this,x,y,z,smoothing,order)
         class(fitpack_grid_surface), intent(inout) :: this
-        real(FP_REAL), intent(in) :: x(:),y(:),z(size(y),size(x))
+        real(FP_REAL), intent(in) :: x(:),z(:,:),y(size(z,1))  ! z(j,i) at (x(i),y(j))
         real(FP_REAL), optional, intent(in) :: smoothing
         integer    , optional, intent(in) :: order
 
@@ -432,6 +439,11 @@ module fitpack_gridded_surfaces
         integer(FP_FLAG), optional, intent(out) :: ierr ! Optional error flag
 
         integer(FP_FLAG) :: ier
+        integer(FP_SIZE) :: m(2)
+
+        m = [size(x),size(y)]
+        call grow_workspace(this%wrk,this%lwrk,sum(m*(this%order+1)))
+        call grow_workspace(this%iwrk,this%liwrk,sum(m))
 
         !  evaluation of the spline approximation.
         !  Assume cubic spline in both directions

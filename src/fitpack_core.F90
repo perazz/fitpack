@@ -2047,7 +2047,7 @@ module fitpack_core
       real(FP_REAL) :: co(5),si(5),hs(5),hc(5),rs(3),rc(3)
       !  ..
       !  initialization.
-      real(FP_REAL), parameter ::  eps = smallnum08
+      real(FP_REAL), parameter ::  eps = epsilon(one)
       real(FP_REAL), parameter :: con1 = 0.5e-01_FP_REAL
       real(FP_REAL), parameter :: con2 = 0.12e+03_FP_REAL
       nm3 = n-3
@@ -4749,7 +4749,7 @@ module fitpack_core
           !  ..local scalars..
           integer(FP_SIZE) :: i,j
           real(FP_REAL) :: ab,ab4,ai,alfa,beta,b2,b4,fac,f1,f2
-          real(FP_REAL), parameter :: eps = smallnum10
+          real(FP_REAL), parameter :: eps = epsilon(one)
 
           ab   = b-a
           ab4  = ab**4
@@ -4763,7 +4763,7 @@ module fitpack_core
              f1  = fac
              f2  = zero
              i   = 4
-             series: do j=1,5
+             series: do j=1,8
                i   = i+1
                ai  = i
                fac = fac*alfa/ai

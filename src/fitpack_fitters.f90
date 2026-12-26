@@ -28,6 +28,7 @@ module fitpack_fitters
     private
 
     public :: fitpack_fitter
+    public :: grow_workspace
 
     !> @brief Abstract base type for all FITPACK OOP fitters.
     !!
@@ -93,7 +94,77 @@ module fitpack_fitters
         end subroutine
     end interface
 
+    !> @brief Grow a workspace array to at least `min_size` entries.
+    !!
+    !! The present entries are kept: a fit that continues from its knots (`iopt=1`) reads there the
+    !! state that the previous fit left. `lwork` returns the size of `work`, also when it was wrong on
+    !! entry. With `stat`, an allocation that fails leaves `work` as it is; without it, the program stops.
+    interface grow_workspace
+        module procedure grow_real_workspace
+        module procedure grow_size_workspace
+    end interface grow_workspace
+
 contains
+
+    !> Grow a real workspace
+    pure subroutine grow_real_workspace(work, lwork, min_size, stat)
+        real(FP_REAL), allocatable, intent(inout) :: work(:)
+        integer(FP_SIZE), intent(inout) :: lwork
+        integer(FP_SIZE), intent(in) :: min_size
+        integer, optional, intent(out) :: stat
+
+        real(FP_REAL), allocatable :: grown(:)
+
+        if (present(stat)) stat = 0
+
+        lwork = 0
+        if (allocated(work)) then
+            lwork = size(work,kind=FP_SIZE)
+            if (lwork>=min_size) return
+        end if
+
+        if (present(stat)) then
+            allocate(grown(min_size),source=zero,stat=stat)
+            if (stat/=0) return
+        else
+            allocate(grown(min_size),source=zero)
+        end if
+
+        if (allocated(work)) grown(1:lwork) = work
+        call move_alloc(from=grown,to=work)
+        lwork = min_size
+
+    end subroutine grow_real_workspace
+
+    !> Grow an integer workspace
+    pure subroutine grow_size_workspace(work, lwork, min_size, stat)
+        integer(FP_SIZE), allocatable, intent(inout) :: work(:)
+        integer(FP_SIZE), intent(inout) :: lwork
+        integer(FP_SIZE), intent(in) :: min_size
+        integer, optional, intent(out) :: stat
+
+        integer(FP_SIZE), allocatable :: grown(:)
+
+        if (present(stat)) stat = 0
+
+        lwork = 0
+        if (allocated(work)) then
+            lwork = size(work,kind=FP_SIZE)
+            if (lwork>=min_size) return
+        end if
+
+        if (present(stat)) then
+            allocate(grown(min_size),source=0_FP_SIZE,stat=stat)
+            if (stat/=0) return
+        else
+            allocate(grown(min_size),source=0_FP_SIZE)
+        end if
+
+        if (allocated(work)) grown(1:lwork) = work
+        call move_alloc(from=grown,to=work)
+        lwork = min_size
+
+    end subroutine grow_size_workspace
 
     !> Return fitting MSE
     elemental real(FP_REAL) function fitter_mse(this)

@@ -20,6 +20,7 @@
 module fitpack_curve_tests
     use fitpack
     use fitpack_core
+    use fitpack_fitters, only: grow_workspace
     use fitpack_test_data, only: dapola,dasphe,daregr_x,daregr_y,daregr_z,dapogr, &
                                  daspgr_r,daspgr_u,daspgr_v,dapasu
     use iso_fortran_env, only: output_unit
@@ -61,6 +62,13 @@ module fitpack_curve_tests
     public :: test_outside_support
     public :: test_dfdx_outside_support
     public :: test_eval_order_independent
+    public :: test_grow_workspace
+    public :: test_surface_knot_space
+    public :: test_fine_grid_evaluation
+    public :: test_grid_shape_mismatch
+    public :: test_least_squares_one_pass
+    public :: test_polar_comm_boundary
+    public :: test_fourier_precision
 
 
     contains
@@ -3113,6 +3121,503 @@ module fitpack_curve_tests
        success = .true.
 
     end function test_eval_order_independent
+
+    ! A scattered surface fit sizes its knot space from the number of points, and grows it as needed.
+    logical function test_surface_knot_space() result(success)
+
+       integer, parameter :: m = 400
+       real(FP_REAL), parameter :: s = 1.0e-2_FP_REAL
+
+       type(fitpack_surface) :: surf,wide
+       real(FP_REAL)    :: x(m),y(m),z(m)
+       integer          :: i,k,first_nest(2)
+       integer(FP_FLAG) :: ierr
+
+       success = .false.
+
+       ! Points spread evenly over the unit square
+       x = [(modulo(i*0.7548776662466927_FP_REAL,one),i=1,m)]
+       y = [(modulo(i*0.5698402909980532_FP_REAL,one),i=1,m)]
+       z = sin(3*x)*cos(2*y)
+
+       ! Every order fits the same points
+       do k = 1, 5
+          call surf%new_points(x,y,z)
+          ierr = surf%fit(smoothing=s,order=k)
+          if (.not.FITPACK_SUCCESS(ierr) .or. surf%fp>1.01_FP_REAL*s) then
+             print *, '[test_surface_knot_space] order ',k,': ierr=',ierr,' fp=',surf%fp
+             return
+          end if
+       end do
+
+       ! A short wave needs more knots than the first estimate
+       z = sin(40*x)
+       call surf%new_points(x,y,z)
+       first_nest = surf%nest
+       ierr = surf%fit(smoothing=1.0e-4_FP_REAL)
+       if (.not.FITPACK_SUCCESS(ierr) .or. all(surf%knots<first_nest)) then
+          print *, '[test_surface_knot_space] wave: ierr=',ierr,' knots=',surf%knots,' first space=',first_nest
+          return
+       end if
+
+       ! The spline does not depend on the space at the start, in a new and in a continued fit
+       call wide%new_points(x,y,z)
+       wide%nest = 5*first_nest
+       ierr = wide%fit(smoothing=1.0e-4_FP_REAL)
+       if (.not.same_surface(surf,wide)) then
+          print *, '[test_surface_knot_space] the fit depends on the knot space'
+          return
+       end if
+
+       call surf%new_points(x,y,z)
+       ierr = surf%fit(smoothing=one)
+       ierr = surf%fit(smoothing=1.0e-4_FP_REAL,keep_knots=.true.)
+       call wide%new_points(x,y,z)
+       wide%nest = 5*first_nest
+       ierr = wide%fit(smoothing=one)
+       ierr = wide%fit(smoothing=1.0e-4_FP_REAL,keep_knots=.true.)
+       if (.not.same_surface(surf,wide)) then
+          print *, '[test_surface_knot_space] the continued fit depends on the knot space'
+          return
+       end if
+
+       ! A continued fit of a lower order starts again from the polynomial, also when it needs more
+       ! space: the first pass has replaced fp0 of the previous fit in the workspace
+       z = x**3
+       call surf%new_points(x,y,z)
+       ierr = surf%fit(smoothing=1.0e-3_FP_REAL,order=5)
+       first_nest = surf%nest
+       ierr = surf%fit(smoothing=1.0e-5_FP_REAL,order=1,keep_knots=.true.)
+       if (.not.FITPACK_SUCCESS(ierr) .or. all(surf%nest==first_nest) .or. surf%fp>1.01e-5_FP_REAL) then
+          print *, '[test_surface_knot_space] lower order: ierr=',ierr,' knots=',surf%knots,' fp=',surf%fp
+          return
+       end if
+
+       ! A workspace above the largest integer is an error
+       z = sin(40*x)
+       call surf%new_points(x,y,z)
+       ierr = surf%fit(smoothing=one)
+       surf%nest = 2*m
+       ierr = surf%fit(smoothing=one)
+       if (ierr/=FITPACK_INSUFFICIENT_STORAGE) then
+          print *, '[test_surface_knot_space] workspace overflow: ierr=',ierr
+          return
+       end if
+
+       success = .true.
+
+       contains
+
+          pure logical function same_surface(a,b) result(same)
+             type(fitpack_surface), intent(in) :: a,b
+             integer :: nc
+             same = all(a%knots==b%knots) .and. a%fp==b%fp
+             if (.not.same) return
+             nc   = product(a%knots-a%order-1)
+             same = all(a%t(:a%knots(1),1)==b%t(:a%knots(1),1)) .and. &
+                    all(a%t(:a%knots(2),2)==b%t(:a%knots(2),2)) .and. all(a%c(:nc)==b%c(:nc))
+          end function same_surface
+
+    end function test_surface_knot_space
+
+    ! A workspace grows from its real size, also when the stored length is smaller
+    logical function test_grow_workspace() result(success)
+
+       integer, parameter :: n = 10
+
+       real(FP_REAL),    allocatable :: work(:)
+       integer(FP_SIZE), allocatable :: iwork(:)
+       integer(FP_SIZE) :: lwork,liwork,want
+       integer          :: i,stat(2)
+
+       success = .false.
+
+       allocate(work(n),source=[(real(i,FP_REAL),i=1,n)])
+       allocate(iwork(n),source=[(int(i,FP_SIZE),i=1,n)])
+
+       do want = n/2, 2*n, n/2
+          stat   = -1
+          lwork  = 1
+          liwork = 1
+          if (want<=n) then
+             call grow_workspace(work,lwork,want)
+             call grow_workspace(iwork,liwork,want)
+             stat = 0
+          else
+             call grow_workspace(work,lwork,want,stat(1))
+             call grow_workspace(iwork,liwork,want,stat(2))
+          end if
+          if (any(stat/=0) .or. lwork/=max(want,n) .or. liwork/=max(want,n) &
+                           .or. size(work)/=lwork  .or. size(iwork)/=liwork) then
+             print *, '[test_grow_workspace] want=',want,' stat=',stat,' lengths=',lwork,liwork, &
+                      ' sizes=',size(work),size(iwork)
+             return
+          end if
+          if (any(work(:n)/=[(real(i,FP_REAL),i=1,n)]) .or. any(work(n+1:)/=zero) .or. &
+              any(iwork(:n)/=[(i,i=1,n)])              .or. any(iwork(n+1:)/=0)) then
+             print *, '[test_grow_workspace] want=',want,' contents ',work,iwork
+             return
+          end if
+       end do
+
+       ! An array that is not there, with a stored length
+       deallocate(work)
+       lwork = n
+       call grow_workspace(work,lwork,2)
+       success = allocated(work) .and. lwork==2
+       if (success) success = size(work)==2
+       if (.not.success) print *, '[test_grow_workspace] not allocated: length=',lwork
+
+    end function test_grow_workspace
+
+    ! Evaluate every surface type on grids much finer than the data
+    logical function test_fine_grid_evaluation() result(success)
+
+       integer, parameter :: m = 15, nu = 9, nv = 12, ms = 60, mf = 200, ml = 5000
+       real(FP_REAL), parameter :: tol = 1.0e-13_FP_REAL
+
+       type(fitpack_surface)            :: surf,again
+       type(fitpack_grid_surface)       :: grid,grid_again
+       type(fitpack_grid_polar)         :: polar
+       type(fitpack_grid_sphere)        :: sphere
+       type(fitpack_sphere)             :: points
+       type(fitpack_parametric_surface) :: par
+
+       real(FP_REAL)    :: x(m),z(m,m),xs(m*m),ys(m*m),u(nu),v(nv),f(nv,nu),p(m,m,2)
+       real(FP_REAL)    :: th(ms),ph(ms),a(mf),b(mf),fine(mf,mf),fine2(mf,mf,2),one_point(2)
+       real(FP_REAL)    :: long(ml),line(1,ml)
+       integer          :: i,j
+       integer(FP_FLAG) :: ierr(2)
+
+       success = .false.
+
+       x  = [(real(i-1,FP_REAL)/(m-1),i=1,m)]
+       a  = [(real(i-1,FP_REAL)/(mf-1),i=1,mf)]
+       z  = reshape([((sin(6*x(i))*cos(5*x(j)),j=1,m),i=1,m)],[m,m])
+       xs = reshape(spread(x,1,m),[m*m])
+       ys = reshape(spread(x,2,m),[m*m])
+
+       ! Data on a grid. The evaluation leaves the state of the fit alone, so a fit that continues
+       ! from its knots does not see it.
+       ierr(1)    = grid%new_fit(x,x,z,smoothing=1.0e-3_FP_REAL)
+       grid_again = grid
+       fine = grid%eval_ongrid(a,a,ierr(2))
+       if (.not.passed('grid surface',ierr(1:2),abs(fine(37,171)-grid%eval(a(171),a(37))))) return
+       ierr(1) = grid%fit(one,keep_knots=.true.)
+       ierr(2) = grid_again%fit(one,keep_knots=.true.)
+       if (.not.passed('grid surface, continued',ierr(1:2),abs(grid%fp-grid_again%fp))) return
+
+       ! Scattered points
+       ierr(1) = surf%new_fit(xs,ys,reshape(z,[m*m]),smoothing=1.0e-3_FP_REAL)
+       again   = surf
+       long    = [(real(i-1,FP_REAL)/(ml-1),i=1,ml)]
+       line    = surf%eval_ongrid(long,[half],ierr(2))
+       if (.not.passed('surface',ierr(1:2),abs(line(1,411)-surf%eval(long(411),half)))) return
+       ierr(1) = surf%fit(one,keep_knots=.true.)
+       ierr(2) = again%fit(one,keep_knots=.true.)
+       if (.not.passed('surface, continued',ierr(1:2),abs(surf%fp-again%fp))) return
+
+       ! Data on a polar grid
+       u = [(real(i,FP_REAL)/nu,i=1,nu)]
+       v = [(-pi+(j-1)*pi2/nv,j=1,nv)]
+       f = reshape([((one+u(i)**2*cos(2*v(j)),j=1,nv),i=1,nu)],[nv,nu])
+       polar = fitpack_grid_polar(u,v,one,f,one,ierr(1))
+       b     = -pi+pi2*a
+       fine  = polar%eval(a,b,ierr(2))
+       if (.not.passed('grid polar',ierr(1:2),abs(fine(37,171)-polar%eval(a(171),b(37))))) return
+
+       ! Data on a sphere grid
+       u = [(pi*i/(nu+1),i=1,nu)]
+       f = reshape([((one+sin(u(i))**2*cos(2*v(j)),j=1,nv),i=1,nu)],[nv,nu])
+       sphere = fitpack_grid_sphere(u,v,f,ierr(1))
+       fine   = sphere%eval(pi*a,b,ierr(2))
+       if (.not.passed('grid sphere',ierr(1:2),abs(fine(37,171)-sphere%eval(pi*a(171),b(37))))) return
+
+       ! Scattered points on the sphere
+       th = [(acos(one-2*(i-half)/ms),i=1,ms)]
+       ph = [(modulo(i*2.399963229728653_FP_REAL,pi2),i=1,ms)]
+       ierr(1) = points%new_fit(th,ph,one+cos(th),smoothing=0.1_FP_REAL)
+       line    = points%eval(pi*long,[one],ierr(2))
+       if (.not.passed('sphere',ierr(1:2),abs(line(1,411)-points%eval(pi*long(411),one)))) return
+
+       ! Parametric surface
+       p(:,:,1) = z
+       p(:,:,2) = transpose(z)
+       par       = fitpack_parametric_surface(x,x,p,ierr=ierr(1))
+       fine2     = par%eval(a,a,ierr(2))
+       one_point = par%eval(a(171),a(37))
+       if (.not.passed('parametric surface',ierr(1:2),maxval(abs(fine2(37,171,:)-one_point)))) return
+
+       success = .true.
+
+       contains
+
+          logical function passed(what,ierr,error)
+             character(*),     intent(in) :: what
+             integer(FP_FLAG), intent(in) :: ierr(:)
+             real(FP_REAL),    intent(in) :: error
+             passed = all(FITPACK_SUCCESS(ierr)) .and. error<=tol
+             if (.not.passed) print *, '[test_fine_grid_evaluation] ',what,': ierr=',ierr,' error=',error
+          end function passed
+
+    end function test_fine_grid_evaluation
+
+    ! Data that do not match the second axis of a grid leave the object empty, and an empty object has
+    ! no fit
+    logical function test_grid_shape_mismatch() result(success)
+
+       integer, parameter :: nu = 9, nv = 12
+
+       type(fitpack_grid_surface) :: grid
+       type(fitpack_grid_polar)   :: polar
+       type(fitpack_grid_sphere)  :: sphere
+
+       real(FP_REAL)    :: u(nu),v(nv),t(nu),z(nv,nu+1)
+       integer          :: i,j,columns
+       integer(FP_FLAG) :: ierr(4)
+
+       success = .false.
+
+       u = [(real(i,FP_REAL)/nu,i=1,nu)]
+       v = [(-pi+(j-1)*pi2/nv,j=1,nv)]
+       t = pi*nu/(nu+one)*u
+       z = reshape([((one+(real(i,FP_REAL)/nu)**2*cos(2*v(j)),j=1,nv),i=1,nu+1)],[nv,nu+1])
+
+       ! No data yet
+       ierr(1:3) = [int(grid%fit(),FP_FLAG),int(polar%fit(),FP_FLAG),int(sphere%fit(),FP_FLAG)]
+       if (any(ierr(1:3)/=FITPACK_INPUT_ERROR)) then
+          print *, '[test_grid_shape_mismatch] no data: ierr=',ierr(1:3)
+          return
+       end if
+
+       ! One column less, the right shape, one column more
+       do columns = nu-1, nu+1
+
+          ierr(1) = grid%new_fit(u,v,z(:,:columns))
+          ierr(2) = grid%fit(one)
+          ierr(3) = grid%least_squares()
+          ierr(4) = grid%interpolate()
+          if (.not.passed('grid surface',allocated(grid%z))) return
+
+          ierr(1) = polar%new_fit(u,v,one,z(:,:columns))
+          ierr(2) = polar%fit(one)
+          ierr(3) = polar%least_squares()
+          ierr(4) = polar%interpolate()
+          if (.not.passed('grid polar',allocated(polar%z))) return
+
+          ierr(1) = sphere%new_fit(t,v,z(:,:columns))
+          ierr(2) = sphere%fit(one)
+          ierr(3) = sphere%least_squares()
+          ierr(4) = sphere%interpolate()
+          if (.not.passed('grid sphere',allocated(sphere%z))) return
+
+       end do
+
+       success = .true.
+
+       contains
+
+          logical function passed(what,has_data)
+             character(*), intent(in) :: what
+             logical, intent(in) :: has_data
+             if (columns==nu) then
+                passed = has_data .and. all(FITPACK_SUCCESS(ierr))
+             else
+                passed = .not.has_data .and. all(ierr==FITPACK_INPUT_ERROR)
+             end if
+             if (.not.passed) print *, '[test_grid_shape_mismatch] ',what,', ',columns,' columns for ',nu, &
+                                       ' points: ierr=',ierr,' data=',has_data
+          end function passed
+
+    end function test_grid_shape_mismatch
+
+    ! A least-squares fit on the present knots does not depend on the smoothing parameter
+    logical function test_least_squares_one_pass() result(success)
+
+       integer, parameter :: m = 15, ms = 100
+       real(FP_REAL), parameter :: s = 5.0e+2_FP_REAL
+       real(FP_REAL), parameter :: smooth(2) = [2.0e+3_FP_REAL,one]
+
+       type(fitpack_curve)              :: curve
+       type(fitpack_parametric_curve)   :: pcurve
+       type(fitpack_surface)            :: surf
+       type(fitpack_grid_surface)       :: grid
+       type(fitpack_gridded_spline)     :: nd
+       type(fitpack_polar)              :: disk
+       type(fitpack_grid_polar)         :: grid_disk
+       type(fitpack_sphere)             :: ball
+       type(fitpack_grid_sphere)        :: grid_ball
+       type(fitpack_parametric_surface) :: psurf
+
+       real(FP_REAL)    :: x(m),u(m),v(m),z(m,m),p(m,m,1),r(ms),a(ms),q(ms),fp(2,10)
+       integer(FP_FLAG) :: ierr(2,10)
+       integer          :: i,j
+
+       success = .false.
+
+       x = [(real(i-1,FP_REAL)/(m-1),i=1,m)]
+       z = reshape([((40*sin(6*x(i))*cos(5*x(j)),j=1,m),i=1,m)],[m,m])
+       p(:,:,1) = z
+
+       ! Scattered points of the unit disk; their polar angles also cover the sphere
+       r = [(sqrt((i-half)/ms),i=1,ms)]
+       a = [(modulo(i*2.399963229728653_FP_REAL,pi2),i=1,ms)]
+       q = 40*r**2*sin(3*a)*cos(4*r)
+
+       ierr(1,1) = curve%new_fit(x,z(1,:),smoothing=s)
+       ierr(1,2) = pcurve%new_fit(z(1:2,:),smoothing=s)
+       ierr(1,3) = surf%new_fit([spread(x,1,m)],[spread(x,2,m)],[z],smoothing=s)
+       ierr(1,4) = grid%new_fit(x,x,z,smoothing=s)
+       ierr(1,5) = nd%new_fit(spread(x,2,2),z,smoothing=s)
+       ierr(1,6) = disk%new_fit(r*cos(a),r*sin(a),q,unit_disk,smoothing=s)
+       u         = [(real(i,FP_REAL)/m,i=1,m)]
+       v         = [(-pi+(j-1)*pi2/m,j=1,m)]
+       ierr(1,7) = grid_disk%new_fit(u,v,one,reshape([((40*u(i)**2*cos(2*v(j)),j=1,m),i=1,m)],[m,m]),smoothing=s)
+       ierr(1,8) = ball%new_fit(acos(one-2*r**2),a,q,smoothing=s)
+       u         = [(pi*i/(m+1),i=1,m)]
+       ierr(1,9) = grid_ball%new_fit(u,v,reshape([((40*sin(u(i))**2*cos(2*v(j)),j=1,m),i=1,m)],[m,m]),smoothing=s)
+       ierr(1,10) = psurf%new_fit(x,x,p,smoothing=s)
+
+       if (.not.all(FITPACK_SUCCESS(ierr(1,:)))) then
+          print *, '[test_least_squares_one_pass] fit: ierr=',ierr(1,:)
+          return
+       end if
+
+       do i = 1, 2
+          curve%smoothing     = smooth(i)
+          pcurve%smoothing    = smooth(i)
+          surf%smoothing      = smooth(i)
+          grid%smoothing      = smooth(i)
+          nd%smoothing        = smooth(i)
+          disk%smoothing      = smooth(i)
+          grid_disk%smoothing = smooth(i)
+          ball%smoothing      = smooth(i)
+          grid_ball%smoothing = smooth(i)
+          psurf%smoothing     = smooth(i)
+          ierr(i,:) = [curve%least_squares(),pcurve%least_squares(),surf%least_squares(),grid%least_squares(), &
+                       nd%least_squares(),disk%least_squares(),grid_disk%least_squares(),ball%least_squares(), &
+                       grid_ball%least_squares(),psurf%least_squares()]
+          fp(i,:)   = [curve%mse(),pcurve%mse(),surf%mse(),grid%mse(),nd%mse(),disk%mse(),grid_disk%mse(), &
+                       ball%mse(),grid_ball%mse(),psurf%mse()]
+       end do
+
+       ! The pole derivatives of the spherical grid start from the last pass: equal up to rounding
+       success = all(FITPACK_SUCCESS(ierr)) .and. all(abs(fp(1,:)-fp(2,:))<=1.0e-10_FP_REAL*fp(2,:))
+       if (.not.success) then
+          print *, '[test_least_squares_one_pass] ierr  =',ierr
+          print *, '[test_least_squares_one_pass] fp(1) =',fp(1,:)
+          print *, '[test_least_squares_one_pass] fp(2) =',fp(2,:)
+       end if
+
+       contains
+
+          pure real(FP_REAL) function unit_disk(v)
+             real(FP_REAL), intent(in) :: v
+             unit_disk = one
+          end function unit_disk
+
+    end function test_least_squares_one_pass
+
+    ! The boundary function of a polar surface does not travel in a communication buffer
+    logical function test_polar_comm_boundary() result(success)
+
+        integer, parameter :: m = 200
+        type(fitpack_polar) :: sent,received
+        real(FP_REAL), allocatable :: buffer(:)
+        real(FP_REAL) :: x(m),y(m),z(m),u,v,value
+        integer(FP_FLAG) :: ierr
+        integer :: i
+
+        ! Points on a spiral cover the unit disk
+        do i=1,m
+            u = sqrt((i-half)/m)
+            v = 2.4_FP_REAL*i
+            x(i) = u*cos(v)
+            y(i) = u*sin(v)
+        end do
+        z = x**2+y
+
+        success = FITPACK_SUCCESS(sent%new_fit(x,y,z,unit_circle,smoothing=0.1_FP_REAL))
+        if (.not.success) then
+            print *, '[test_polar_comm_boundary] first fit failed'
+            return
+        end if
+
+        allocate(buffer(sent%comm_size()))
+        call sent%comm_pack(buffer)
+        call received%comm_expand(buffer)
+
+        ! Without a boundary: an error, and no value
+        value = received%eval(half,fourth,ierr)
+        success = ierr==FITPACK_INPUT_ERROR .and. value/=value
+        ierr = received%fit(smoothing=0.05_FP_REAL)
+        success = success .and. ierr==FITPACK_INPUT_ERROR
+        if (.not.success) then
+            print *, '[test_polar_comm_boundary] no error without a boundary function, ierr=',ierr
+            return
+        end if
+
+        ! With the boundary, the received surface is the one sent
+        received%rad => unit_circle
+        success = equal(received%eval(half,fourth,ierr),sent%eval(half,fourth))
+        ierr    = received%fit(smoothing=0.05_FP_REAL)
+        success = success .and. ierr==sent%fit(smoothing=0.05_FP_REAL) .and. equal(received%fp,sent%fp)
+        if (.not.success) print *, '[test_polar_comm_boundary] received surface differs, ierr=',ierr
+
+        contains
+
+           pure real(FP_REAL) function unit_circle(theta)
+              real(FP_REAL), intent(in) :: theta
+              unit_circle = one
+           end function unit_circle
+
+    end function test_polar_comm_boundary
+
+    ! Fourier coefficients of a cubic, against the power series of the exact integrals
+    logical function test_fourier_precision() result(success)
+
+        integer, parameter :: nw = 200
+        integer, parameter :: m(2) = [12,33]
+        type(fitpack_curve) :: curve
+        real(FP_REAL), allocatable :: x(:)
+        real(FP_REAL), dimension(nw) :: w,sine,cosine,exact_sine,exact_cosine
+        real(FP_REAL) :: term,error
+        integer(FP_FLAG) :: ierr
+        integer :: i,j,n
+
+        error = zero
+
+        ! x**3*sin(w*x) and x**3*cos(w*x) over [0,1]
+        w = [(0.02_FP_REAL*i,i=1,nw)]
+        exact_sine   = zero
+        exact_cosine = zero
+        do i=1,nw
+            term = one
+            do n=0,40,2
+                exact_cosine(i) = exact_cosine(i)+term/(n+4)
+                term            = term*w(i)/(n+1)
+                exact_sine(i)   = exact_sine(i)+term/(n+5)
+                term            = -term*w(i)/(n+2)
+            end do
+        end do
+
+        do j=1,size(m)
+            x    = [(real(i,FP_REAL)/(m(j)-1),i=0,m(j)-1)]
+            ierr = curve%new_fit(x,x**3,smoothing=zero)
+            success = FITPACK_SUCCESS(ierr)
+            if (success) call curve%fourier_coefficients(w,sine,cosine,ierr)
+            success = success .and. FITPACK_SUCCESS(ierr)
+            if (success) then
+                error   = max(maxval(abs(sine-exact_sine)),maxval(abs(cosine-exact_cosine)))
+                success = error<=1.0e-12_FP_REAL
+            end if
+            if (.not.success) then
+                print *, '[test_fourier_precision] points=',m(j),' ierr=',ierr,' error=',error
+                return
+            end if
+        end do
+
+    end function test_fourier_precision
 
     ! Cubic knots on [0,3] for the splev/splder tests. The short vector has 7 intervals, so every
     ! knot search takes the linear path; the long one (step 0.1, a double knot at 1 and a triple

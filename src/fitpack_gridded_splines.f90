@@ -278,8 +278,9 @@ module fitpack_gridded_splines
             ierr = this%fit(smoothing)
             if (.not.FITPACK_SUCCESS(ierr)) return
         end if
+        ! One pass: the smoothing trajectory of a new fit does not apply
         this%iopt = IOPT_NEW_LEASTSQUARES
-        ierr = this%fit()
+        ierr = this%fit((this%smoothing))
     end function grid_fit_least_squares
 
     !> @brief Interpolating fit (s = 0).

@@ -135,8 +135,9 @@ module fitpack_gridded_sphere
            if (.not.FITPACK_SUCCESS(ierr)) return
        end if
 
+       ! One pass: the smoothing trajectory of a new fit does not apply
        this%iopt = IOPT_NEW_LEASTSQUARES
-       ierr = this%fit()
+       ierr = this%fit((this%smoothing))
 
     end function spgrid_fit_least_squares
 
@@ -178,6 +179,9 @@ module fitpack_gridded_sphere
         integer :: loop,nit,iopt(3),ider(4)
         real(FP_REAL) :: smooth_now(3)
         logical :: do_guard
+
+        ierr = FITPACK_INPUT_ERROR
+        if (.not.allocated(this%z)) return
 
         call get_smoothing(this%smoothing,smoothing,nit,smooth_now)
 
@@ -245,13 +249,15 @@ module fitpack_gridded_sphere
 
     !> @brief Load new gridded spherical data and allocate working storage.
     !!
+    !! With `size(z,2)/=size(u)` the object stays empty, and the fit returns `FITPACK_INPUT_ERROR`.
+    !!
     !! @param[in] u  Colatitude grid \f$ u_i \in [0, \pi] \f$.
     !! @param[in] v  Longitude grid \f$ v_j \f$ (\f$ 2\pi \f$-periodic).
     !! @param[in] z  Function values \f$ z(j, i) \f$, dimensioned `(size(v), size(u))`.
     subroutine spgrid_new_points(this,u,v,z)
         class(fitpack_grid_sphere), intent(inout) :: this
-        real(FP_REAL), intent(in) :: u(:),v(:) ! sphere domain
-        real(FP_REAL), intent(in) :: z(size(v),size(u)) ! Gridded values
+        real(FP_REAL), intent(in) :: z(:,:) ! Gridded values, z(j,i) at (u(i),v(j))
+        real(FP_REAL), intent(in) :: u(:),v(size(z,1)) ! sphere domain
 
         integer :: clen,m(2),q
         integer, parameter :: SAFE = 2
@@ -259,6 +265,7 @@ module fitpack_gridded_sphere
         associate(nest=>this%nest,nmax=>this%nmax)
 
         call this%destroy()
+        if (size(z,2)/=size(u)) return
 
         m = [size(u),size(v)] ! /= shape(z), == shape(transpose(z))
 
@@ -327,8 +334,8 @@ module fitpack_gridded_sphere
     !! @see spgrid
     integer function spgrid_new_fit(this,u,v,z,smoothing)
         class(fitpack_grid_sphere), intent(inout) :: this
-        real(FP_REAL), intent(in) :: u(:),v(:) ! sphere domain
-        real(FP_REAL), intent(in) :: z(size(v),size(u)) ! Gridded values
+        real(FP_REAL), intent(in) :: z(:,:) ! Gridded values, z(j,i) at (u(i),v(j))
+        real(FP_REAL), intent(in) :: u(:),v(size(z,1)) ! sphere domain
         real(FP_REAL), optional, intent(in) :: smoothing
 
         call this%new_points(u,v,z)
@@ -355,6 +362,9 @@ module fitpack_gridded_sphere
         integer, optional, intent(out) :: ierr ! Optional error flag
 
         integer :: ier
+
+        call grow_workspace(this%wrk,this%lwrk,4*(size(u)+size(v)))
+        call grow_workspace(this%iwrk,this%liwrk,size(u)+size(v))
 
         !  evaluation of the spline approximation.
         !  Assume cubic spline in both directions

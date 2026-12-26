@@ -116,8 +116,9 @@ module fitpack_sphere_domains
            if (.not.FITPACK_SUCCESS(ierr)) return
        end if
 
+       ! One pass: the smoothing trajectory of a new fit does not apply
        this%iopt = IOPT_NEW_LEASTSQUARES
-       ierr = this%fit()
+       ierr = this%fit((this%smoothing))
 
     end function surface_fit_least_squares
 
@@ -321,6 +322,9 @@ module fitpack_sphere_domains
         integer, optional, intent(out) :: ierr ! Optional error flag
 
         integer :: ier
+
+        call grow_workspace(this%wrk2,this%lwrk2,4*(size(theta)+size(phi)))
+        call grow_workspace(this%iwrk,this%liwrk,size(theta)+size(phi))
 
         !  evaluation of the spline approximation.
         !  Assume cubic spline in both directions

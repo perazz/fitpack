@@ -138,8 +138,9 @@ module fitpack_gridded_polar
            if (.not.FITPACK_SUCCESS(ierr)) return
        end if
 
+       ! One pass: the smoothing trajectory of a new fit does not apply
        this%iopt = IOPT_NEW_LEASTSQUARES
-       ierr = this%fit()
+       ierr = this%fit((this%smoothing))
 
     end function polr_fit_least_squares
 
@@ -173,6 +174,9 @@ module fitpack_gridded_polar
         integer :: loop,nit,iopt(3),ider(2)
         real(FP_REAL) :: smooth_now(3)
         logical :: do_guard
+
+        ierr = FITPACK_INPUT_ERROR
+        if (.not.allocated(this%z)) return
 
         call get_smoothing(this%smoothing,smoothing,nit,smooth_now)
 
@@ -240,6 +244,8 @@ module fitpack_gridded_polar
 
     !> @brief Load new gridded polar data and allocate workspace.
     !!
+    !! With `size(z,2)/=size(u)` the object stays empty, and the fit returns `FITPACK_INPUT_ERROR`.
+    !!
     !! @param[in,out] this  The grid polar surface (destroyed and reinitialized).
     !! @param[in]     u     Radial grid values \f$ u_i \in [0, 1] \f$.
     !! @param[in]     v     Angular grid values \f$ v_j \in [-\pi, \pi] \f$.
@@ -250,8 +256,8 @@ module fitpack_gridded_polar
     !! @see pogrid
     subroutine surf_new_points(this,u,v,r,z,z0)
         class(fitpack_grid_polar), intent(inout) :: this
-        real(FP_REAL), intent(in) :: u(:),v(:),r ! polar domain
-        real(FP_REAL), intent(in) :: z(size(v),size(u)) ! Gridded values
+        real(FP_REAL), intent(in) :: z(:,:) ! Gridded values, z(j,i) at (u(i),v(j))
+        real(FP_REAL), intent(in) :: u(:),v(size(z,1)),r ! polar domain
         real(FP_REAL), optional, intent(in) :: z0 ! Origin value (optional)
 
         integer :: clen,m(2),q
@@ -260,6 +266,7 @@ module fitpack_gridded_polar
         associate(nest=>this%nest,nmax=>this%nmax)
 
         call this%destroy()
+        if (size(z,2)/=size(u)) return
 
         m = [size(u),size(v)] ! /= shape(z), == shape(transpose(z))
 
@@ -324,8 +331,8 @@ module fitpack_gridded_polar
     !! @see pogrid
     integer function surf_new_fit(this,u,v,r,z,z0,smoothing)
         class(fitpack_grid_polar), intent(inout) :: this
-        real(FP_REAL), intent(in) :: u(:),v(:),r ! polar domain
-        real(FP_REAL), intent(in) :: z(size(v),size(u)) ! Gridded values
+        real(FP_REAL), intent(in) :: z(:,:) ! Gridded values, z(j,i) at (u(i),v(j))
+        real(FP_REAL), intent(in) :: u(:),v(size(z,1)),r ! polar domain
         real(FP_REAL), optional, intent(in) :: z0 ! Origin value (optional)
         real(FP_REAL), optional, intent(in) :: smoothing
 
@@ -347,6 +354,9 @@ module fitpack_gridded_polar
         integer, optional, intent(out) :: ierr ! Optional error flag
 
         integer :: ier
+
+        call grow_workspace(this%wrk,this%lwrk,4*(size(u)+size(v)))
+        call grow_workspace(this%iwrk,this%liwrk,size(u)+size(v))
 
         !  evaluation of the spline approximation.
         !  Assume cubic spline in both directions

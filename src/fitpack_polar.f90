@@ -33,6 +33,7 @@
 module fitpack_polar_domains
     use fitpack_core
     use fitpack_fitters
+    use ieee_arithmetic, only: ieee_value,ieee_quiet_nan
     implicit none
     private
 
@@ -134,8 +135,9 @@ module fitpack_polar_domains
            if (.not.FITPACK_SUCCESS(ierr)) return
        end if
 
+       ! One pass: the smoothing trajectory of a new fit does not apply
        this%iopt = IOPT_NEW_LEASTSQUARES
-       ierr = this%fit()
+       ierr = this%fit((this%smoothing))
 
     end function surface_fit_least_squares
 
@@ -158,7 +160,7 @@ module fitpack_polar_domains
     !!
     !! The fitting uses normalized polar coordinates \f$ (u, v) \f$ with a user-supplied
     !! boundary function \f$ r(\theta) \f$. Continuity at the origin is controlled by
-    !! `bc_continuity_origin`.
+    !! `bc_continuity_origin`. Without a boundary function, returns `FITPACK_INPUT_ERROR`.
     !!
     !! @see polar
     integer function surface_fit_automatic_knots(this,smoothing,keep_knots) result(ierr)
@@ -169,6 +171,11 @@ module fitpack_polar_domains
         integer :: loop,nit,iopt(3)
         real(FP_REAL) :: smooth_now(3)
         logical :: do_guard
+
+        if (.not.associated(this%rad)) then
+            ierr = FITPACK_INPUT_ERROR
+            return
+        end if
 
         call get_smoothing(this%smoothing,smoothing,nit,smooth_now)
 
@@ -341,13 +348,20 @@ module fitpack_polar_domains
 
     !> @brief Evaluate the polar surface at a single Cartesian \f$ (x, y) \f$ point.
     !!
-    !! Internally transforms to normalized polar coordinates before evaluation.
+    !! Internally transforms to normalized polar coordinates before evaluation. Without a boundary
+    !! function, returns NaN and `FITPACK_INPUT_ERROR`.
     !!
     !! @see evapol
     real(FP_REAL) function polr_eval_one(this,x,y,ierr) result(z)
         class(fitpack_polar), intent(inout)  :: this
         real(FP_REAL),          intent(in)     :: x,y    ! Evaluation point
         integer, optional,    intent(out)    :: ierr   ! Optional error flag
+
+        if (.not.associated(this%rad)) then
+            z = ieee_value(0.0_FP_REAL,ieee_quiet_nan)
+            call fitpack_error_handling(FITPACK_INPUT_ERROR,ierr,'evaluate polar spline without a boundary function')
+            return
+        end if
 
         z = evapol(this%t(:,1),this%knots(1), & ! u-direction knots
                    this%t(:,2),this%knots(2), & ! v-direction knots
@@ -438,6 +452,9 @@ module fitpack_polar_domains
     end subroutine polar_comm_pack
 
     !> @brief Expand polar surface data from a communication buffer.
+    !!
+    !! The buffer cannot carry the boundary function: the receiver sets its own `rad` before
+    !! the next `fit` or `eval`. A boundary that is already set stays in place.
     pure subroutine polar_comm_expand(this, buffer)
         class(fitpack_polar), intent(inout) :: this
         real(FP_COMM), intent(in) :: buffer(:)
