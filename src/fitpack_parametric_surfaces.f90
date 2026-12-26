@@ -29,6 +29,7 @@
 module fitpack_parametric_surfaces
     use fitpack_core
     use fitpack_fitters
+    use ieee_arithmetic, only: ieee_value,ieee_quiet_nan
     implicit none
     private
 
@@ -285,6 +286,9 @@ module fitpack_parametric_surfaces
         call grow_workspace(this%wrk,this%lwrk,4*(size(u)+size(v)))
         call grow_workspace(this%iwrk,this%liwrk,size(u)+size(v))
 
+        ! There is no spline before the first fit
+        ier = FITPACK_INPUT_ERROR
+        if (all(this%knots>0)) &
         call surev(idim=this%idim,                  &  ! dimension of the spline surface
                    tu=this%t(:,1),nu=this%knots(1), &  ! knots in the u-direction
                    tv=this%t(:,2),nv=this%knots(2), &  ! knots in the v-direction
@@ -295,6 +299,8 @@ module fitpack_parametric_surfaces
                    wrk=this%wrk,lwrk=this%lwrk,     &  ! workspace
                    iwrk=this%iwrk,kwrk=this%liwrk,  &  ! workspace
                    ier=ier)
+
+        if (.not.FITPACK_SUCCESS(ier)) f = ieee_value(0.0_FP_REAL,ieee_quiet_nan)
 
         call fitpack_error_handling(ier,ierr,'evaluate parametric surface')
 

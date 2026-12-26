@@ -54,6 +54,7 @@ module fitpack_curve_tests
     public :: test_comm_repeatable
     public :: test_core_c_names
     public :: test_eval_without_fit
+    public :: test_all_results_without_fit
     public :: test_umbrella_api
     public :: test_convex_fit
     public :: test_convex_least_squares
@@ -77,6 +78,10 @@ module fitpack_curve_tests
     public :: test_least_squares_one_pass
     public :: test_polar_comm_boundary
     public :: test_fourier_precision
+    public :: test_periodic_end_knots
+    public :: test_grid_knot_counts
+    public :: test_continued_pole_fit
+    public :: test_least_squares_pole_flags
     public :: test_end_conditions
     public :: test_end_conditions_polynomial
     public :: test_end_conditions_operations
@@ -2041,6 +2046,73 @@ module fitpack_curve_tests
 
     end function test_eval_without_fit
 
+    ! The zeros of a curve, and the evaluations of the parametric curves and surfaces, before the first
+    ! fit and with too few knots
+    logical function test_all_results_without_fit() result(success)
+
+       type(fitpack_curve)              :: curve
+       type(fitpack_parametric_curve)   :: pcurve
+       type(fitpack_parametric_surface) :: psurf
+       real(FP_REAL)    :: x(6),z(6,6,3)
+       integer          :: i
+
+       x = linspace(zero,one,6)
+       forall (i=1:3) z(:,:,i) = spread(x**i,2,6)
+
+       ! No data
+       success = no_zeros() .and. pcurve_is_nan() .and. psurf_is_nan()
+
+       ! Data, but no fit
+       call curve%new_points(x,x**2)
+       call pcurve%new_points(transpose(z(:,1,1:2)))
+       call psurf%new_points(x,x,z)
+       success = success .and. no_zeros() .and. pcurve_is_nan() .and. psurf_is_nan()
+
+       ! Fits whose knots do not make a cubic spline
+       success = success .and. FITPACK_SUCCESS(curve%interpolate())  &
+                         .and. FITPACK_SUCCESS(pcurve%interpolate()) &
+                         .and. FITPACK_SUCCESS(psurf%interpolate())
+       curve%knots  = 7
+       pcurve%knots = 7
+       psurf%knots  = [8,7]
+       success = success .and. no_zeros() .and. pcurve_is_nan() .and. psurf_is_nan()
+
+       contains
+
+          logical function no_zeros() result(ok)
+             integer(FP_FLAG) :: flag
+
+             ok = size(curve%zeros(flag))==0
+             ok = ok .and. flag==FITPACK_INSUFFICIENT_KNOTS
+             if (.not.ok) print *, '[test_all_results_without_fit] zeros: ',flag
+
+          end function no_zeros
+
+          logical function pcurve_is_nan() result(ok)
+             integer(FP_FLAG) :: flag(5)
+
+             ok = all(ieee_is_nan(pcurve%eval(x,flag(1))))
+             ok = ok .and. all(ieee_is_nan(pcurve%eval(half,flag(2))))
+             ok = ok .and. all(ieee_is_nan(pcurve%dfdx(x,1,flag(3))))
+             ok = ok .and. all(ieee_is_nan(pcurve%dfdx(half,1,flag(4))))
+             ok = ok .and. all(ieee_is_nan(pcurve%dfdx_all(half,flag(5))))
+             ok = ok .and. all(flag==FITPACK_INPUT_ERROR)
+             if (.not.ok) print *, '[test_all_results_without_fit] parametric curve: ',flag
+
+          end function pcurve_is_nan
+
+          logical function psurf_is_nan() result(ok)
+             integer(FP_FLAG) :: flag(2)
+
+             ok = all(ieee_is_nan(psurf%eval(x,x,flag(1))))
+             ok = ok .and. all(ieee_is_nan(psurf%eval(half,half,flag(2))))
+             ok = ok .and. all(flag==FITPACK_INPUT_ERROR)
+             if (.not.ok) print *, '[test_all_results_without_fit] parametric surface: ',flag
+
+          end function psurf_is_nan
+
+    end function test_all_results_without_fit
+
 
 
 
@@ -3849,6 +3921,309 @@ module fitpack_curve_tests
         end do
 
     end function test_fourier_precision
+
+    ! The boundary knots of a periodic direction repeat the knots at the other end, one period away,
+    ! also when there are less than three interior knots
+    logical function test_periodic_end_knots() result(success)
+
+       integer, parameter       :: mu = 13, mv = 15, nest = 30, lwrk = 10000, kwrk = 200
+       real(FP_REAL), parameter :: unset(2) = [zero,-40.0_FP_REAL]
+
+       real(FP_REAL)    :: u(mu),v(mv),torus(mv,mu,3),disk(mv-1,mu-2)
+       real(FP_REAL)    :: tu(nest),tv(nest),c(3*nest*nest),wrk(lwrk),fp
+       integer(FP_SIZE) :: n,nu,nv,iwrk(kwrk)
+       integer(FP_FLAG) :: ierr
+       integer          :: i,j
+
+       success = .false.
+
+       u = [(pi2*(i-1)/(mu-1),i=1,mu)]
+       v = [(-pi+pi2*(j-1)/(mv-1),j=1,mv)]
+       torus = reshape([((3+cos(v))*cos(u(i)),i=1,mu),((3+cos(v))*sin(u(i)),i=1,mu),(sin(v),i=1,mu)],[mv,mu,3])
+       disk  = reshape([(one+(half*i/mu)**2*cos(v(:mv-1)),i=1,mu-2)],[mv-1,mu-2])
+
+       do i=1,size(unset)
+
+          ! A large smoothing factor: no interior knot
+          tu = unset(i)
+          tv = unset(i)
+          call parsur(IOPT_NEW_SMOOTHING,[1,1],3,mu,u,mv,v,[torus],1.0e6_FP_REAL,nest,nest, &
+                      nu,tu,nv,tv,c,fp,wrk,lwrk,iwrk,kwrk,ierr)
+          if (.not.(passed('parsur, u',8,nu,tu) .and. passed('parsur, v',8,nv,tv))) return
+
+          tv = unset(i)
+          call pogrid([IOPT_NEW_SMOOTHING,0,0],[-1,0],mu-2,half*u(2:mu-1)/pi,mv-1,v,[disk],one,one,1.0e6_FP_REAL, &
+                      nest,nest,nu,tu,nv,tv,c,fp,wrk,lwrk,iwrk,kwrk,ierr)
+          if (.not.passed('pogrid',8,nv,tv)) return
+
+          ! Given knots
+          do n=8,11
+             nu = n
+             nv = n
+             tu = unset(i)
+             tv = unset(i)
+             tu(5:n-4) = [(pi2*(j-4)/(n-7),j=5,n-4)]
+             tv(5:n-4) = [(-pi+pi2*(j-4)/(n-7),j=5,n-4)]
+             call parsur(IOPT_NEW_LEASTSQUARES,[1,1],3,mu,u,mv,v,[torus],zero,nest,nest, &
+                         nu,tu,nv,tv,c,fp,wrk,lwrk,iwrk,kwrk,ierr)
+             if (.not.(passed('parsur, given u',n,nu,tu) .and. passed('parsur, given v',n,nv,tv))) return
+          end do
+
+       end do
+
+       success = .true.
+
+       contains
+
+          logical function passed(what,expected,n,t)
+             character(*), intent(in) :: what
+             integer(FP_SIZE), intent(in) :: expected,n
+             real(FP_REAL), intent(in) :: t(:)
+             passed = FITPACK_SUCCESS(ierr) .and. n==expected
+             if (passed) passed = all(abs(t(n-6:n)-t(1:7)-pi2)<=1.0e-12_FP_REAL)
+             if (.not.passed) print *, '[test_periodic_end_knots] ',what,': ierr=',ierr,' knots=',t(1:n)
+          end function passed
+
+    end function test_periodic_end_knots
+    ! A least-squares fit on a grid refuses a wrong number of knots in each direction, also when the
+    ! knots of the other direction are right
+    logical function test_grid_knot_counts() result(success)
+
+       integer, parameter          :: m = 9, nest = 14, lwrk = 5000, kwrk = 200
+       integer(FP_SIZE), parameter :: right = 8, wrong(3) = [7,0,nest+1]
+
+       real(FP_REAL)    :: x(m,2),z(m,m),tx(nest),ty(nest),t(nest,2),c(nest*nest),wrk(lwrk),fp
+       integer(FP_SIZE) :: n(2),iwrk(kwrk)
+       integer(FP_FLAG) :: ierr
+       integer          :: i,j,dir
+
+       x = spread([(real(i-1,FP_REAL)/(m-1),i=1,m)],2,2)
+       z = reshape([((x(i,1)*x(j,2),j=1,m),i=1,m)],[m,m])
+
+       n = right
+       call fit_grids()
+       if (.not.success) return
+
+       do dir=1,2
+          do i=1,size(wrong)
+             n      = right
+             n(dir) = wrong(i)
+             call fit_grids()
+             if (.not.success) return
+          end do
+       end do
+
+       contains
+
+          subroutine fit_grids()
+             call parsur(IOPT_NEW_LEASTSQUARES,[0,0],1,m,x(:,1),m,x(:,2),[z],zero,nest,nest, &
+                         n(1),tx,n(2),ty,c,fp,wrk,lwrk,iwrk,kwrk,ierr)
+             success = expected('parsur')
+             if (.not.success) return
+             call regrid(IOPT_NEW_LEASTSQUARES,2,[m,m],x,[z],[zero,zero],[one,one],[3,3],zero,[nest,nest], &
+                         n,t,c,fp,wrk,lwrk,iwrk,kwrk,ierr)
+             success = expected('regrid')
+          end subroutine fit_grids
+
+          logical function expected(what)
+             character(*), intent(in) :: what
+             if (all(n==right)) then
+                expected = FITPACK_SUCCESS(ierr)
+             else
+                expected = ierr==FITPACK_INPUT_ERROR
+             end if
+             if (.not.expected) print *, '[test_grid_knot_counts] ',what,': knots=',n,' ierr=',ierr
+          end function expected
+
+    end function test_grid_knot_counts
+
+    ! A continued fit of data on a polar or sphere grid keeps the knots of the last fit: here it takes
+    ! the same path as a new fit with the same smoothing, so both give the same spline.
+    logical function test_continued_pole_fit() result(success)
+
+       integer, parameter       :: mu = 11, mv = 14, nest = 30, lwrk = 5000, kwrk = 200
+       real(FP_REAL), parameter :: s(3) = [0.2_FP_REAL,0.05_FP_REAL,zero]
+
+       ! Three fits in turn: other data with another pole value and flag, the continued fit, the new
+       ! fit. The first one replaces what the last new fit left in memory.
+       real(FP_REAL), parameter :: side(0:2) = [-one,one,one]
+
+       type(fitpack_grid_polar)  :: disk(0:2)
+       type(fitpack_grid_sphere) :: ball(0:2)
+
+       real(FP_REAL)    :: u(mu),v(mv),z(mv,mu,2),zfit(mv,mu),pole(2),fp(0:2)
+       real(FP_REAL)    :: tu(nest,0:2),tv(nest,0:2),c(nest*nest,0:2),wrk(lwrk,0:2)
+       integer(FP_SIZE) :: nu(0:2),nv(0:2),iwrk(kwrk,0:2),iopt(3)
+       integer(FP_FLAG) :: ierr(0:2)
+       integer          :: i,j,order,flag,flags(0:2),step,new
+
+       success = .false.
+
+       u = [(pi*i/(mu+1),i=1,mu)]
+       v = [(-pi+(j-1)*pi2/mv,j=1,mv)]
+
+       ! Data with errors: disk of unit radius (1 at the origin), sphere (2/5.1 and 2/3.1 at the poles)
+       do i=1,mu
+          z(:,i,1) = one+(u(i)/pi)**2*cos(v)
+          z(:,i,2) = two/(4.1_FP_REAL+cos(3*u(i))+3*cos(2*v+fourth*u(i))*sin(u(i))**2)
+          do j=1,mv
+             z(j,i,:) = z(j,i,:)+0.02_FP_REAL*sin(real(37*i*j,FP_REAL))
+          end do
+       end do
+
+       ! The core routines: continuity order and data flag (none, a value, an exact value) at the poles
+       do order=0,1
+          do flag=-1,1
+
+             flags = [merge(flag+1,-1,flag<1),flag,flag]
+
+             pole = one
+             do step=1,size(s)
+                do new=0,2
+                   iopt = [merge(1,0,step>1 .and. new==1),order,0]
+                   call pogrid(iopt,[flags(new),0],mu,u/pi,mv,v,[side(new)*z(:,:,1)],side(new)*pole(1),one, &
+                               s(step),nest,nest, &
+                               nu(new),tu(:,new),nv(new),tv(:,new),c(:,new),fp(new),wrk(:,new),lwrk, &
+                               iwrk(:,new),kwrk,ierr(new))
+                end do
+                if (.not.passed('pogrid',s(step),same_spline())) return
+                if (flag==1) then
+                   if (.not.passed('pogrid, origin',s(step),abs(c(1,1)-one))) return
+                end if
+             end do
+
+             pole = [two/5.1_FP_REAL,two/3.1_FP_REAL]
+             do step=1,size(s)
+                do new=0,2
+                   iopt = [merge(1,0,step>1 .and. new==1),order,order]
+                   call spgrid(iopt,[flags(new),0,flags(new),0],mu,u,mv,v,[side(new)*z(:,:,2)], &
+                               side(new)*pole(1),side(new)*pole(2),s(step),nest,nest, &
+                               nu(new),tu(:,new),nv(new),tv(:,new),c(:,new),fp(new),wrk(:,new),lwrk, &
+                               iwrk(:,new),kwrk,ierr(new))
+                end do
+                if (.not.passed('spgrid',s(step),same_spline())) return
+                if (flag==1) then
+                   if (.not.passed('spgrid, poles',s(step), &
+                                   max(abs(c(1,1)-pole(1)),abs(c((nu(1)-4)*(nv(1)-4),1)-pole(2))))) return
+                end if
+             end do
+
+          end do
+       end do
+
+       ! The classes, without data at the poles
+       do new=0,2
+          call disk(new)%new_points(u/pi,v,one,side(new)*z(:,:,1))
+          call ball(new)%new_points(u,v,side(new)*z(:,:,2))
+       end do
+       call disk(0)%set_origin_BC(z0=-one)
+       call ball(0)%BC_north_pole(z0=-pole(1))
+       call ball(0)%BC_south_pole(z0=-pole(2))
+
+       do step=1,size(s)
+
+          do new=0,2
+             ierr(new) = disk(new)%fit(s(step),keep_knots=step>1 .and. new==1)
+             fp(new)   = disk(new)%mse()
+          end do
+          zfit = disk(1)%eval(u/pi,v)
+          if (.not.passed('disk, misfit',s(step),abs(sum((zfit-z(:,:,1))**2)-fp(1)))) return
+          if (.not.passed('disk',s(step),maxval(abs(zfit-disk(2)%eval(u/pi,v))))) return
+          if (.not.passed('disk, origin',s(step),abs(disk(1)%eval(zero,zero)-disk(2)%eval(zero,zero)))) return
+
+          do new=0,2
+             ierr(new) = ball(new)%fit(s(step),keep_knots=step>1 .and. new==1)
+             fp(new)   = ball(new)%mse()
+          end do
+          zfit = ball(1)%eval(u,v)
+          if (.not.passed('ball, misfit',s(step),abs(sum((zfit-z(:,:,2))**2)-fp(1)))) return
+          if (.not.passed('ball',s(step),maxval(abs(zfit-ball(2)%eval(u,v))))) return
+          if (.not.passed('ball, poles',s(step),maxval(abs(ball(1)%eval([zero,pi],v)-ball(2)%eval([zero,pi],v))))) return
+
+       end do
+
+       success = .true.
+
+       contains
+
+          ! Largest difference between the coefficients of the two fits; huge if their knots differ, or
+          ! if there are no interior knots to continue with
+          real(FP_REAL) function same_spline() result(difference)
+             difference = huge(zero)
+             if (nu(1)/=nu(2) .or. nv(1)/=nv(2) .or. nu(1)+nv(1)<=16) return
+             difference = max(maxval(abs(tu(:nu(1),1)-tu(:nu(1),2))), &
+                              maxval(abs(tv(:nv(1),1)-tv(:nv(1),2))), &
+                              maxval(abs(c(:(nu(1)-4)*(nv(1)-4),1)-c(:(nu(1)-4)*(nv(1)-4),2))))
+          end function same_spline
+
+          ! The two fits agree, and their misfit is the smoothing factor
+          logical function passed(what,smoothing,difference)
+             character(*), intent(in) :: what
+             real(FP_REAL), intent(in) :: smoothing,difference
+             passed = all(FITPACK_SUCCESS(ierr(1:2))) .and. difference<=1.0e-9_FP_REAL &
+                      .and. all(abs(fp(1:2)-smoothing)<=0.001_FP_REAL*smoothing+1.0e-20_FP_REAL)
+             if (.not.passed) print *, '[test_continued_pole_fit] ',what,' s=',smoothing,' ierr=',ierr(1:2), &
+                                       ' difference=',difference,' fp=',fp(1:2)
+          end function passed
+
+    end function test_continued_pole_fit
+
+    ! A least-squares fit of data on a polar or sphere grid uses the data flag of the poles, and does
+    ! not depend on what the workspace contains
+    logical function test_least_squares_pole_flags() result(success)
+
+       integer, parameter          :: mu = 12, mv = 14, nest = 30, lwrk = 5000, kwrk = 200
+       integer(FP_SIZE), parameter :: work(2) = [0,7]
+       real(FP_REAL), parameter    :: pole = 1.1_FP_REAL
+
+       real(FP_REAL)    :: u(mu),v(mv),z(mv,mu),tu(nest),tv(nest),c(nest*nest),wrk(lwrk),fp(2,2),at_pole(3,2,-1:1)
+       integer(FP_SIZE) :: nu,nv,iwrk(kwrk)
+       integer(FP_FLAG) :: ierr(2,2)
+       integer          :: i,j,flag
+
+       success = .false.
+
+       u = [(real(i,FP_REAL)/(mu+1),i=1,mu)]
+       v = [(-pi+(j-1)*pi2/mv,j=1,mv)]
+       z = reshape([((one+u(i)**2*cos(v(j))+0.02_FP_REAL*sin(real(37*i*j,FP_REAL)),j=1,mv),i=1,mu)],[mv,mu])
+
+       ! No data at the poles, a value, an exact value
+       do flag=-1,1
+
+          do i=1,2
+             nu = 10
+             nv = 11
+             tu(5:6) = [0.4_FP_REAL,0.7_FP_REAL]
+             tv(5:7) = [-half*pi,zero,half*pi]
+             wrk  = zero
+             iwrk = work(i)
+             call pogrid([IOPT_NEW_LEASTSQUARES,0,0],[flag,0],mu,u,mv,v,[z],pole,one,zero,nest,nest, &
+                         nu,tu,nv,tv,c,fp(i,1),wrk,lwrk,iwrk,kwrk,ierr(i,1))
+             at_pole(1,i,flag) = c(1)
+
+             tu(5:6) = pi*tu(5:6)
+             wrk  = zero
+             iwrk = work(i)
+             call spgrid([IOPT_NEW_LEASTSQUARES,0,0],[flag,0,flag,0],mu,pi*u,mv,v,[z],pole,pole,zero,nest,nest, &
+                         nu,tu,nv,tv,c,fp(i,2),wrk,lwrk,iwrk,kwrk,ierr(i,2))
+             at_pole(2:3,i,flag) = [c(1),c((nu-4)*(nv-4))]
+          end do
+
+          success = all(FITPACK_SUCCESS(ierr)) .and. all(abs(fp(1,:)-fp(2,:))<=1.0e-12_FP_REAL) &
+                    .and. all(abs(at_pole(:,1,flag)-at_pole(:,2,flag))<=1.0e-12_FP_REAL)
+          if (.not.success) then
+             print *, '[test_least_squares_pole_flags] flag=',flag,' ierr=',ierr,' fp=',fp,' poles=',at_pole(:,:,flag)
+             return
+          end if
+
+       end do
+
+       ! The data are close to 1 at the poles: the value 1.1 there draws the spline, the exact value sets it
+       success = all(at_pole(:,:,0)>at_pole(:,:,-1)+0.01_FP_REAL) .and. all(at_pole(:,:,0)<pole-0.01_FP_REAL) &
+                 .and. all(abs(at_pole(:,:,1)-pole)<=1.0e-12_FP_REAL)
+       if (.not.success) print *, '[test_least_squares_pole_flags] poles=',at_pole
+
+    end function test_least_squares_pole_flags
 
     ! Cubic knots on [0,3] for the splev/splder tests. The short vector has 7 intervals, so every
     ! knot search takes the linear path; the long one (step 0.1, a double knot at 1 and a triple

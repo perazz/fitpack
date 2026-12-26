@@ -2731,6 +2731,13 @@ module fitpack_tests
               sum = sum/(m+1)
               write(useUnit,1000) c(1),er0
               write(useUnit,935) sum,ermax
+
+              ! A continued fit reaches its smoothing factor and stays close to the test function
+              if (iopt(1)==IOPT_OLD_FIT .and. .not.(abs(fp-s)<=1.0e-3_FP_REAL*s .and. sum<=0.02_FP_REAL &
+                                                    .and. ermax<=0.1_FP_REAL)) then
+                  success = .false.
+                  write(useUnit,1105) is,fp,sum,ermax
+              end if
           end do approximations
 
           ! Format statements
@@ -2755,6 +2762,8 @@ module fitpack_tests
           995  format(50h0spline value (approximation error) at grid points)
           1000 format(25h0spline value at (0,0) = ,f7.3,5x,8herror = ,f7.3)
           1100 format('[mnpogr] spline test case ',i0,' failed: ',a)
+          1105 format('[mnpogr] spline test case ',i0,' failed: sum squared residuals =',es12.4,' mean error =',es12.4, &
+                      ' max. error =',es12.4)
 
           contains
 
@@ -3532,7 +3541,7 @@ module fitpack_tests
               t(n-k:n) = one
 
               !  the interior knots
-              t(k+1:k+4) = [0.1,0.3,0.4,0.8]
+              t(k1+1:k1+4) = [0.1,0.3,0.4,0.8]
 
               !  generate the b-spline coefficients.
               nk1 = n-k1
@@ -3623,7 +3632,7 @@ module fitpack_tests
               t(n-k:n) = one
 
               !  the interior knots
-              t(k+1:k+4) = [0.1,0.3,0.4,0.8]
+              t(k1+1:k1+4) = [0.1,0.3,0.4,0.8]
 
               !  generate the b-spline coefficients.
               nk1 = n-k1
@@ -3681,7 +3690,7 @@ module fitpack_tests
         integer(FP_SIZE) :: i,is,j,k,kwrk,l,lwrk,m,mu,mv,nc,nuest,nu,nvest,nv,useUnit
         integer(FP_FLAG) :: ier
         !  ..local arrays..
-        integer(FP_SIZE) :: ider(4),iopt(3),iwrk(70)
+        integer(FP_SIZE) :: ider(4),iopt(3),iwrk(70),iw(25)
         real(FP_REAL) :: c(300),tu(25),tv(25),f(154),wk(100),exact(154),err(14),sp(14),wrk(1500)
 
 
@@ -3854,7 +3863,7 @@ module fitpack_tests
 !            write(useUnit,985) (c(i),i=1,nc)
 
             !  evaluation of the spline approximation
-            call bispev(tu,nu,tv,nv,c,3,3,u,mu,v,mv,f,wk,100,iwrk,70,ier)
+            call bispev(tu,nu,tv,nv,c,3,3,u,mu,v,mv,f,wk,100,iw,25,ier)
             nc = (nu-4)*(nv-4)
             write(useUnit,1000)
             write(useUnit,915) (j,j=1,mv,2)
@@ -3862,7 +3871,7 @@ module fitpack_tests
             ermax = zero
             sum = zero
             do i=1,mu
-                k = i
+                k = (i-1)*mv+1
                 do j=1,mv
                     sp(j) = f(k)
                     err(j) = abs(exact(k)-f(k))
@@ -3877,6 +3886,13 @@ module fitpack_tests
             sum = sum/ai
             write(useUnit,935) sum,ermax
             write(useUnit,1005) c(1),c(nc)
+
+            ! A continued fit reaches its smoothing factor and stays close to the test function
+            if (iopt(1)==IOPT_OLD_FIT .and. .not.(abs(fp-s)<=1.0e-3_FP_REAL*s .and. sum<=0.02_FP_REAL &
+                                                  .and. ermax<=0.1_FP_REAL)) then
+                success = .false.
+                write(useUnit,1105) is,fp,sum,ermax
+            end if
         end do approximations
 
        ! Formats statements
@@ -3900,6 +3916,7 @@ module fitpack_tests
         1000  format(50h0spline value (approximation error) at grid points)
         1005  format(28h spline values at the poles ,f7.3,5x,f7.3)
         1100  format('[mnspgr] test ',i0,' failed: ',a)
+        1105  format('[mnspgr] test ',i0,' failed: sum squared residuals =',es12.4,' mean error =',es12.4,' max. error =',es12.4)
 
 
       contains

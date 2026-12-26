@@ -1086,7 +1086,7 @@ module fitpack_core
       !  before starting computations a data check is made. if the input data
       !  are invalid control is immediately repassed to the calling program.
       ier = FITPACK_INPUT_ERROR
-      if(nd<(k1*idim)) return
+      if(nd<(k1*idim) .or. n<2*k1) return
       nk1 = n-k1
       if(u<t(k1) .or. u>t(nk1+1)) return
 
@@ -1158,10 +1158,13 @@ module fitpack_core
       ! Check enough output space
       if (mx<(m*idim)) return
 
+      ! Check enough knots
+      k1  = k+1
+      if (n<2*k1) return
+
       ier = FITPACK_OK
 
       !  fetch tb and te, the boundaries of the approximation interval.
-      k1  = k+1
       nk1 = n-k1
       tb  = t(k1)
       te  = t(nk1+1)
@@ -3021,6 +3024,33 @@ module fitpack_core
           ! No subsets found: return with error
 
       end function fpchep
+
+
+      !> @brief Set the boundary knots of a periodic cubic spline.
+      !!
+      !! The interior knots `t(5:n-4)` are given. The three knots on each side of \f$ [t_b, t_e] \f$
+      !! repeat the knots at the other end, one period away. The assignment order matters: with fewer
+      !! than three interior knots, the outer knots depend on the ones just set.
+      !!
+      !! @param[in,out] t   Knot vector, length `n`
+      !! @param[in]     n   Number of knots
+      !! @param[in]     tb  Start of the period, \f$ t_4 \f$
+      !! @param[in]     te  End of the period, \f$ t_{n-3} \f$
+      pure subroutine fp_periodic_end_knots(t,n,tb,te)
+         integer(FP_SIZE), intent(in) :: n
+         real(FP_REAL), intent(inout) :: t(n)
+         real(FP_REAL), intent(in) :: tb,te
+
+         integer(FP_SIZE) :: j
+
+         t(4)   = tb
+         t(n-3) = te
+         do j=1,3
+            t(4-j)   = t(n-3-j)-(te-tb)
+            t(n-3+j) = t(4+j)+(te-tb)
+         end do
+
+      end subroutine fp_periodic_end_knots
 
 
       !> @brief Core algorithm for closed (periodic) parametric curve fitting.
@@ -9550,7 +9580,7 @@ module fitpack_core
       integer(FP_SIZE),  intent(in)    :: ipar(2)
       integer(FP_SIZE),  intent(inout) :: nrdatu(nuest),nrdatv(nvest),nru(mu),nrv(mv)
       !  ..local scalars
-      real(FP_REAL) :: acc,fpms,f1,f2,f3,p,p1,p2,p3,rn,peru,perv,ub,ue,vb,ve
+      real(FP_REAL) :: acc,fpms,f1,f2,f3,p,p1,p2,p3,rn,ub,ue,vb,ve
       integer(FP_SIZE) :: i,ifbu,ifbv,ifsu,ifsv,iter,j,lau1,lav1,laa,l,lau,lav,lbu,lbv,lq,lri,lsu,&
                  lsv,mm,mpm,mvnu,ncof,nk1u,nk1v,nmaxu,nmaxv,nminu,nminv,nplu,nplv,npl1,&
                  nrintu,nrintv,nue,nuk,nve,nuu,nvv
@@ -9596,18 +9626,13 @@ module fitpack_core
       laa = lbv+nuk
       lau1 = lau
       if (ipar(1)/=0) then
-          peru = ue-ub
           lau1 = laa
           laa = laa+4*nuest
       endif
       lav1 = lav
       if (ipar(2)/=0) then
-          perv = ve-vb
           lav1 = laa
       endif
-
-      peru = merge(ue-ub,zero,periodic_u)
-      perv = merge(ve-vb,zero,periodic_v)
 
       ! **********************************************************************************************
       !  part 1: determination of the number of knots and their position
@@ -9746,16 +9771,14 @@ module fitpack_core
          ! find the position of the additional knots which are needed for the
          ! b-spline representation of s(u,v).
          if (periodic_u) then
-            tu(1:4)     = [tu(nu-6:nu-4)-peru,ub]
-            tu(nu-3:nu) = [ue,tu(5:7)+peru]
+            call fp_periodic_end_knots(tu,nu,ub,ue)
          else
             tu(1:4)     = ub
             tu(nu-3:nu) = ue
          endif
 
          if (periodic_v) then
-            tv(1:4)     = [tv(nv-6:nv-4)-perv,vb]
-            tv(nv-3:nv) = [ve,tv(5:7)+perv]
+            call fp_periodic_end_knots(tv,nv,vb,ve)
          else
             tv(1:4)     = vb
             tv(nv-3:nv) = ve
@@ -10748,6 +10771,9 @@ module fitpack_core
       p     = -one
       mumin = 4-iopt(3) - merge(1,0,ider(1)>=0) - merge(1,0,iopt(2)==1 .and. ider(2)==1)
 
+      ! pole flags: a least-squares fit and a continued fit use them as given.
+      idd   = ider
+
       vb    = v(1)
       ve    = vb+period
 
@@ -10896,7 +10922,6 @@ module fitpack_core
                           nrdatv(j) = 0
                       endif
                   end do
-                  idd = ider
 
               else
 
@@ -10936,18 +10961,19 @@ module fitpack_core
           tu(1:4)     = zero
           tu(nu-3:nu) = r
 
-          tv(1:4)     = [tv(nv-6:nv-4)-period,vb]
-          tv(nv-3:nv) = [ve,tv(5:7)+period]
+          call fp_periodic_end_knots(tv,nv,vb,ve)
 
           ! find an estimate of the range of possible values for the optimal derivatives at the origin.
-          ktu = max(mumin,merge(mu,nrdatu(1)+ITWO-iopt(2),nrintu==1))
-
-          if (ktu/=lasttu) then
-              l      = mv*ktu
-              zmin   = min(z0,minval(z(:l),1))
-              zmax   = max(z0,maxval(z(:l),1))
-              step   = zmax-zmin
-              lasttu = ktu
+          ! a least-squares fit does not set nrdatu: its range over all data comes from the caller.
+          if (iopt(1)>=0) then
+              ktu = max(mumin,merge(mu,nrdatu(1)+ITWO-iopt(2),nrintu==1))
+              if (ktu/=lasttu) then
+                  l      = mv*ktu
+                  zmin   = min(z0,minval(z(:l),1))
+                  zmax   = max(z0,maxval(z(:l),1))
+                  step   = zmax-zmin
+                  lasttu = ktu
+              endif
           endif
 
           ! find the least-squares spline sinf(u,v).
@@ -13022,6 +13048,9 @@ module fitpack_core
                 - merge(1,0,ider(3)>=0) - merge(1,0,iopt(3)==1 .and. ider(4)==1)
       if (mumin==0) mumin = 1
 
+      ! pole flags: a least-squares fit and a continued fit use them as given.
+      idd   = ider
+
       vb = v(1)
       ve = vb+period
 
@@ -13081,7 +13110,6 @@ module fitpack_core
 
               !  if not all the derivative values g(i,j) are given, we will first
               !  estimate these values by computing a least-squares spline
-              idd = ider
               if(idd(1)==0) idd(1) = 1
               if(idd(1)>0)  dr(1) = r0
               if(idd(3)==0) idd(3) = 1
@@ -13203,7 +13231,6 @@ module fitpack_core
                        nrdatv(j) = 0
                     endif
                   end do
-                  idd = ider
 
               endif
 
@@ -13244,22 +13271,25 @@ module fitpack_core
          end do
 
          ! find an estimate of the range of possible values for the optimal derivatives at the origin.
-         ktu = max(mumin,nrdatu(1)+2-iopt(2))
-         if (ktu/=lastu0) then
-             l       = min(mr,mv*ktu)
-             rmin    = min(r0,minval(r(1:l)))
-             rmax    = max(r0,maxval(r(1:l)))
-             step(1) = rmax-rmin
-             lastu0  = ktu
-         endif
+         ! a least-squares fit does not set nrdatu: its range over all data comes from the caller.
+         if (iopt(1)>=0) then
+             ktu = max(mumin,nrdatu(1)+2-iopt(2))
+             if (ktu/=lastu0) then
+                 l       = min(mr,mv*ktu)
+                 rmin    = min(r0,minval(r(1:l)))
+                 rmax    = max(r0,maxval(r(1:l)))
+                 step(1) = rmax-rmin
+                 lastu0  = ktu
+             endif
 
-         ktu = max(mumin,nrdatu(nrintu)+2-iopt(3))
-         if (ktu/=lastu1) then
-            l    = min(mr,mv*ktu)
-            rmin = min(r1,minval(r(mr-l+1:mr)))
-            rmax = max(r1,maxval(r(mr-l+1:mr)))
-            step(2) = rmax-rmin
-            lastu1 = ktu
+             ktu = max(mumin,nrdatu(nrintu)+2-iopt(3))
+             if (ktu/=lastu1) then
+                 l       = min(mr,mv*ktu)
+                 rmin    = min(r1,minval(r(mr-l+1:mr)))
+                 rmax    = max(r1,maxval(r(mr-l+1:mr)))
+                 step(2) = rmax-rmin
+                 lastu1  = ktu
+             endif
          endif
 
          ! find the least-squares spline sinf(u,v).
@@ -15951,7 +15981,7 @@ module fitpack_core
       integer(FP_SIZE), intent(in)    :: ipar(2)
       integer(FP_SIZE), intent(inout) :: iwrk(kwrk)
       !  ..local scalars..
-      real(FP_REAL) :: ub,ue,vb,ve,peru,perv
+      real(FP_REAL) :: ub,ue,vb,ve
       integer(FP_SIZE) :: jwrk,kndu,kndv,knru,knrv,kwest,lfpu,lfpv,lwest,lww,nc,mf,mumin,mvmin
       
       !  we set up the parameters tol and maxit.
@@ -15980,6 +16010,7 @@ module fitpack_core
       if (iopt<0) then
 
           if (nu<8 .or. nu>nuest) return
+          if (nv<8 .or. nv>nvest) return
 
           ub = u(1)
           ue = u(mu)
@@ -15989,15 +16020,10 @@ module fitpack_core
               tu(nu-3:nu) = ue
               ier = fpchec(u,mu,tu,nu,DEGREE_3)
           else u_period
-              peru        = ue-ub
-              tu(1:4)     = [tu(nu-6:nu-4)-peru, ub]
-              tu(nu-3:nu) = [ue, tu(5:7)+peru]
+              call fp_periodic_end_knots(tu,nu,ub,ue)
               ier = fpchep(u,mu,tu,nu,DEGREE_3)
           endif u_period
           if (ier/=FITPACK_OK) return
-
-
-          if (nv<8 .or. nv>nvest) return
 
           vb = v(1)
           ve = v(mv)
@@ -16007,9 +16033,7 @@ module fitpack_core
               tv(nv-3:nv) = ve
               ier = fpchec(v,mv,tv,nv,DEGREE_3)
           else v_period
-              perv        = ve-vb
-              tv(1:4)     = [tv(nv-6:nv-4)-perv, vb]
-              tv(nv-3:nv) = [ve, tv(5:7)+perv]
+              call fp_periodic_end_knots(tv,nv,vb,ve)
               ier = fpchep(v,mv,tv,nv,DEGREE_3)
           endif v_period
           if (ier/=FITPACK_OK) return
@@ -16488,14 +16512,14 @@ module fitpack_core
       if (v(mv)>=v(1)+per)             return
       if (any(v(1:mv-1)>=v(2:mv)))     return
 
-      if (iopt(1)<=0) then
+      ! if not given, we compute an estimate for z0. A continued fit needs it too.
+      if (ider(1)<0) then
+         zb = sum(z(1:mv))/mv
+      else
+         zb = z0
+      end if
 
-         ! if not given, we compute an estimate for z0.
-         if (ider(1)<0) then
-            zb = sum(z(1:mv))/mv
-         else
-            zb = z0
-         end if
+      if (iopt(1)<=0) then
 
          !  we determine the range of z-values.
          zmin = min(zb,minval(z(:m)))
@@ -16536,8 +16560,7 @@ module fitpack_core
           muu = l-8
           ier = fpchec(wrk(9),muu,tu,nu,DEGREE_3); if(ier/=FITPACK_OK) return
 
-          tv(1:4)     = [tv(nv-6:nv-4)-per, v(1)]
-          tv(nv-3:nv) = [ve, tv(5:7)+per]
+          call fp_periodic_end_knots(tv,nv,v(1),ve)
 
           l = 9
           wrk(l:l+mv) = [v,ve]
@@ -17109,9 +17132,10 @@ module fitpack_core
 
       if (iopt<0) then
 
+          if (any(n<nmin .or. n>nest)) return
+
           !  least-squares spline on given knots: validate the knot set per axis.
           do d=1,dims
-             if (n(d)<nmin(d) .or. n(d)>nest(d)) return
              t(1:k1(d),d)        = lo(d)
              t(n(d)-k(d):n(d),d) = hi(d)
              ier = fpchec(xg(1:m(d),d),m(d),t(1:n(d),d),n(d),k(d))
@@ -17450,23 +17474,23 @@ module fitpack_core
       if (any(v(1:mv-1)>=v(2:mv)))     return
 
 
+      rn = one/mv
+
+      !  if not given, we compute an estimate for r0. A continued fit needs it too.
+      if (ider(1)>=0) then
+         rb = r0
+      else
+         rb = sum(r(1:mv))*rn
+      endif
+
+      !  if not given, we compute an estimate for r1.
+      if (ider(3)>=0) then
+         re = r1
+      else
+         re = sum(r(m-mv+1:m))*rn
+      endif
+
       if (iopt(1)<=0) then
-
-          rn = one/mv
-
-          !  if not given, we compute an estimate for r0.
-          if (ider(1)>=0) then
-             rb = r0
-          else
-             rb = sum(r(1:mv))*rn
-          endif
-
-          !  if not given, we compute an estimate for r1.
-          if (ider(3)>=0) then
-              re = r1
-          else
-              re = sum(r(m-mv+1:m))*rn
-          endif
 
           ! we determine the range of r-values.
           rmin = min(rb,minval(r(:m)))
@@ -17518,8 +17542,7 @@ module fitpack_core
           ier    = fpchec(wrk(13),muu,tu,nu,DEGREE_3); if (ier/=FITPACK_OK) return
 
           ! Init tv: use wrk(13:) as working space
-          tv(1:4)       = [tv(nv-6:nv-4)-per, v(1)]
-          tv(nv-3:nv)   = [ve, tv(5:7)+per]
+          call fp_periodic_end_knots(tv,nv,v(1),ve)
           wrk(13:13+mv) = [v, ve]
           mv1 = mv+1
           ier = fpchep(wrk(13),mv1,tv,nv,DEGREE_3); if (ier/=FITPACK_OK) return
@@ -18267,6 +18290,7 @@ module fitpack_core
       !  ..
       !  before starting computations a data check is made. if the input data
       !  are invalid, control is immediately repassed to the calling program.
+      m   = 0
       n4  = n-4
       if (n<8) then
          ier = FITPACK_INSUFFICIENT_KNOTS
@@ -18449,7 +18473,8 @@ module fitpack_core
           lwrk<4*muv    .or. &
           kwrk<muv      .or. &
           mu<1          .or. &
-          mv<1)         return
+          mv<1          .or. &
+          min(nu,nv)<8) return
 
       if (mu>1 .and. any(u(2:mu)<u(1:mu-1))) return
       if (mv>1 .and. any(v(2:mv)<v(1:mv-1))) return
