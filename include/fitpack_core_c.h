@@ -40,6 +40,11 @@ static const FP_FLAG OUTSIDE_ZERO        = 1; // spline evaluates to zero
 static const FP_FLAG OUTSIDE_NOT_ALLOWED = 2; // an error flag is returned
 static const FP_FLAG OUTSIDE_NEAREST_BND = 3; // evaluate to value of nearest boundary point
 
+//Condition at an end of an interpolating cubic spline
+static const FP_FLAG END_NOT_A_KNOT        = 0; // s''' is continuous at the point next to the end
+static const FP_FLAG END_FIRST_DERIVATIVE  = 1; // s'  is given
+static const FP_FLAG END_SECOND_DERIVATIVE = 2; // s'' is given (0 = natural spline)
+
 //IOPT defines a curve state
 static const FP_FLAG IOPT_NEW_LEASTSQUARES = -1; // Request a new lsq fit
 static const FP_FLAG IOPT_NEW_SMOOTHING    =  0; // Request a new smoothing fit

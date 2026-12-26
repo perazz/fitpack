@@ -11,7 +11,7 @@
 !> @brief C interface to module fitpack_curves
 !
 !   @author Federico Perini
-!   @date   2026-08-27
+!   @date   2026-12-26
 !
 !   References :
 !     - C. De Boor, "On calculating with b-splines", J Approx Theory 6 (1972) 50-62
@@ -49,6 +49,7 @@ module fitpack_curves_c
     public :: fitpack_curve_c_move_alloc
     public :: fitpack_curve_c_fit
     public :: fitpack_curve_c_interpolate
+    public :: fitpack_curve_c_interpolate_ends
     public :: fitpack_curve_c_least_squares
     public :: fitpack_curve_c_curve_eval_one
     public :: fitpack_curve_c_curve_eval_one_noerr
@@ -96,6 +97,7 @@ module fitpack_curves_c
     public :: fitpack_periodic_curve_c_move_alloc
     public :: fitpack_periodic_curve_c_fit
     public :: fitpack_periodic_curve_c_interpolate
+    public :: fitpack_periodic_curve_c_interpolate_ends
     public :: fitpack_periodic_curve_c_least_squares
     public :: fitpack_periodic_curve_c_curve_eval_one
     public :: fitpack_periodic_curve_c_curve_eval_one_noerr
@@ -318,6 +320,21 @@ contains
             fitpack_curve_c_interpolate = 0
         end if
     end function fitpack_curve_c_interpolate
+
+    integer(c_int32_t) function fitpack_curve_c_interpolate_ends(this, left, right, left_value, right_value) bind(C,  &
+        & name='fitpack_curve_c_interpolate_ends')
+        type(fitpack_curve_c), intent(in) :: this
+        integer(c_int32_t), intent(in), optional :: left, right
+        real(c_double), intent(in), optional :: left_value, right_value
+        type(fitpack_curve), pointer :: fthis
+
+        fthis => fitpack_curve_c_get_pointer(this)
+        if (associated(fthis)) then
+            fitpack_curve_c_interpolate_ends = fthis%interpolate_ends(left, right, left_value, right_value)
+        else
+            fitpack_curve_c_interpolate_ends = 0
+        end if
+    end function fitpack_curve_c_interpolate_ends
 
     integer(c_int32_t) function fitpack_curve_c_least_squares(this, smoothing, reset_knots) bind(C,  &
         & name='fitpack_curve_c_least_squares')
@@ -1095,6 +1112,21 @@ contains
             fitpack_periodic_curve_c_interpolate = 0
         end if
     end function fitpack_periodic_curve_c_interpolate
+
+    integer(c_int32_t) function fitpack_periodic_curve_c_interpolate_ends(this, left, right, left_value, right_value) bind(C,  &
+        & name='fitpack_periodic_curve_c_interpolate_ends')
+        type(fitpack_periodic_curve_c), intent(in) :: this
+        integer(c_int32_t), intent(in), optional :: left, right
+        real(c_double), intent(in), optional :: left_value, right_value
+        type(fitpack_periodic_curve), pointer :: fthis
+
+        fthis => fitpack_periodic_curve_c_get_pointer(this)
+        if (associated(fthis)) then
+            fitpack_periodic_curve_c_interpolate_ends = fthis%interpolate_ends(left, right, left_value, right_value)
+        else
+            fitpack_periodic_curve_c_interpolate_ends = 0
+        end if
+    end function fitpack_periodic_curve_c_interpolate_ends
 
     integer(c_int32_t) function fitpack_periodic_curve_c_least_squares(this, smoothing, reset_knots) bind(C,  &
         & name='fitpack_periodic_curve_c_least_squares')

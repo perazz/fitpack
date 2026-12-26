@@ -11,7 +11,7 @@
 !> @brief Standalone C interface to fitpack_periodic_curve (no fortran-arrays dependency)
 !
 !   @author Federico Perini
-!   @date   2026-08-27
+!   @date   2026-12-26
 !
 !   References :
 !     - C. De Boor, "On calculating with b-splines", J Approx Theory 6 (1972) 50-62
@@ -131,6 +131,16 @@ FITPACK_CAPI_EXPORT int32_t fitpack_periodic_curve_c_fit(fitpack_periodic_curve_
  * @return Result value
  */
 FITPACK_CAPI_EXPORT int32_t fitpack_periodic_curve_c_interpolate(fitpack_periodic_curve_c* self, int32_t* order, bool* reset_knots);
+
+/**
+ * @brief interpolate_ends
+ * @param left 
+ * @param right 
+ * @param left_value 
+ * @param right_value 
+ * @return Result value
+ */
+FITPACK_CAPI_EXPORT int32_t fitpack_periodic_curve_c_interpolate_ends(fitpack_periodic_curve_c* self, int32_t* left, int32_t* right, double* left_value, double* right_value);
 
 /**
  * @brief least_squares

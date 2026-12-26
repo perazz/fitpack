@@ -190,6 +190,35 @@ smoothness and fidelity, or use cross-validation techniques.
 
 @see Dierckx, Ch. 5, &sect;5.2.4 (pp. 78&ndash;84)
 
+## End Conditions of an Interpolating Cubic
+
+A cubic spline with a knot at every interior data point has \f$ m + 2 \f$
+coefficients, two more than data. One condition at each end determines it. The
+routine `cubspl` offers the conditions of the routine of the same name in de
+Boor's PPPACK, in any combination:
+
+- **Not-a-knot**: \f$ s''' \f$ is continuous at the data point next to the end,
+  so that this point is no knot. `curfit` with \f$ S = 0 \f$ does this at both
+  ends.
+- **First derivative**: \f$ s'(x_1) \f$ or \f$ s'(x_m) \f$ is given.
+- **Second derivative**: \f$ s''(x_1) \f$ or \f$ s''(x_m) \f$ is given. The value
+  zero at both ends gives the natural spline.
+
+The first three B-splines are the only ones with a nonzero value, slope or
+curvature at \f$ x_1 \f$. With \f$ h_1 = t_5 - t_4 \f$ and
+\f$ h_2 = t_6 - t_4 \f$, the derivatives there are
+
+\f[
+    s'(x_1) = \frac{3}{h_1} (c_2 - c_1), \qquad
+    s''(x_1) = \frac{6}{h_1} \left( \frac{c_3 - c_2}{h_2} - \frac{c_2 - c_1}{h_1} \right)
+\f]
+
+and similar at \f$ x_m \f$. Each given derivative adds such a row to the
+interpolation equations \f$ s(x_i) = y_i \f$, and the matrix keeps its
+bandwidth of four. The Givens rotations of the least-squares fit solve it.
+
+@see de Boor, A Practical Guide to Splines, Ch. IV
+
 ## Periodic Splines
 
 When the data represent a function that is periodic on \f$ [x_1, x_m] \f$ (for
@@ -338,6 +367,7 @@ Two routines are provided:
 |-------------|---------|------|---------------|
 | Automatic smoothing | `curfit` | `fitpack_curve` | Smoothing factor \f$ S \f$ |
 | Interpolation | `curfit` | `fitpack_curve` | \f$ S = 0 \f$ |
+| Interpolation with end conditions | `cubspl` | `fitpack_curve` | Condition at each end |
 | Fixed-knot least-squares | `curfit` | `fitpack_curve` | User knot vector |
 | Periodic smoothing | `percur` | `fitpack_periodic_curve` | Smoothing factor \f$ S \f$ |
 | Open parametric | `parcur` | `fitpack_parametric_curve` | Smoothing factor \f$ S \f$ |

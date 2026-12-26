@@ -91,6 +91,7 @@ module fitpack_curves
            !> Generate/update fitting curve, with optional smoothing
            procedure :: fit           => curve_fit_automatic_knots
            procedure :: interpolate   => interpolating_curve
+           procedure :: interpolate_ends
            procedure :: least_squares => curve_fit_least_squares
 
            !> Evaluate curve at given coordinates
@@ -415,6 +416,59 @@ module fitpack_curves
         ierr = curve_fit_automatic_knots(this,smoothing=zero,order=order,keep_knots=.not.do_reset)
 
     end function interpolating_curve
+
+    !> @brief Interpolate the data points with a cubic spline that satisfies a condition at each end.
+    !!
+    !! Each end is not-a-knot (`END_NOT_A_KNOT`, as in `interpolate`), or it has a given first
+    !! (`END_FIRST_DERIVATIVE`) or second (`END_SECOND_DERIVATIVE`) derivative. The weights are not used.
+    !! After an error, the curve has no spline.
+    !!
+    !! @param[in,out] this         The curve; its data points come from `new_points`.
+    !! @param[in]     left         Condition at the first point. Default: `END_NOT_A_KNOT`.
+    !! @param[in]     right        Condition at the last point. Default: `END_NOT_A_KNOT`.
+    !! @param[in]     left_value   Derivative at the first point. Default: 0.
+    !! @param[in]     right_value  Derivative at the last point. Default: 0.
+    !! @return Error flag: `FITPACK_INTERPOLATING_OK`, or `FITPACK_INPUT_ERROR` for fewer than 2 points,
+    !!         repeated abscissae, or an unknown condition. Also for a periodic curve, which has no ends,
+    !!         and for a convex curve, whose constraints this spline does not satisfy.
+    !!
+    !! @see cubspl
+    integer(FP_FLAG) function interpolate_ends(this,left,right,left_value,right_value) result(ierr)
+        class(fitpack_curve), intent(inout) :: this
+        integer(FP_FLAG), optional, intent(in) :: left,right
+        real(FP_REAL), optional, intent(in) :: left_value,right_value
+
+        integer(FP_FLAG) :: ends(2)
+        real(FP_REAL)    :: derivative(2)
+
+        ends = END_NOT_A_KNOT
+        if (present(left))  ends(1) = left
+        if (present(right)) ends(2) = right
+
+        derivative = zero
+        if (present(left_value))  derivative(1) = left_value
+        if (present(right_value)) derivative(2) = right_value
+
+        ierr       = FITPACK_INPUT_ERROR
+        this%knots = 0
+
+        select type (curve => this)
+
+           type is (fitpack_curve)
+
+              ! The next fit starts with new knots
+              curve%order     = DEGREE_3
+              curve%smoothing = zero
+              curve%fp        = zero
+              curve%iopt      = IOPT_NEW_SMOOTHING
+
+              if (curve%m>0) &
+              call cubspl(curve%m,curve%x,curve%y,ends(1),ends(2),derivative(1),derivative(2), &
+                          curve%nest,curve%knots,curve%t,curve%c,curve%wrk,ierr)
+
+        end select
+
+    end function interpolate_ends
 
     !> @brief Fit a least-squares spline with fixed knots.
     integer(FP_FLAG) function curve_fit_least_squares(this,smoothing,reset_knots) result(ierr)
