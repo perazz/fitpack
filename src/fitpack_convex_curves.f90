@@ -184,7 +184,7 @@ module fitpack_convex_curves
         ! Estimated knots: m+4 is always sufficient for concon
         nest = max(8, m + 4)
         this%liwrk = maxtr*4 + 2*(maxbin+1)
-        allocate(this%iwrk(this%liwrk),source=0)
+        allocate(this%iwrk(this%liwrk),source=0_FP_SIZE)
         allocate(this%t(nest),this%c(nest),source=zero)
 
         ! concon workspace: m*4 + nest*8 + maxbin*(maxbin+nest+1)

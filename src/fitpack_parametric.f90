@@ -356,7 +356,7 @@ module fitpack_parametric_curves
 
         ! Setup working space.
         this%liwrk = nest
-        allocate(this%iwrk(nest),source=0)
+        allocate(this%iwrk(nest),source=0_FP_SIZE)
         allocate(this%t(nest),this%c(nest*idim),source=zero)
         allocate(this%wrk(lwrk),source=zero)
 
