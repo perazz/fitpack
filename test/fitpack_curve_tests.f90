@@ -22,7 +22,9 @@ module fitpack_curve_tests
     use fitpack_core
     use fitpack_test_data, only: dapola,dasphe,daregr_x,daregr_y,daregr_z,dapogr, &
                                  daspgr_r,daspgr_u,daspgr_v,dapasu
-    use iso_c_binding, only: c_int8_t
+    use fitpack_core_c, only: splint_c,fourco_c,sproot_c,surfit_c,regrid_c,polar_c,pogrid_c, &
+                              sphere_c,spgrid_c,parsur_c,bispeu_c,bispev_c,parder_c
+    use iso_c_binding, only: c_int8_t,c_funloc,c_associated
     use iso_fortran_env, only: output_unit
 
 
@@ -48,6 +50,7 @@ module fitpack_curve_tests
     public :: test_comm_roundtrips
     public :: test_comm_packed_arrays
     public :: test_comm_repeatable
+    public :: test_core_c_names
     public :: test_umbrella_api
     public :: test_convex_fit
     public :: test_convex_least_squares
@@ -1948,6 +1951,22 @@ module fitpack_curve_tests
           end function same
 
     end function test_comm_repeatable
+
+    ! Every C entry of the core routines is a public name of its module
+    logical function test_core_c_names() result(success)
+
+       success = all([c_associated(c_funloc(splint_c)),c_associated(c_funloc(fourco_c)), &
+                      c_associated(c_funloc(sproot_c)),c_associated(c_funloc(surfit_c)), &
+                      c_associated(c_funloc(regrid_c)),c_associated(c_funloc(polar_c)), &
+                      c_associated(c_funloc(pogrid_c)),c_associated(c_funloc(sphere_c)), &
+                      c_associated(c_funloc(spgrid_c)),c_associated(c_funloc(parsur_c)), &
+                      c_associated(c_funloc(bispeu_c)),c_associated(c_funloc(bispev_c)), &
+                      c_associated(c_funloc(parder_c))])
+
+       if (.not.success) print *, '[test_core_c_names] a C entry has no address'
+
+    end function test_core_c_names
+
 
 
 
