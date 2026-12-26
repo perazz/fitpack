@@ -1,5 +1,8 @@
 var NAVTREEINDEX8 =
 {
+"namespacefitpack__gridded__surfaces.html#a385bac10c12cad35888cea6ab13d7eab":[14,0,22,20],
+"namespacefitpack__gridded__surfaces.html#a3d51ee07d2b34354c07ac4e25f766774":[14,0,22,15],
+"namespacefitpack__gridded__surfaces.html#a4610ab416c403997749fbea808dda04e":[14,0,22,4],
 "namespacefitpack__gridded__surfaces.html#a4c3791ec63a70fd9f9a43a15b574be1e":[14,0,22,7],
 "namespacefitpack__gridded__surfaces.html#a6274e7209e369b17f2afad6f71e04af1":[14,0,22,18],
 "namespacefitpack__gridded__surfaces.html#a670113381515013dc2e7305364d5b673":[14,0,22,14],
@@ -246,8 +249,5 @@ var NAVTREEINDEX8 =
 "namespacefitpack__parametric__surfaces__c.html#afc6b3acce905297d459e2c75200e2293":[14,0,29,5],
 "namespacefitpack__parametric__surfaces__c__types.html":[14,0,30],
 "namespacefitpack__parametric__surfaces__c__types.html#a7f2cb93872f81900b050a3374b5147b6":[14,0,30,3],
-"namespacefitpack__parametric__surfaces__c__types.html#aca10f36771dae0f0d0e37823c9238791":[14,0,30,4],
-"namespacefitpack__parametric__surfaces__c__types.html#ad89c5aba0c8d030f3dece0427882d788":[14,0,30,5],
-"namespacefitpack__parametric__surfaces__c__types.html#adc9ba41518f44518e55521c81d2c5361":[14,0,30,2],
-"namespacefitpack__polar__domains.html":[14,0,31]
+"namespacefitpack__parametric__surfaces__c__types.html#aca10f36771dae0f0d0e37823c9238791":[14,0,30,4]
 };

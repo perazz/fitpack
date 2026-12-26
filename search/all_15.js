@@ -7,7 +7,7 @@ var searchData=
   ['rank_20deficiency_4',['Rank deficiency',['../namespacefitpack__core.html#autotoc_md1',1,'Rank deficiency'],['../namespacefitpack__core.html#autotoc_md2',1,'Rank deficiency']]],
   ['ranked_5fsizes_5',['ranked_sizes',['../namespacefitpack__gridded__splines.html#ad68972f8286c8bef9ad943142a88b1da',1,'fitpack_gridded_splines']]],
   ['reading_6',['Further Reading',['../theory_bsplines.html#autotoc_md32',1,'']]],
-  ['recurrence_20for_20degree_20_5fform_20596_7',['Recurrence for degree  \_form#596',['../theory_bsplines.html#autotoc_md24',1,'']]],
+  ['recurrence_20for_20degree_20_5fform_20603_7',['Recurrence for degree  \_form#603',['../theory_bsplines.html#autotoc_md24',1,'']]],
   ['reference_8',['Reference',['../index.html#autotoc_md14',1,'']]],
   ['reference_20index_9',['Book Reference Index',['../book_reference.html',1,'']]],
   ['regrid_10',['regrid',['../theory_surface_fitting.html#autotoc_md60',1,'Gridded Data Fitting (regrid)'],['../namespacefitpack__core.html#a4ac6b786aee72e47125d7e5c3e6ced0d',1,'fitpack_core::regrid()']]],

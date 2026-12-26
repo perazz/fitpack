@@ -1,53 +1,56 @@
 <map id="fitpack_core_c::regrid_c" name="fitpack_core_c::regrid_c">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,168,180,195"/>
-<area shape="rect" id="Node000002" href="$namespacefitpack__core.html#a4ac6b786aee72e47125d7e5c3e6ced0d" title="Tensor&#45;product gridded smoothing&#45;spline fit driver for any domain dimension dims." alt="" coords="228,168,374,195"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="179,179,215,180,210,183,181,184"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,188,180,215"/>
+<area shape="rect" id="Node000002" href="$namespacefitpack__core.html#a4ac6b786aee72e47125d7e5c3e6ced0d" title="Tensor&#45;product gridded smoothing&#45;spline fit driver for any domain dimension dims." alt="" coords="228,188,374,215"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="179,199,215,200,210,203,181,204"/>
 <area shape="rect" id="Node000003" href="$namespacefitpack__core.html#a44e0185b61cf87f55a1a6ffb9f10fb98" title="Test whether two reals are equal within machine precision." alt="" coords="1276,224,1421,251"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="318,165,379,122,472,68,526,43,584,22,645,8,706,3,926,3,1016,6,1086,20,1152,48,1230,95,1262,121,1291,151,1334,211,1328,209,1287,155,1259,125,1227,100,1150,53,1085,25,1015,12,926,8,706,8,645,13,586,27,528,48,474,73,382,126,322,169"/>
-<area shape="rect" id="Node000004" href="$namespacefitpack__core.html#a3e1011bf7749aa62d3c05bd1a20e36d1" title="Verify knot positions against data points (Schoenberg&#45;Whitney check)." alt="" coords="422,220,573,247"/>
-<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="356,193,430,214,425,216,357,198"/>
-<area shape="rect" id="Node000005" href="$namespacefitpack__core.html#a5abb595eb30e84354188a06953408ab1" title="Knot determination + p&#45;iteration for dims&#45;dimensional gridded fits." alt="" coords="424,168,571,195"/>
-<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="374,179,411,180,407,182,375,184"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="316,185,376,137,468,77,522,48,581,25,643,9,706,3,926,3,1016,6,1086,20,1152,48,1230,95,1262,121,1291,151,1334,211,1328,209,1287,155,1259,125,1227,100,1150,53,1085,25,1015,12,926,8,706,8,644,14,583,30,525,53,470,81,379,142,320,189"/>
+<area shape="rect" id="Node000004" href="$namespacefitpack__core.html#a3e1011bf7749aa62d3c05bd1a20e36d1" title="Verify knot positions against data points (Schoenberg&#45;Whitney check)." alt="" coords="422,240,573,267"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="356,213,430,234,425,236,357,218"/>
+<area shape="rect" id="Node000005" href="$namespacefitpack__core.html#a5abb595eb30e84354188a06953408ab1" title="Knot determination + p&#45;iteration for dims&#45;dimensional gridded fits." alt="" coords="424,188,571,215"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="374,199,411,200,407,202,375,204"/>
 <area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="1313,222,1307,215,1312,205,1326,199,1349,197,1373,199,1387,208,1382,208,1371,204,1348,202,1327,204,1315,209,1313,214,1318,224"/>
-<area shape="rect" id="Node000006" href="$namespacefitpack__core.html#aebaae2cdfea577725097d51f3aebb2b9" title="Estimated number of knots to add next, clamped to the integer range." alt="" coords="625,330,789,374"/>
-<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="555,193,575,206,587,220,594,234,600,262,606,289,612,302,623,316,627,321,622,320,619,319,608,305,601,291,595,263,589,236,583,223,572,210,555,198"/>
-<area shape="rect" id="Node000007" href="$namespacefitpack__core.html#a36f28f1a597a08d600dc07c6c5d14730" title="Tensor&#45;product least&#45;squares gridded solver for dims dimensions." alt="" coords="633,278,781,306"/>
-<area shape="poly" id="edge7_Node000005_Node000007" title=" " alt="" coords="548,193,575,206,599,227,623,249,660,271,654,271,620,253,596,231,572,210,548,198"/>
-<area shape="rect" id="Node000019" href="$namespacefitpack__core.html#a8357b7623d6629bc3663f8023fcd6666" title="Select and insert a new knot at the location of maximum residual." alt="" coords="632,73,782,100"/>
-<area shape="poly" id="edge26_Node000005_Node000019" title=" " alt="" coords="519,165,565,137,620,110,639,105,635,107,622,114,567,142,522,169"/>
-<area shape="rect" id="Node000020" href="$namespacefitpack__core.html#a3ddc4d4038819476842b36e1b4db07dc" title="Choose which axis gets the next knots (N&#45;D form of new_knot_dimension)." alt="" coords="621,194,793,238"/>
-<area shape="poly" id="edge27_Node000005_Node000020" title=" " alt="" coords="571,191,608,199,603,200,572,196"/>
-<area shape="rect" id="Node000021" href="$namespacefitpack__core.html#afd90889b0d56592815337f99a849bc7a" title="Update the smoothing parameter &#160;during iterative knot selection." alt="" coords="640,124,774,169"/>
-<area shape="poly" id="edge28_Node000005_Node000021" title=" " alt="" coords="571,167,627,159,622,161,573,172"/>
+<area shape="rect" id="Node000006" href="$namespacefitpack__core.html#aebaae2cdfea577725097d51f3aebb2b9" title="Estimated number of knots to add next, clamped to the integer range." alt="" coords="625,336,789,381"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="555,213,575,226,593,251,600,275,607,299,623,322,628,328,622,327,619,326,602,301,595,276,589,253,572,230,554,218"/>
+<area shape="rect" id="Node000007" href="$namespacefitpack__core.html#a36f28f1a597a08d600dc07c6c5d14730" title="Tensor&#45;product least&#45;squares gridded solver for dims dimensions." alt="" coords="633,285,781,312"/>
+<area shape="poly" id="edge7_Node000005_Node000007" title=" " alt="" coords="546,213,575,226,599,244,623,263,652,279,646,279,620,268,596,249,572,230,546,218"/>
+<area shape="rect" id="Node000020" href="$namespacefitpack__core.html#a8357b7623d6629bc3663f8023fcd6666" title="Select and insert a new knot at the location of maximum residual." alt="" coords="632,157,782,184"/>
+<area shape="poly" id="edge28_Node000005_Node000020" title=" " alt="" coords="571,188,619,183,614,185,573,193"/>
+<area shape="rect" id="Node000021" href="$namespacefitpack__core.html#a3ddc4d4038819476842b36e1b4db07dc" title="Choose which axis gets the next knots (N&#45;D form of new_knot_dimension)." alt="" coords="621,208,793,253"/>
+<area shape="poly" id="edge29_Node000005_Node000021" title=" " alt="" coords="571,209,608,216,603,217,572,214"/>
+<area shape="rect" id="Node000022" href="$namespacefitpack__core.html#afd90889b0d56592815337f99a849bc7a" title="Update the smoothing parameter &#160;during iterative knot selection." alt="" coords="640,58,774,102"/>
+<area shape="poly" id="edge30_Node000005_Node000022" title=" " alt="" coords="522,185,656,109,652,112,525,189"/>
 <area shape="rect" id="Node000008" href="$namespacefitpack__core.html#a654429d58a12e13f845e27dc8d4396ab" title="Flat 0&#45;based offset of a multi&#45;index into a row&#45;major tensor." alt="" coords="848,146,1001,190"/>
-<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="743,275,791,249,815,225,824,213,839,201,846,199,850,197,842,205,828,217,818,228,794,253,745,280"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="757,282,791,263,806,248,814,233,823,217,839,201,844,200,848,197,842,205,828,220,819,235,810,251,794,267,759,287"/>
 <area shape="rect" id="Node000009" href="$namespacefitpack__core.html#afd6db1accafe304359cbc35ca52cf072" title="Row&#45;major strides for a flat tensor of the given per&#45;axis sizes." alt="" coords="848,284,1001,329"/>
-<area shape="poly" id="edge9_Node000007_Node000009" title=" " alt="" coords="781,294,835,300,830,301,781,300"/>
+<area shape="poly" id="edge9_Node000007_Node000009" title=" " alt="" coords="781,299,835,303,830,304,781,304"/>
 <area shape="rect" id="Node000010" href="$namespacefitpack__core.html#a8af7cfd01147538b7aabf5ad9cf5dcbf" title="Multi&#45;index of a flat 0&#45;based offset into a row&#45;major tensor (inverse of fp_grid_index)." alt="" coords="848,354,1001,398"/>
-<area shape="poly" id="edge10_Node000007_Node000010" title=" " alt="" coords="762,304,794,315,842,339,856,347,851,347,840,344,792,320,761,309"/>
-<area shape="rect" id="Node000011" href="$namespacefitpack__core.html#aed0bf32d459d0a6b5f61a5f43b4a038d" title="Rotate a row into a band matrix with contiguous&#45;block RHS." alt="" coords="841,215,1008,260"/>
-<area shape="poly" id="edge11_Node000007_Node000011" title=" " alt="" coords="764,275,828,261,823,263,766,280"/>
-<area shape="rect" id="Node000014" href="$namespacefitpack__core.html#aa701068a010acc01614dbdb3d2d0af77" title="Rotate a row into a band matrix with stride (row&#45;access) RHS." alt="" coords="841,474,1008,518"/>
-<area shape="poly" id="edge15_Node000007_Node000014" title=" " alt="" coords="778,304,795,315,809,334,817,352,820,388,823,424,830,442,843,460,846,465,841,463,839,463,825,444,818,425,815,389,812,353,804,336,791,319,777,309"/>
-<area shape="rect" id="Node000015" href="$namespacefitpack__core.html#ae590b9ba81851ee9d9c76e1fe127c0d1" title="Solve an upper triangular banded system by back&#45;substitution." alt="" coords="1066,534,1218,562"/>
-<area shape="poly" id="edge19_Node000007_Node000015" title=" " alt="" coords="779,304,795,316,813,343,820,372,820,400,816,427,813,454,814,480,822,505,842,529,867,546,895,558,925,566,955,570,1016,570,1070,566,1075,565,1017,576,955,576,924,571,893,563,865,550,839,533,818,508,809,481,808,454,811,427,815,399,815,372,808,345,791,319,778,309"/>
-<area shape="rect" id="Node000016" href="$namespacefitpack__core.html#ac5fb8acceffae7a31a838c1d7ff97d31" title="Evaluate the non&#45;zero B&#45;splines at a given point." alt="" coords="850,94,998,122"/>
-<area shape="poly" id="edge21_Node000007_Node000016" title=" " alt="" coords="751,275,772,264,791,249,802,234,808,220,813,190,819,161,826,146,839,131,842,132,846,129,843,135,830,149,824,163,818,191,813,221,806,237,795,253,775,268,754,280"/>
-<area shape="rect" id="Node000018" href="$namespacefitpack__core.html#a57fba861443159865065312aa46b6627" title="Compute the discontinuity jumps of the B&#45;spline derivatives." alt="" coords="851,422,998,450"/>
-<area shape="poly" id="edge25_Node000007_Node000018" title=" " alt="" coords="776,304,794,315,813,339,819,363,826,386,843,409,848,415,843,414,839,413,821,389,814,365,808,341,791,319,775,309"/>
-<area shape="poly" id="edge12_Node000011_Node000003" title=" " alt="" coords="1008,235,1263,237,1258,238,1009,240"/>
-<area shape="rect" id="Node000012" href="$namespacefitpack__core.html#aee86d7e7c8bbb38a98dd2dff92861293" title="Compute parameters of a Givens plane rotation." alt="" coords="1068,281,1216,308"/>
-<area shape="poly" id="edge13_Node000011_Node000012" title=" " alt="" coords="1008,257,1075,276,1070,277,1008,262"/>
-<area shape="rect" id="Node000013" href="$namespacefitpack__core.html#a3804afa034c5c78f99a71f867d53de7c" title="Apply a Givens plane rotation to two scalars." alt="" coords="1068,348,1216,375"/>
-<area shape="poly" id="edge14_Node000011_Node000013" title=" " alt="" coords="988,257,1010,270,1024,282,1034,294,1058,318,1094,341,1088,340,1054,322,1030,298,1021,286,1006,274,987,263"/>
-<area shape="poly" id="edge16_Node000014_Node000003" title=" " alt="" coords="1008,477,1060,462,1117,442,1174,417,1227,385,1259,356,1288,324,1330,266,1334,263,1292,327,1263,360,1230,389,1176,421,1119,447,1062,467,1009,482"/>
-<area shape="poly" id="edge17_Node000014_Node000012" title=" " alt="" coords="992,471,1006,459,1018,444,1025,429,1030,399,1035,367,1042,351,1054,334,1080,317,1085,315,1058,338,1046,354,1040,369,1035,400,1030,431,1023,447,1010,463,994,476"/>
-<area shape="poly" id="edge18_Node000014_Node000013" title=" " alt="" coords="985,470,1007,459,1031,440,1054,419,1105,385,1110,383,1058,423,1034,444,1009,464,987,476"/>
-<area shape="poly" id="edge20_Node000015_Node000003" title=" " alt="" coords="1158,531,1191,499,1226,457,1260,406,1290,353,1333,267,1337,264,1294,355,1264,409,1230,460,1195,503,1160,536"/>
-<area shape="rect" id="Node000017" href="$namespacefitpack__core.html#a2509dd629f972935555488cd2db1bff2" title="Test whether two reals differ beyond machine precision." alt="" coords="1056,133,1228,160"/>
-<area shape="poly" id="edge22_Node000016_Node000017" title=" " alt="" coords="999,119,1048,129,1043,130,999,124"/>
-<area shape="poly" id="edge23_Node000017_Node000003" title=" " alt="" coords="1176,158,1304,217,1298,217,1175,164"/>
-<area shape="poly" id="edge24_Node000017_Node000017" title=" " alt="" coords="1106,132,1101,124,1105,114,1119,108,1142,106,1167,109,1181,118,1176,117,1165,114,1142,111,1121,113,1109,118,1106,124,1111,133"/>
-<area shape="rect" id="Node000022" href="$namespacefitpack__core.html#aefb269f6c2a494ba69c10e93334def66" title="Rational interpolation for the smoothing parameter search." alt="" coords="853,42,996,70"/>
-<area shape="poly" id="edge29_Node000021_Node000022" title=" " alt="" coords="766,121,791,110,815,95,839,80,861,74,856,77,842,85,818,99,794,114,769,126"/>
+<area shape="poly" id="edge10_Node000007_Node000010" title=" " alt="" coords="759,310,794,321,857,347,852,347,792,327,759,316"/>
+<area shape="rect" id="Node000011" href="$namespacefitpack__core.html#aed0bf32d459d0a6b5f61a5f43b4a038d" title="Rotate a row into a band matrix with contiguous&#45;block RHS." alt="" coords="841,474,1008,518"/>
+<area shape="poly" id="edge11_Node000007_Node000011" title=" " alt="" coords="778,310,794,322,809,339,816,357,820,391,824,426,830,442,843,460,846,465,841,463,839,463,825,445,818,427,815,392,811,358,804,342,791,326,777,316"/>
+<area shape="rect" id="Node000015" href="$namespacefitpack__core.html#aa701068a010acc01614dbdb3d2d0af77" title="Rotate a row into a band matrix with stride (row&#45;access) RHS." alt="" coords="841,215,1008,260"/>
+<area shape="poly" id="edge16_Node000007_Node000015" title=" " alt="" coords="758,282,831,264,825,265,759,287"/>
+<area shape="rect" id="Node000016" href="$namespacefitpack__core.html#ae590b9ba81851ee9d9c76e1fe127c0d1" title="Solve an upper triangular banded system by back&#45;substitution." alt="" coords="1066,506,1218,534"/>
+<area shape="poly" id="edge20_Node000007_Node000016" title=" " alt="" coords="779,310,795,322,813,349,820,377,819,404,816,431,813,458,814,483,822,506,842,529,870,546,902,557,935,562,968,562,1034,553,1089,540,1094,539,1036,558,969,567,934,567,900,562,868,551,839,533,818,509,808,484,807,458,811,431,814,404,814,377,808,351,791,326,778,316"/>
+<area shape="rect" id="Node000017" href="$namespacefitpack__core.html#ac5fb8acceffae7a31a838c1d7ff97d31" title="Evaluate the non&#45;zero B&#45;splines at a given point." alt="" coords="850,94,998,122"/>
+<area shape="poly" id="edge23_Node000007_Node000017" title=" " alt="" coords="763,282,791,263,803,247,810,231,813,198,818,165,825,148,839,131,842,132,846,129,843,135,830,151,823,167,819,199,815,233,808,250,794,267,765,287"/>
+<area shape="rect" id="Node000019" href="$namespacefitpack__core.html#a57fba861443159865065312aa46b6627" title="Compute the discontinuity jumps of the B&#45;spline derivatives." alt="" coords="851,422,998,450"/>
+<area shape="poly" id="edge27_Node000007_Node000019" title=" " alt="" coords="775,310,794,322,812,344,819,366,826,388,843,409,848,415,843,414,839,413,821,391,814,368,807,347,791,326,774,316"/>
+<area shape="poly" id="edge12_Node000011_Node000003" title=" " alt="" coords="1008,487,1134,471,1189,458,1227,442,1249,424,1268,402,1300,354,1322,306,1337,268,1341,264,1327,308,1304,357,1272,406,1252,428,1230,446,1191,463,1135,476,1009,492"/>
+<area shape="rect" id="Node000012" href="$namespacefitpack__core.html#aee86d7e7c8bbb38a98dd2dff92861293" title="Compute parameters of a Givens plane rotation." alt="" coords="1068,405,1216,432"/>
+<area shape="poly" id="edge13_Node000011_Node000012" title=" " alt="" coords="989,470,1084,439,1089,438,990,476"/>
+<area shape="rect" id="Node000014" href="$namespacefitpack__core.html#a3804afa034c5c78f99a71f867d53de7c" title="Apply a Givens plane rotation to two scalars." alt="" coords="1068,301,1216,328"/>
+<area shape="poly" id="edge15_Node000011_Node000014" title=" " alt="" coords="989,471,1006,459,1022,443,1031,428,1040,411,1054,392,1110,340,1114,338,1058,395,1045,414,1036,430,1026,446,1010,463,991,476"/>
+<area shape="rect" id="Node000013" href="$fitpack__core_8_f90.html#a80bcabaddee8300d46ba2bd904c93056" title=" " alt="" coords="1321,456,1376,483"/>
+<area shape="poly" id="edge14_Node000012_Node000013" title=" " alt="" coords="1202,430,1309,459,1303,459,1201,436"/>
+<area shape="poly" id="edge17_Node000015_Node000003" title=" " alt="" coords="1008,235,1263,237,1258,238,1009,240"/>
+<area shape="poly" id="edge18_Node000015_Node000012" title=" " alt="" coords="991,258,1010,270,1026,287,1036,303,1045,319,1058,338,1115,395,1109,394,1054,342,1040,322,1031,306,1022,290,1006,274,990,263"/>
+<area shape="poly" id="edge19_Node000015_Node000014" title=" " alt="" coords="990,258,1090,295,1084,295,989,263"/>
+<area shape="poly" id="edge21_Node000016_Node000003" title=" " alt="" coords="1200,503,1227,486,1250,461,1270,433,1303,372,1325,313,1339,268,1343,265,1330,315,1308,374,1275,436,1254,464,1230,490,1201,508"/>
+<area shape="poly" id="edge22_Node000016_Node000013" title=" " alt="" coords="1201,503,1304,480,1309,479,1202,508"/>
+<area shape="rect" id="Node000018" href="$namespacefitpack__core.html#a2509dd629f972935555488cd2db1bff2" title="Test whether two reals differ beyond machine precision." alt="" coords="1056,133,1228,160"/>
+<area shape="poly" id="edge24_Node000017_Node000018" title=" " alt="" coords="999,119,1048,129,1043,130,999,124"/>
+<area shape="poly" id="edge25_Node000018_Node000003" title=" " alt="" coords="1176,158,1304,217,1298,217,1175,164"/>
+<area shape="poly" id="edge26_Node000018_Node000018" title=" " alt="" coords="1106,131,1101,124,1105,114,1119,108,1142,106,1167,109,1181,118,1176,117,1165,114,1142,111,1121,113,1109,118,1106,124,1111,133"/>
+<area shape="rect" id="Node000023" href="$namespacefitpack__core.html#aefb269f6c2a494ba69c10e93334def66" title="Rational interpolation for the smoothing parameter search." alt="" coords="853,42,996,70"/>
+<area shape="poly" id="edge31_Node000022_Node000023" title=" " alt="" coords="774,70,840,65,835,67,775,75"/>
 </map>

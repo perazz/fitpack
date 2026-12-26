@@ -1,21 +1,23 @@
 <map id="fitpack_core::fptrpe" name="fitpack_core::fptrpe">
-<area shape="rect" id="Node000001" title="Triangularize the tensor&#45;product system for periodic grids." alt="" coords="5,73,153,101"/>
-<area shape="rect" id="Node000002" href="$namespacefitpack__core.html#abba3243913c5e568249cd4d789a2b1d2" title="Rotate a split row into the block&#45;triangular periodic system with stride RHS." alt="" coords="201,99,368,144"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="153,97,188,104,183,106,153,102"/>
-<area shape="rect" id="Node000007" href="$namespacefitpack__core.html#aa701068a010acc01614dbdb3d2d0af77" title="Rotate a row into a band matrix with stride (row&#45;access) RHS." alt="" coords="201,30,368,75"/>
-<area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="152,72,188,68,183,70,154,77"/>
-<area shape="rect" id="Node000003" href="$namespacefitpack__core.html#a44e0185b61cf87f55a1a6ffb9f10fb98" title="Test whether two reals are equal within machine precision." alt="" coords="636,167,781,194"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="312,142,359,176,387,192,417,203,476,214,537,214,595,207,643,199,648,198,596,212,537,219,476,219,415,208,385,196,356,181,310,147"/>
-<area shape="rect" id="Node000004" href="$namespacefitpack__core.html#aee86d7e7c8bbb38a98dd2dff92861293" title="Compute parameters of a Givens plane rotation." alt="" coords="428,91,576,118"/>
-<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="368,112,415,111,410,112,369,118"/>
-<area shape="rect" id="Node000005" href="$namespacefitpack__core.html#a3804afa034c5c78f99a71f867d53de7c" title="Apply a Givens plane rotation to two scalars." alt="" coords="428,39,576,66"/>
-<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="354,96,415,77,443,71,438,72,417,82,356,101"/>
-<area shape="rect" id="Node000006" href="$namespacefitpack__core.html#a2509dd629f972935555488cd2db1bff2" title="Test whether two reals differ beyond machine precision." alt="" coords="416,167,588,194"/>
-<area shape="poly" id="edge6_Node000002_Node000006" title=" " alt="" coords="368,142,436,162,431,162,368,147"/>
-<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="673,165,667,158,672,148,686,142,709,140,733,142,747,152,742,151,731,148,708,145,687,147,675,152,673,157,678,167"/>
-<area shape="poly" id="edge7_Node000006_Node000003" title=" " alt="" coords="589,178,623,180,618,181,589,183"/>
-<area shape="poly" id="edge8_Node000006_Node000006" title=" " alt="" coords="466,165,461,158,465,148,479,142,502,140,527,142,541,152,536,151,525,148,502,145,481,147,469,152,466,157,471,167"/>
-<area shape="poly" id="edge10_Node000007_Node000003" title=" " alt="" coords="346,27,400,13,463,4,528,6,559,13,590,25,627,51,657,84,681,120,698,154,693,151,676,122,653,87,623,55,587,29,558,18,527,11,463,9,401,18,348,32"/>
-<area shape="poly" id="edge11_Node000007_Node000004" title=" " alt="" coords="368,70,429,86,424,87,368,75"/>
-<area shape="poly" id="edge12_Node000007_Node000005" title=" " alt="" coords="368,50,415,52,410,53,369,55"/>
+<area shape="rect" id="Node000001" title="Triangularize the tensor&#45;product system for periodic grids." alt="" coords="5,124,153,152"/>
+<area shape="rect" id="Node000002" href="$namespacefitpack__core.html#abba3243913c5e568249cd4d789a2b1d2" title="Rotate a split row into the block&#45;triangular periodic system with stride RHS." alt="" coords="201,81,368,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="152,123,188,119,183,121,154,128"/>
+<area shape="rect" id="Node000008" href="$namespacefitpack__core.html#aa701068a010acc01614dbdb3d2d0af77" title="Rotate a row into a band matrix with stride (row&#45;access) RHS." alt="" coords="201,150,368,195"/>
+<area shape="poly" id="edge10_Node000001_Node000008" title=" " alt="" coords="153,148,188,156,183,157,153,153"/>
+<area shape="rect" id="Node000003" href="$namespacefitpack__core.html#a44e0185b61cf87f55a1a6ffb9f10fb98" title="Test whether two reals are equal within machine precision." alt="" coords="636,55,781,83"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="309,79,356,45,385,29,415,17,463,6,502,3,540,7,589,17,631,29,671,48,665,48,629,34,588,22,540,13,501,8,464,11,417,22,387,34,359,49,312,83"/>
+<area shape="rect" id="Node000004" href="$namespacefitpack__core.html#aee86d7e7c8bbb38a98dd2dff92861293" title="Compute parameters of a Givens plane rotation." alt="" coords="428,107,576,135"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="368,107,415,113,410,114,368,113"/>
+<area shape="rect" id="Node000006" href="$namespacefitpack__core.html#a3804afa034c5c78f99a71f867d53de7c" title="Apply a Givens plane rotation to two scalars." alt="" coords="428,159,576,187"/>
+<area shape="poly" id="edge6_Node000002_Node000006" title=" " alt="" coords="356,124,417,144,443,154,437,154,415,149,355,129"/>
+<area shape="rect" id="Node000007" href="$namespacefitpack__core.html#a2509dd629f972935555488cd2db1bff2" title="Test whether two reals differ beyond machine precision." alt="" coords="416,55,588,83"/>
+<area shape="poly" id="edge7_Node000002_Node000007" title=" " alt="" coords="368,88,403,84,398,86,369,93"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="673,53,667,46,672,36,686,30,709,28,733,31,747,40,742,39,731,36,708,34,687,36,675,40,673,46,678,55"/>
+<area shape="rect" id="Node000005" href="$fitpack__core_8_f90.html#a80bcabaddee8300d46ba2bd904c93056" title=" " alt="" coords="681,107,736,135"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="576,118,668,121,663,121,577,123"/>
+<area shape="poly" id="edge8_Node000007_Node000003" title=" " alt="" coords="588,66,623,68,618,69,589,71"/>
+<area shape="poly" id="edge9_Node000007_Node000007" title=" " alt="" coords="466,54,461,46,465,36,479,30,502,28,527,31,541,40,536,40,525,36,502,34,481,36,469,40,466,46,471,55"/>
+<area shape="poly" id="edge11_Node000008_Node000003" title=" " alt="" coords="340,193,396,210,460,221,493,222,526,219,558,210,587,196,599,186,606,174,612,149,617,121,623,107,634,94,639,92,644,90,638,97,628,110,622,123,617,150,611,177,603,189,590,200,560,215,527,224,493,227,460,226,394,215,339,198"/>
+<area shape="poly" id="edge12_Node000008_Node000004" title=" " alt="" coords="368,150,424,139,429,138,369,155"/>
+<area shape="poly" id="edge13_Node000008_Node000006" title=" " alt="" coords="368,170,415,173,410,173,368,175"/>
 </map>

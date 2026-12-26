@@ -1,5 +1,8 @@
 var NAVTREEINDEX9 =
 {
+"namespacefitpack__parametric__surfaces__c__types.html#ad89c5aba0c8d030f3dece0427882d788":[14,0,30,5],
+"namespacefitpack__parametric__surfaces__c__types.html#adc9ba41518f44518e55521c81d2c5361":[14,0,30,2],
+"namespacefitpack__polar__domains.html":[14,0,31],
 "namespacefitpack__polar__domains.html#a22d312bf3197919335b85858cb77d6e5":[14,0,31,2],
 "namespacefitpack__polar__domains.html#a42072a02901a25adb57d01fbe7d70dce":[14,0,31,7],
 "namespacefitpack__polar__domains.html#a46c936c7df627f5d6fcab07789d9d825":[14,0,31,6],
@@ -246,8 +249,5 @@ var NAVTREEINDEX9 =
 "structfitpack__convex__curves_1_1fitpack__convex__curve.html#ac5c5ed540c6059720fb73836c40a56f0":[14,0,1,0,3],
 "structfitpack__convex__curves_1_1fitpack__convex__curve.html#ac5c5ed540c6059720fb73836c40a56f0":[15,0,0,0,3],
 "structfitpack__convex__curves_1_1fitpack__convex__curve.html#ae36b2d943b41432d5388d2e3aed70cf6":[14,0,1,0,12],
-"structfitpack__convex__curves_1_1fitpack__convex__curve.html#ae36b2d943b41432d5388d2e3aed70cf6":[15,0,0,0,12],
-"structfitpack__convex__curves_1_1fitpack__convex__curve.html#afa9fbc82d89b76d21185ecf172803b00":[14,0,1,0,11],
-"structfitpack__convex__curves_1_1fitpack__convex__curve.html#afa9fbc82d89b76d21185ecf172803b00":[15,0,0,0,11],
-"structfitpack__convex__curves_1_1fitpack__convex__curve.html#afb804ce1a42fbc30b8afcedf17ccd23e":[14,0,1,0,6]
+"structfitpack__convex__curves_1_1fitpack__convex__curve.html#ae36b2d943b41432d5388d2e3aed70cf6":[15,0,0,0,12]
 };

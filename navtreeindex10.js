@@ -1,5 +1,8 @@
 var NAVTREEINDEX10 =
 {
+"structfitpack__convex__curves_1_1fitpack__convex__curve.html#afa9fbc82d89b76d21185ecf172803b00":[14,0,1,0,11],
+"structfitpack__convex__curves_1_1fitpack__convex__curve.html#afa9fbc82d89b76d21185ecf172803b00":[15,0,0,0,11],
+"structfitpack__convex__curves_1_1fitpack__convex__curve.html#afb804ce1a42fbc30b8afcedf17ccd23e":[14,0,1,0,6],
 "structfitpack__convex__curves_1_1fitpack__convex__curve.html#afb804ce1a42fbc30b8afcedf17ccd23e":[15,0,0,0,6],
 "structfitpack__convex__curves__c__types_1_1fitpack__convex__curve__c.html":[14,0,3,1],
 "structfitpack__convex__curves__c__types_1_1fitpack__convex__curve__c.html":[15,0,2,1],
@@ -246,8 +249,5 @@ var NAVTREEINDEX10 =
 "structfitpack__gridded__polar__c__types_1_1fitpack__grid__polar__c.html#ae27634641ea079c3611d3d52e72614ab":[14,0,15,1,0],
 "structfitpack__gridded__polar__c__types_1_1fitpack__grid__polar__c.html#ae27634641ea079c3611d3d52e72614ab":[15,0,13,1,0],
 "structfitpack__gridded__polar__c__types_1_1fitpack__grid__polar__c.html#afda4c30f73ee0fa6ac1ede8df4b03857":[14,0,15,1,1],
-"structfitpack__gridded__polar__c__types_1_1fitpack__grid__polar__c.html#afda4c30f73ee0fa6ac1ede8df4b03857":[15,0,13,1,1],
-"structfitpack__gridded__sphere_1_1fitpack__grid__sphere.html":[14,0,16,0],
-"structfitpack__gridded__sphere_1_1fitpack__grid__sphere.html":[15,0,14,0],
-"structfitpack__gridded__sphere_1_1fitpack__grid__sphere.html#a13d28d6cc4278abd301ecc2a7435c547":[14,0,16,0,24]
+"structfitpack__gridded__polar__c__types_1_1fitpack__grid__polar__c.html#afda4c30f73ee0fa6ac1ede8df4b03857":[15,0,13,1,1]
 };

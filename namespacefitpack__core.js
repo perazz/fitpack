@@ -143,6 +143,7 @@ var namespacefitpack__core =
     [ "splev", "namespacefitpack__core.html#a633394bd969a94a285ac5eeda32e48a7", null ],
     [ "splint", "namespacefitpack__core.html#a7125f23ea644bcee0719e6279126b038", null ],
     [ "sproot", "namespacefitpack__core.html#ab82db7c6b3d5abc2ace2c6e76ec168d7", null ],
+    [ "sprootk", "namespacefitpack__core.html#a3a5aaa17c9875c2b1a36801f22616dd0", null ],
     [ "surev", "namespacefitpack__core.html#a827820ea1a71f5e6fad5e75bd3016578", null ],
     [ "surfit", "namespacefitpack__core.html#ac3ec431477bdf8868e8aff1cc3f5ab51", null ],
     [ "swap_data", "namespacefitpack__core.html#a4ef02c1455f01a04bc64bed3b5b4309b", null ],

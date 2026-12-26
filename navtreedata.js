@@ -292,17 +292,17 @@ var NAVTREEINDEX =
 "classfp_curve.html#afd02fb39419b7283b7699489e7b0b842",
 "classfp_grid_surface.html#ab70de788814a502b8f12d9381393bf37",
 "classfp_polar.html#af24c91478e215fba48725bcb95c8c393",
-"functions_i.html",
-"interfacefitpack__parametric__curves__c_1_1f__pointer.html",
-"namespacefitpack__core.html#a8b4564b1b6353e60d0808091e9efa2e0",
-"namespacefitpack__curves__c__types.html",
-"namespacefitpack__gridded__surfaces.html#a4c3791ec63a70fd9f9a43a15b574be1e",
-"namespacefitpack__polar__domains.html#a22d312bf3197919335b85858cb77d6e5",
-"structfitpack__convex__curves_1_1fitpack__convex__curve.html#afb804ce1a42fbc30b8afcedf17ccd23e",
-"structfitpack__gridded__sphere_1_1fitpack__grid__sphere.html#a13d28d6cc4278abd301ecc2a7435c547",
-"structfitpack__parametric__curves_1_1fitpack__constrained__curve.html#af4d60a4dc39a2954093fd70acc3efac8",
-"structfitpack__sphere__domains_1_1fitpack__sphere.html#a561042bb0adbb68ad5b528f0d841dd3a",
-"tutorial_curve.html#autotoc_md98"
+"functions_g.html",
+"interfacefitpack__parametric__curves__c_1_1f__associated.html#ae0b34155e8d1c10a72588694bf7d198d",
+"namespacefitpack__core.html#a8977b21dfb875ff715ed80ae54eb940f",
+"namespacefitpack__curves__c.html#af89fbcc24e3ce0461eca7f5a626f9983",
+"namespacefitpack__gridded__surfaces.html#a385bac10c12cad35888cea6ab13d7eab",
+"namespacefitpack__parametric__surfaces__c__types.html#ad89c5aba0c8d030f3dece0427882d788",
+"structfitpack__convex__curves_1_1fitpack__convex__curve.html#afa9fbc82d89b76d21185ecf172803b00",
+"structfitpack__gridded__sphere_1_1fitpack__grid__sphere.html",
+"structfitpack__parametric__curves_1_1fitpack__constrained__curve.html#ae9a385c6bcf904cbf35fea6001ea402f",
+"structfitpack__sphere__domains_1_1fitpack__sphere.html#a51e3917456873b8765df36dfadb82c54",
+"tutorial_curve.html#autotoc_md95"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

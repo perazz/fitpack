@@ -6,7 +6,9 @@
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="368,71,415,62,420,61,369,77"/>
 <area shape="rect" id="Node000004" href="$namespacefitpack__core.html#aee86d7e7c8bbb38a98dd2dff92861293" title="Compute parameters of a Givens plane rotation." alt="" coords="416,81,564,109"/>
 <area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="368,93,403,95,397,95,369,98"/>
-<area shape="rect" id="Node000005" href="$namespacefitpack__core.html#a3804afa034c5c78f99a71f867d53de7c" title="Apply a Givens plane rotation to two scalars." alt="" coords="416,133,564,161"/>
-<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="369,114,420,129,415,129,368,119"/>
-<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="454,28,449,20,454,11,468,5,490,3,514,5,529,14,524,14,513,10,490,8,469,10,457,15,454,20,460,30"/>
+<area shape="rect" id="Node000006" href="$namespacefitpack__core.html#a3804afa034c5c78f99a71f867d53de7c" title="Apply a Givens plane rotation to two scalars." alt="" coords="416,133,564,161"/>
+<area shape="poly" id="edge6_Node000002_Node000006" title=" " alt="" coords="369,114,420,129,415,129,368,119"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="464,28,460,20,463,11,473,5,490,3,508,5,519,14,513,13,506,10,490,8,475,10,467,14,465,20,469,30"/>
+<area shape="rect" id="Node000005" href="$fitpack__core_8_f90.html#a80bcabaddee8300d46ba2bd904c93056" title=" " alt="" coords="612,81,667,109"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="565,93,599,95,594,95,565,98"/>
 </map>

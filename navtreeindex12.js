@@ -1,5 +1,8 @@
 var NAVTREEINDEX12 =
 {
+"structfitpack__parametric__curves_1_1fitpack__constrained__curve.html#ae9a385c6bcf904cbf35fea6001ea402f":[14,0,25,1,10],
+"structfitpack__parametric__curves_1_1fitpack__constrained__curve.html#ae9a385c6bcf904cbf35fea6001ea402f":[15,0,23,1,10],
+"structfitpack__parametric__curves_1_1fitpack__constrained__curve.html#af4d60a4dc39a2954093fd70acc3efac8":[14,0,25,1,0],
 "structfitpack__parametric__curves_1_1fitpack__constrained__curve.html#af4d60a4dc39a2954093fd70acc3efac8":[15,0,23,1,0],
 "structfitpack__parametric__curves_1_1fitpack__parametric__curve.html":[14,0,25,2],
 "structfitpack__parametric__curves_1_1fitpack__parametric__curve.html":[15,0,23,2],
@@ -246,8 +249,5 @@ var NAVTREEINDEX12 =
 "structfitpack__sphere__domains_1_1fitpack__sphere.html#a4a200609f1d85a419ed746a9e931aec6":[14,0,34,0,12],
 "structfitpack__sphere__domains_1_1fitpack__sphere.html#a4a200609f1d85a419ed746a9e931aec6":[15,0,32,0,12],
 "structfitpack__sphere__domains_1_1fitpack__sphere.html#a4d90d6677a804b50854e12069cc1a595":[14,0,34,0,14],
-"structfitpack__sphere__domains_1_1fitpack__sphere.html#a4d90d6677a804b50854e12069cc1a595":[15,0,32,0,14],
-"structfitpack__sphere__domains_1_1fitpack__sphere.html#a51e3917456873b8765df36dfadb82c54":[14,0,34,0,13],
-"structfitpack__sphere__domains_1_1fitpack__sphere.html#a51e3917456873b8765df36dfadb82c54":[15,0,32,0,13],
-"structfitpack__sphere__domains_1_1fitpack__sphere.html#a561042bb0adbb68ad5b528f0d841dd3a":[14,0,34,0,19]
+"structfitpack__sphere__domains_1_1fitpack__sphere.html#a4d90d6677a804b50854e12069cc1a595":[15,0,32,0,14]
 };

@@ -498,6 +498,13 @@ Functions/Subroutines</h2></td></tr>
 <tr class="separator:ab82db7c6b3d5abc2ace2c6e76ec168d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a307540b69d677e9f50dfb38b5fe3faca" id="r_a307540b69d677e9f50dfb38b5fe3faca"><td class="memItemLeft" align="right" valign="top">pure subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a307540b69d677e9f50dfb38b5fe3faca">value_and_slope</a> (i, s, ds)</td></tr>
 <tr class="separator:a307540b69d677e9f50dfb38b5fe3faca"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3a5aaa17c9875c2b1a36801f22616dd0" id="r_a3a5aaa17c9875c2b1a36801f22616dd0"><td class="memItemLeft" align="right" valign="top">pure subroutine, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacefitpack__core.html#a3a5aaa17c9875c2b1a36801f22616dd0">fitpack_core::sprootk</a> (t, n, c, k, zeros, mest, m, ier)</td></tr>
+<tr class="memdesc:a3a5aaa17c9875c2b1a36801f22616dd0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Find the zeros of a spline \( s(x) \) of degree 1 to 5 given in B-spline representation.  <br /></td></tr>
+<tr class="separator:a3a5aaa17c9875c2b1a36801f22616dd0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a83d39880ec28aa114fcc3f203ddf9d47" id="r_a83d39880ec28aa114fcc3f203ddf9d47"><td class="memItemLeft" align="right" valign="top">pure real(fp_real) function, dimension(0:degree_5)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a83d39880ec28aa114fcc3f203ddf9d47">bernstein</a> (l, cmax)</td></tr>
+<tr class="separator:a83d39880ec28aa114fcc3f203ddf9d47"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a80bcabaddee8300d46ba2bd904c93056" id="r_a80bcabaddee8300d46ba2bd904c93056"><td class="memItemLeft" align="right" valign="top">pure subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a80bcabaddee8300d46ba2bd904c93056">store</a> (z, zeros, mest, m, ier)</td></tr>
+<tr class="separator:a80bcabaddee8300d46ba2bd904c93056"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a827820ea1a71f5e6fad5e75bd3016578" id="r_a827820ea1a71f5e6fad5e75bd3016578"><td class="memItemLeft" align="right" valign="top">pure subroutine, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacefitpack__core.html#a827820ea1a71f5e6fad5e75bd3016578">fitpack_core::surev</a> (idim, tu, nu, tv, nv, c, u, mu, v, mv, f, mf, wrk, lwrk, iwrk, kwrk, ier)</td></tr>
 <tr class="memdesc:a827820ea1a71f5e6fad5e75bd3016578"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluate a parametric bicubic spline surface on a grid.  <br /></td></tr>
 <tr class="separator:a827820ea1a71f5e6fad5e75bd3016578"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -795,6 +802,35 @@ Here is the call graph for this function:</div>
 
 </div>
 </div>
+<a id="a83d39880ec28aa114fcc3f203ddf9d47" name="a83d39880ec28aa114fcc3f203ddf9d47"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a83d39880ec28aa114fcc3f203ddf9d47">&#9670;&#160;</a></span>bernstein()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">pure real(fp_real) function, dimension(0:degree_5) sprootk::bernstein </td>
+          <td>(</td>
+          <td class="paramtype">integer(fp_size), intent(in)</td>          <td class="paramname"><span class="paramname"><em>l</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(fp_real), intent(in)</td>          <td class="paramname"><span class="paramname"><em>cmax</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a81703b7f1d1774c5f23f873c29c587a4" name="a81703b7f1d1774c5f23f873c29c587a4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a81703b7f1d1774c5f23f873c29c587a4">&#9670;&#160;</a></span>end_row()</h2>
 
@@ -960,6 +996,50 @@ Here is the call graph for this function:</div>
 
 <p>Restore original x/y ordering if axes were interchanged. </p>
 <p>When fpsurf interchanges the \( x \)- and \( y \)-axes for efficiency (ensuring more knots in the outer loop direction), this routine swaps them back on exit so the caller sees the original orientation. </p>
+
+</div>
+</div>
+<a id="a80bcabaddee8300d46ba2bd904c93056" name="a80bcabaddee8300d46ba2bd904c93056"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a80bcabaddee8300d46ba2bd904c93056">&#9670;&#160;</a></span>store()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">pure subroutine sprootk::store </td>
+          <td>(</td>
+          <td class="paramtype">real(fp_real), intent(in)</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(fp_real), dimension(mest), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>zeros</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer(fp_size), intent(in)</td>          <td class="paramname"><span class="paramname"><em>mest</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer(fp_size), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>m</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer(fp_flag), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>ier</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>

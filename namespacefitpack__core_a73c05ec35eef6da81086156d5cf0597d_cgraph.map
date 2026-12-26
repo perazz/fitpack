@@ -2,6 +2,8 @@
 <area shape="rect" id="Node000001" title="Rotate a smoothing&#45;matrix row into a band matrix with vector RHS." alt="" coords="5,24,173,68"/>
 <area shape="rect" id="Node000002" href="$namespacefitpack__core.html#aee86d7e7c8bbb38a98dd2dff92861293" title="Compute parameters of a Givens plane rotation." alt="" coords="221,5,369,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="172,32,208,30,203,31,173,38"/>
-<area shape="rect" id="Node000003" href="$namespacefitpack__core.html#a3804afa034c5c78f99a71f867d53de7c" title="Apply a Givens plane rotation to two scalars." alt="" coords="221,57,368,85"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="173,53,208,60,203,60,173,59"/>
+<area shape="rect" id="Node000004" href="$namespacefitpack__core.html#a3804afa034c5c78f99a71f867d53de7c" title="Apply a Givens plane rotation to two scalars." alt="" coords="221,57,368,85"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="173,53,208,60,203,60,173,59"/>
+<area shape="rect" id="Node000003" href="$fitpack__core_8_f90.html#a80bcabaddee8300d46ba2bd904c93056" title=" " alt="" coords="417,5,471,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="369,17,404,19,399,19,370,22"/>
 </map>

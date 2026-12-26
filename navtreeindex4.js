@@ -1,5 +1,7 @@
 var NAVTREEINDEX4 =
 {
+"functions_g.html":[15,3,0,6],
+"functions_h.html":[15,3,0,7],
 "functions_i.html":[15,3,0,8],
 "functions_k.html":[15,3,0,9],
 "functions_l.html":[15,3,0,10],
@@ -247,7 +249,5 @@ var NAVTREEINDEX4 =
 "interfacefitpack__parametric__curves__c_1_1f__associated.html#a1850a2e3a76fa4d3027dab7c2bd8a2b7":[14,0,26,0,0],
 "interfacefitpack__parametric__curves__c_1_1f__associated.html#a1850a2e3a76fa4d3027dab7c2bd8a2b7":[15,0,24,0,0],
 "interfacefitpack__parametric__curves__c_1_1f__associated.html#a40c95fdc8beee7a87475b7b2c649ee6d":[14,0,26,0,1],
-"interfacefitpack__parametric__curves__c_1_1f__associated.html#a40c95fdc8beee7a87475b7b2c649ee6d":[15,0,24,0,1],
-"interfacefitpack__parametric__curves__c_1_1f__associated.html#ae0b34155e8d1c10a72588694bf7d198d":[14,0,26,0,2],
-"interfacefitpack__parametric__curves__c_1_1f__associated.html#ae0b34155e8d1c10a72588694bf7d198d":[15,0,24,0,2]
+"interfacefitpack__parametric__curves__c_1_1f__associated.html#a40c95fdc8beee7a87475b7b2c649ee6d":[15,0,24,0,1]
 };

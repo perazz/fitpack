@@ -217,12 +217,13 @@ Integration</h2>
 </div><!-- fragment --><p>This evaluates \( \int_a^b s(x) \, dx \) analytically from the B-spline coefficients, so the result is exact for the fitted spline (no numerical quadrature error).</p>
 <h2><a class="anchor" id="autotoc_md100"></a>
 Zero Finding</h2>
-<p>Find all zeros (roots) of a cubic spline within the data range:</p>
+<p>Find all zeros (roots) of the spline within the data range:</p>
 <div class="fragment"><div class="line"><span class="keywordtype">real</span>(FP_REAL), <span class="keywordtype">allocatable</span> :: roots(:)</div>
 <div class="line"> </div>
 <div class="line">roots = curve%zeros(ierr)</div>
 <div class="line">print <span class="stringliteral">&#39;(a,i0)&#39;</span>, <span class="stringliteral">&#39;Number of zeros: &#39;</span>, <span class="keyword">size</span>(roots)</div>
-</div><!-- fragment --><p>The <code>curve\zeros(ierr)</code> function returns an allocatable array containing every root of \( s(x) = 0 \). This operation requires a cubic spline ( \( k = 3 \)).</p>
+</div><!-- fragment --><p>The <code>curve\zeros(ierr)</code> function returns an allocatable array containing every root of \( s(x) = 0 \), in increasing order, for a spline of each degree \( k = 1, \ldots, 5 \).</p>
+<p>Two kinds of zeros depend on the degree: a zero that is exactly at a knot or at an end of the range, and a zero where the spline touches the axis and does not cross it. For \( k = 1, 2, 4, 5 \) each of them is returned once. For \( k = 3 \) the zeros come from the formula for the roots of a cubic polynomial, one knot interval at a time. Because of the rounding, such a zero can be missing, or be returned as two values that are almost equal. The core routine <code>sprootk</code> also takes \( k = 3 \) and returns each of them once.</p>
 <h2><a class="anchor" id="autotoc_md101"></a>
 Interpolation</h2>
 <p>For exact interpolation &mdash; a spline that passes through every data point &mdash; set <code>smoothing=zero</code>:</p>
@@ -289,7 +290,7 @@ API Summary</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><code>curve\integral(from, to)</code>   </td><td class="markdownTableBodyNone">Definite integral \( \int_a^b s(x) \, dx \)    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code>curve\zeros(ierr)</code>   </td><td class="markdownTableBodyNone">All zeros of \( s(x) \) (cubic splines only)    </td></tr>
+<td class="markdownTableBodyNone"><code>curve\zeros(ierr)</code>   </td><td class="markdownTableBodyNone">All zeros of \( s(x) \)    </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><code>curve\interpolate()</code>   </td><td class="markdownTableBodyNone">Exact interpolation ( \( S = 0 \))    </td></tr>
 <tr class="markdownTableRowOdd">

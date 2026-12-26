@@ -1,5 +1,8 @@
 var NAVTREEINDEX14 =
 {
+"tutorial_curve.html#autotoc_md95":[6,1,0],
+"tutorial_curve.html#autotoc_md96":[6,2],
+"tutorial_curve.html#autotoc_md97":[6,2,0],
 "tutorial_curve.html#autotoc_md98":[6,2,1],
 "tutorial_curve.html#autotoc_md99":[6,2,2],
 "tutorial_grid_surface.html":[11],

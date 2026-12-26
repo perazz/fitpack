@@ -8,27 +8,30 @@
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="109,241,200,199,216,193,212,197,202,203,112,245"/>
 <area shape="rect" id="Node000005" href="$namespacefitpack__core.html#aed0bf32d459d0a6b5f61a5f43b4a038d" title="Rotate a row into a band matrix with contiguous&#45;block RHS." alt="" coords="201,333,368,378"/>
 <area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="106,269,202,319,216,326,211,327,199,323,106,274"/>
-<area shape="rect" id="Node000009" href="$namespacefitpack__core.html#aa701068a010acc01614dbdb3d2d0af77" title="Rotate a row into a band matrix with stride (row&#45;access) RHS." alt="" coords="201,264,368,309"/>
-<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="152,265,188,271,183,273,154,270"/>
-<area shape="rect" id="Node000010" href="$namespacefitpack__core.html#ae590b9ba81851ee9d9c76e1fe127c0d1" title="Solve an upper triangular banded system by back&#45;substitution." alt="" coords="426,435,578,463"/>
-<area shape="poly" id="edge13_Node000001_Node000010" title=" " alt="" coords="89,269,134,328,165,361,202,388,239,402,291,415,413,437,408,438,290,420,237,407,199,393,162,365,129,332,88,274"/>
-<area shape="rect" id="Node000011" href="$namespacefitpack__core.html#ac5fb8acceffae7a31a838c1d7ff97d31" title="Evaluate the non&#45;zero B&#45;splines at a given point." alt="" coords="210,212,358,240"/>
-<area shape="poly" id="edge15_Node000001_Node000011" title=" " alt="" coords="152,244,197,238,192,241,154,248"/>
-<area shape="rect" id="Node000013" href="$namespacefitpack__core.html#a57fba861443159865065312aa46b6627" title="Compute the discontinuity jumps of the B&#45;spline derivatives." alt="" coords="211,452,358,480"/>
-<area shape="poly" id="edge19_Node000001_Node000013" title=" " alt="" coords="87,268,104,303,129,346,162,392,202,432,221,446,215,445,199,436,158,395,125,349,100,305,86,274"/>
-<area shape="rect" id="Node000006" href="$namespacefitpack__core.html#a44e0185b61cf87f55a1a6ffb9f10fb98" title="Test whether two reals are equal within machine precision." alt="" coords="636,308,781,336"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="368,369,474,379,531,378,588,370,630,358,666,344,671,343,631,363,589,376,532,383,474,384,368,374"/>
-<area shape="rect" id="Node000007" href="$namespacefitpack__core.html#aee86d7e7c8bbb38a98dd2dff92861293" title="Compute parameters of a Givens plane rotation." alt="" coords="428,282,576,310"/>
-<area shape="poly" id="edge7_Node000005_Node000007" title=" " alt="" coords="367,330,437,313,432,315,368,335"/>
-<area shape="rect" id="Node000008" href="$namespacefitpack__core.html#a3804afa034c5c78f99a71f867d53de7c" title="Apply a Givens plane rotation to two scalars." alt="" coords="428,334,576,362"/>
-<area shape="poly" id="edge8_Node000005_Node000008" title=" " alt="" coords="368,350,415,350,410,351,369,355"/>
-<area shape="poly" id="edge6_Node000006_Node000006" title=" " alt="" coords="673,307,667,300,672,290,686,284,709,282,733,284,747,293,742,293,731,289,708,287,687,289,675,294,673,299,678,309"/>
-<area shape="poly" id="edge10_Node000009_Node000006" title=" " alt="" coords="367,268,474,259,532,260,589,268,632,281,672,301,667,301,630,286,588,273,531,265,474,264,369,273"/>
-<area shape="poly" id="edge11_Node000009_Node000007" title=" " alt="" coords="368,287,415,291,410,292,369,293"/>
-<area shape="poly" id="edge12_Node000009_Node000008" title=" " alt="" coords="366,307,438,329,433,329,366,312"/>
-<area shape="poly" id="edge14_Node000010_Node000006" title=" " alt="" coords="549,432,587,415,638,380,679,348,684,345,641,384,590,419,550,437"/>
-<area shape="rect" id="Node000012" href="$namespacefitpack__core.html#a2509dd629f972935555488cd2db1bff2" title="Test whether two reals differ beyond machine precision." alt="" coords="416,180,588,208"/>
-<area shape="poly" id="edge16_Node000011_Node000012" title=" " alt="" coords="358,213,403,208,398,210,360,218"/>
-<area shape="poly" id="edge17_Node000012_Node000006" title=" " alt="" coords="550,206,590,224,641,260,684,298,679,297,638,264,587,229,550,211"/>
-<area shape="poly" id="edge18_Node000012_Node000012" title=" " alt="" coords="466,179,461,172,465,162,479,156,502,154,527,156,541,165,536,165,525,161,502,159,481,161,469,166,466,171,472,180"/>
+<area shape="rect" id="Node000010" href="$namespacefitpack__core.html#aa701068a010acc01614dbdb3d2d0af77" title="Rotate a row into a band matrix with stride (row&#45;access) RHS." alt="" coords="201,264,368,309"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="152,265,188,271,183,273,154,270"/>
+<area shape="rect" id="Node000011" href="$namespacefitpack__core.html#ae590b9ba81851ee9d9c76e1fe127c0d1" title="Solve an upper triangular banded system by back&#45;substitution." alt="" coords="426,435,578,463"/>
+<area shape="poly" id="edge14_Node000001_Node000011" title=" " alt="" coords="89,269,134,328,165,361,202,388,239,402,291,415,413,437,408,438,290,420,237,407,199,393,162,365,129,332,88,274"/>
+<area shape="rect" id="Node000012" href="$namespacefitpack__core.html#ac5fb8acceffae7a31a838c1d7ff97d31" title="Evaluate the non&#45;zero B&#45;splines at a given point." alt="" coords="210,212,358,240"/>
+<area shape="poly" id="edge17_Node000001_Node000012" title=" " alt="" coords="152,244,197,238,192,241,154,248"/>
+<area shape="rect" id="Node000014" href="$namespacefitpack__core.html#a57fba861443159865065312aa46b6627" title="Compute the discontinuity jumps of the B&#45;spline derivatives." alt="" coords="211,452,358,480"/>
+<area shape="poly" id="edge21_Node000001_Node000014" title=" " alt="" coords="87,268,104,303,129,346,162,392,202,432,221,446,215,445,199,436,158,395,125,349,100,305,86,274"/>
+<area shape="rect" id="Node000006" href="$namespacefitpack__core.html#a44e0185b61cf87f55a1a6ffb9f10fb98" title="Test whether two reals are equal within machine precision." alt="" coords="636,282,781,310"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="368,373,419,380,475,384,532,381,588,370,613,360,638,347,678,321,683,319,640,352,615,365,589,376,533,387,474,389,418,385,368,378"/>
+<area shape="rect" id="Node000007" href="$namespacefitpack__core.html#aee86d7e7c8bbb38a98dd2dff92861293" title="Compute parameters of a Givens plane rotation." alt="" coords="428,334,576,362"/>
+<area shape="poly" id="edge7_Node000005_Node000007" title=" " alt="" coords="368,350,415,350,410,351,369,355"/>
+<area shape="rect" id="Node000009" href="$namespacefitpack__core.html#a3804afa034c5c78f99a71f867d53de7c" title="Apply a Givens plane rotation to two scalars." alt="" coords="428,282,576,310"/>
+<area shape="poly" id="edge9_Node000005_Node000009" title=" " alt="" coords="367,330,437,313,432,315,368,335"/>
+<area shape="poly" id="edge6_Node000006_Node000006" title=" " alt="" coords="673,280,667,273,672,263,686,257,709,255,733,258,747,267,742,266,731,263,708,260,687,262,675,267,673,273,678,282"/>
+<area shape="rect" id="Node000008" href="$fitpack__core_8_f90.html#a80bcabaddee8300d46ba2bd904c93056" title=" " alt="" coords="681,384,736,412"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="562,359,669,388,663,388,561,365"/>
+<area shape="poly" id="edge11_Node000010_Node000006" title=" " alt="" coords="368,272,416,268,502,263,589,268,639,278,634,278,588,273,502,268,416,273,369,277"/>
+<area shape="poly" id="edge12_Node000010_Node000007" title=" " alt="" coords="366,307,438,329,433,329,366,312"/>
+<area shape="poly" id="edge13_Node000010_Node000009" title=" " alt="" coords="368,287,415,291,410,293,369,293"/>
+<area shape="poly" id="edge15_Node000011_Node000006" title=" " alt="" coords="552,432,587,415,626,377,681,322,686,320,630,381,590,419,554,437"/>
+<area shape="poly" id="edge16_Node000011_Node000008" title=" " alt="" coords="561,432,664,409,669,408,562,437"/>
+<area shape="rect" id="Node000013" href="$namespacefitpack__core.html#a2509dd629f972935555488cd2db1bff2" title="Test whether two reals differ beyond machine precision." alt="" coords="416,180,588,208"/>
+<area shape="poly" id="edge18_Node000012_Node000013" title=" " alt="" coords="358,213,403,208,398,210,360,218"/>
+<area shape="poly" id="edge19_Node000013_Node000006" title=" " alt="" coords="546,206,589,224,675,273,670,273,587,229,546,211"/>
+<area shape="poly" id="edge20_Node000013_Node000013" title=" " alt="" coords="466,179,461,172,465,162,479,156,502,154,527,156,541,165,536,165,525,161,502,159,481,161,469,166,466,171,472,180"/>
 </map>

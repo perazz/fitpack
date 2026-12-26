@@ -242,7 +242,7 @@ Knot Insertion (Oslo Algorithm)</h1>
 \]
 </p>
 <p>Because \( 0 \leq \alpha_i \leq 1 \), the new coefficients lie in the convex hull of their neighbours&mdash;a key property that preserves shape.</p>
-<p>Knot insertion is the basis of the <b>Oslo algorithm</b> (Cohen, Lyche, and Schumaker, 1986), which generalizes the operation to insert several knots at once. In FITPACK the <code>insert</code> routine performs single knot insertion and is used both for refinement and for the zero-finding algorithm in <code>sproot</code>.</p>
+<p>Knot insertion is the basis of the <b>Oslo algorithm</b> (Cohen, Lyche, and Schumaker, 1986), which generalizes the operation to insert several knots at once. In FITPACK the <code>insert</code> routine performs single knot insertion, for refinement (<code>insert_knot</code> of a curve). <code>concur</code> uses the same step, <code>fpinst</code>, to add the polynomial that satisfies the end conditions to the spline.</p>
 <dl class="section see"><dt>See also</dt><dd>Dierckx, Ch. 6, &sect;6.2 (pp. 114&ndash;118)</dd></dl>
 <h1><a class="anchor" id="autotoc_md31"></a>
 Tensor Products for Bivariate Splines</h1>
