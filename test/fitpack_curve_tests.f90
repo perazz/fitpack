@@ -35,6 +35,7 @@ module fitpack_curve_tests
 
     public :: test_sine_fit
     public :: test_zeros
+    public :: test_zeros_and_fourier_degrees
     public :: test_periodic_fit
     public :: test_periodic_degrees
     public :: test_parametric_fit
@@ -564,6 +565,62 @@ module fitpack_curve_tests
                  .and. all(abs(x0(1:3)-[zero,one,two])<sqrt(epsilon(zero)))
 
     end function test_zeros
+
+    !> Zeros and Fourier integrals for each degree: only a cubic spline has them, the others give an error
+    logical function test_zeros_and_fourier_degrees() result(success)
+
+        integer, parameter :: N = 41
+
+        type(fitpack_curve)          :: curve
+        type(fitpack_periodic_curve) :: periodic
+        real(FP_REAL)    :: x(N)
+        integer(FP_SIZE) :: degree
+
+        success = .true.
+
+        x = linspace(zero,one,N)
+
+        do degree=1,5
+           call check(curve,sin(7*x+0.3_FP_REAL),2,'curve')
+           call check(periodic,sin(pi2*x+0.3_FP_REAL),2,'periodic curve')
+        end do
+
+        contains
+
+            subroutine check(spline,y,nzeros,name)
+                class(fitpack_curve), intent(inout) :: spline
+                real(FP_REAL), intent(in) :: y(N)
+                integer, intent(in) :: nzeros
+                character(*), intent(in) :: name
+
+                integer(FP_FLAG) :: ierr(3)
+                real(FP_REAL)    :: sine(2),cosine(2)
+                real(FP_REAL), allocatable :: roots(:)
+                logical :: ok
+
+                call spline%new_points(x,y)
+                ierr(1) = spline%fit(smoothing=1.0e-3_FP_REAL,order=degree)
+                roots   = spline%zeros(ierr(2))
+                call spline%fourier_coefficients([zero,one],sine,cosine,ierr(3))
+
+                ok = FITPACK_SUCCESS(ierr(1)) .and. spline%order==degree
+                if (degree==3) then
+                    ok = ok .and. all(FITPACK_SUCCESS(ierr)) .and. size(roots)==nzeros
+                    ok = ok .and. all(abs(spline%eval(roots))<1.0e-14_FP_REAL)
+                    ok = ok .and. abs(cosine(1)-spline%integral(zero,one))<1.0e-14_FP_REAL
+                else
+                    ok = ok .and. all(ierr(2:3)==FITPACK_INPUT_ERROR) .and. size(roots)==0
+                    ok = ok .and. all(ieee_is_nan([sine,cosine]))
+                end if
+
+                if (ok) return
+                print *, '[test_zeros_and_fourier_degrees] ',name,', degree ',degree,': ierr=',ierr, &
+                         ' zeros=',roots,' sine=',sine,' cosine=',cosine
+                success = .false.
+
+            end subroutine check
+
+    end function test_zeros_and_fourier_degrees
 
     ! Periodic test: fit a cosine function
     logical function test_periodic_fit() result(success)
