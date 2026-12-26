@@ -1970,32 +1970,49 @@ module fitpack_curve_tests
 
        type(fitpack_curve) :: curve
        real(FP_REAL)       :: x(5),y(5),wrk(7)
-       integer(FP_FLAG)    :: ierr(6)
+       integer(FP_FLAG)    :: ierr(8)
        integer             :: i
 
        x = linspace(zero,one,5)
 
        ! No data
-       y = curve%eval(x)
-       success = all(ieee_is_nan(y))
-       y = curve%eval(x,ierr(1))
-       y = curve%dfdx(x,1,ierr(2))
+       success = nan_results(1)
 
        ! Data, but no fit
        call curve%new_points(x,x**2)
-       y = curve%eval(x)
-       success = success .and. all(ieee_is_nan(y))
-       y = curve%eval(x,ierr(3))
-       y = curve%dfdx(x,1,ierr(4))
+       success = nan_results(3) .and. success
+
+       ! A fit whose knots do not make a cubic spline: the core routines return the error
+       success = curve%interpolate()==FITPACK_INTERPOLATING_OK .and. curve%order==3 .and. success
+       curve%knots = 7
+       success = nan_results(5) .and. success
 
        ! Core routines: a cubic spline has at least 8 knots
        call splev([(real(i,FP_REAL),i=1,7)],7_FP_SIZE,[(one,i=1,7)],3_FP_SIZE,x,y,5_FP_SIZE, &
-                  OUTSIDE_EXTRAPOLATE,ierr(5))
+                  OUTSIDE_EXTRAPOLATE,ierr(7))
        call splder([(real(i,FP_REAL),i=1,7)],7_FP_SIZE,[(one,i=1,7)],3_FP_SIZE,1_FP_SIZE,x,y,5_FP_SIZE, &
-                   OUTSIDE_EXTRAPOLATE,wrk,ierr(6))
+                   OUTSIDE_EXTRAPOLATE,wrk,ierr(8))
 
        success = success .and. all(ierr==FITPACK_INPUT_ERROR)
        if (.not.success) print *, '[test_eval_without_fit] ierr=',ierr
+
+       contains
+
+          !> Values and slopes are NaN, with and without the error flag
+          logical function nan_results(j)
+             integer, intent(in) :: j
+
+             y = zero
+             y = curve%eval(x)
+             nan_results = all(ieee_is_nan(y))
+             y = zero
+             y = curve%eval(x,ierr(j))
+             nan_results = nan_results .and. all(ieee_is_nan(y))
+             y = zero
+             y = curve%dfdx(x,1,ierr(j+1))
+             nan_results = nan_results .and. all(ieee_is_nan(y))
+
+          end function nan_results
 
     end function test_eval_without_fit
 

@@ -301,7 +301,7 @@ module fitpack_curves
 
     end function curve_eval_one_noerr
 
-    !> @brief Evaluate the spline at multiple points (with error flag).
+    !> @brief Evaluate the spline at multiple points (with error flag, returns NaN on error).
     function curve_eval_many(this,x,ierr) result(y)
         class(fitpack_curve), intent(inout) :: this
         real(FP_REAL),        intent(in)    :: x(:)   ! Evaluation points
@@ -345,6 +345,8 @@ module fitpack_curves
                    y=y, &                          ! the predictions
                    e=this%bc,           &          ! What to do outside mapped knot range
                    ier=ier)
+
+        if (.not.FITPACK_SUCCESS(ier)) y = ieee_value(0.0_FP_REAL,ieee_quiet_nan)
 
         call fitpack_error_handling(ier,ierr,'evaluate 1d spline')
 
@@ -500,7 +502,7 @@ module fitpack_curves
     !! @param[in]     x      Array of evaluation points.
     !! @param[in]     order  Derivative order (\f$ \text{order} > k \f$ evaluates to zero).
     !! @param[out]    ierr   Optional error flag.
-    !! @return Array of derivative values \f$ s^{(\text{order})}(x_i) \f$.
+    !! @return Array of derivative values \f$ s^{(\text{order})}(x_i) \f$, or NaN on error.
     !!
     !! @see splder
     function curve_derivatives(this, x, order, ierr) result(ddx)
@@ -536,6 +538,8 @@ module fitpack_curves
                    this%bc,    & ! Extrapolation behavior
                    this%wrk,   & ! Temporary working space
                    ierr0)        ! Output flag
+
+       if (.not.FITPACK_SUCCESS(ierr0)) ddx = ieee_value(0.0_FP_REAL,ieee_quiet_nan)
 
        1 call fitpack_error_handling(ierr0,ierr,'evaluate derivative')
 
