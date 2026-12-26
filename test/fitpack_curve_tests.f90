@@ -77,6 +77,7 @@ module fitpack_curve_tests
     public :: test_least_squares_one_pass
     public :: test_polar_comm_boundary
     public :: test_fourier_precision
+    public :: test_periodic_end_knots
 
 
     contains
@@ -3832,6 +3833,70 @@ module fitpack_curve_tests
         end do
 
     end function test_fourier_precision
+
+    ! The boundary knots of a periodic direction repeat the knots at the other end, one period away,
+    ! also when there are less than three interior knots
+    logical function test_periodic_end_knots() result(success)
+
+       integer, parameter       :: mu = 13, mv = 15, nest = 30, lwrk = 10000, kwrk = 200
+       real(FP_REAL), parameter :: unset(2) = [zero,-40.0_FP_REAL]
+
+       real(FP_REAL)    :: u(mu),v(mv),torus(mv,mu,3),disk(mv-1,mu-2)
+       real(FP_REAL)    :: tu(nest),tv(nest),c(3*nest*nest),wrk(lwrk),fp
+       integer(FP_SIZE) :: n,nu,nv,iwrk(kwrk)
+       integer(FP_FLAG) :: ierr
+       integer          :: i,j
+
+       success = .false.
+
+       u = [(pi2*(i-1)/(mu-1),i=1,mu)]
+       v = [(-pi+pi2*(j-1)/(mv-1),j=1,mv)]
+       torus = reshape([((3+cos(v))*cos(u(i)),i=1,mu),((3+cos(v))*sin(u(i)),i=1,mu),(sin(v),i=1,mu)],[mv,mu,3])
+       disk  = reshape([(one+(half*i/mu)**2*cos(v(:mv-1)),i=1,mu-2)],[mv-1,mu-2])
+
+       do i=1,size(unset)
+
+          ! A large smoothing factor: no interior knot
+          tu = unset(i)
+          tv = unset(i)
+          call parsur(IOPT_NEW_SMOOTHING,[1,1],3,mu,u,mv,v,[torus],1.0e6_FP_REAL,nest,nest, &
+                      nu,tu,nv,tv,c,fp,wrk,lwrk,iwrk,kwrk,ierr)
+          if (.not.(passed('parsur, u',8,nu,tu) .and. passed('parsur, v',8,nv,tv))) return
+
+          tv = unset(i)
+          call pogrid([IOPT_NEW_SMOOTHING,0,0],[-1,0],mu-2,half*u(2:mu-1)/pi,mv-1,v,[disk],one,one,1.0e6_FP_REAL, &
+                      nest,nest,nu,tu,nv,tv,c,fp,wrk,lwrk,iwrk,kwrk,ierr)
+          if (.not.passed('pogrid',8,nv,tv)) return
+
+          ! Given knots
+          do n=8,11
+             nu = n
+             nv = n
+             tu = unset(i)
+             tv = unset(i)
+             tu(5:n-4) = [(pi2*(j-4)/(n-7),j=5,n-4)]
+             tv(5:n-4) = [(-pi+pi2*(j-4)/(n-7),j=5,n-4)]
+             call parsur(IOPT_NEW_LEASTSQUARES,[1,1],3,mu,u,mv,v,[torus],zero,nest,nest, &
+                         nu,tu,nv,tv,c,fp,wrk,lwrk,iwrk,kwrk,ierr)
+             if (.not.(passed('parsur, given u',n,nu,tu) .and. passed('parsur, given v',n,nv,tv))) return
+          end do
+
+       end do
+
+       success = .true.
+
+       contains
+
+          logical function passed(what,expected,n,t)
+             character(*), intent(in) :: what
+             integer(FP_SIZE), intent(in) :: expected,n
+             real(FP_REAL), intent(in) :: t(:)
+             passed = FITPACK_SUCCESS(ierr) .and. n==expected
+             if (passed) passed = all(abs(t(n-6:n)-t(1:7)-pi2)<=1.0e-12_FP_REAL)
+             if (.not.passed) print *, '[test_periodic_end_knots] ',what,': ierr=',ierr,' knots=',t(1:n)
+          end function passed
+
+    end function test_periodic_end_knots
 
     ! Cubic knots on [0,3] for the splev/splder tests. The short vector has 7 intervals, so every
     ! knot search takes the linear path; the long one (step 0.1, a double knot at 1 and a triple

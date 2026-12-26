@@ -2877,6 +2877,33 @@ module fitpack_core
       end function fpchep
 
 
+      !> @brief Set the boundary knots of a periodic cubic spline.
+      !!
+      !! The interior knots `t(5:n-4)` are given. The three knots on each side of \f$ [t_b, t_e] \f$
+      !! repeat the knots at the other end, one period away. The assignment order matters: with fewer
+      !! than three interior knots, the outer knots depend on the ones just set.
+      !!
+      !! @param[in,out] t   Knot vector, length `n`
+      !! @param[in]     n   Number of knots
+      !! @param[in]     tb  Start of the period, \f$ t_4 \f$
+      !! @param[in]     te  End of the period, \f$ t_{n-3} \f$
+      pure subroutine fp_periodic_end_knots(t,n,tb,te)
+         integer(FP_SIZE), intent(in) :: n
+         real(FP_REAL), intent(inout) :: t(n)
+         real(FP_REAL), intent(in) :: tb,te
+
+         integer(FP_SIZE) :: j
+
+         t(4)   = tb
+         t(n-3) = te
+         do j=1,3
+            t(4-j)   = t(n-3-j)-(te-tb)
+            t(n-3+j) = t(4+j)+(te-tb)
+         end do
+
+      end subroutine fp_periodic_end_knots
+
+
       !> @brief Core algorithm for closed (periodic) parametric curve fitting.
       !!
       !! Fits a \f$ d \f$-dimensional closed parametric spline curve where
@@ -9404,7 +9431,7 @@ module fitpack_core
       integer(FP_SIZE),  intent(in)    :: ipar(2)
       integer(FP_SIZE),  intent(inout) :: nrdatu(nuest),nrdatv(nvest),nru(mu),nrv(mv)
       !  ..local scalars
-      real(FP_REAL) :: acc,fpms,f1,f2,f3,p,p1,p2,p3,rn,peru,perv,ub,ue,vb,ve
+      real(FP_REAL) :: acc,fpms,f1,f2,f3,p,p1,p2,p3,rn,ub,ue,vb,ve
       integer(FP_SIZE) :: i,ifbu,ifbv,ifsu,ifsv,iter,j,lau1,lav1,laa,l,lau,lav,lbu,lbv,lq,lri,lsu,&
                  lsv,mm,mpm,mvnu,ncof,nk1u,nk1v,nmaxu,nmaxv,nminu,nminv,nplu,nplv,npl1,&
                  nrintu,nrintv,nue,nuk,nve,nuu,nvv
@@ -9450,18 +9477,13 @@ module fitpack_core
       laa = lbv+nuk
       lau1 = lau
       if (ipar(1)/=0) then
-          peru = ue-ub
           lau1 = laa
           laa = laa+4*nuest
       endif
       lav1 = lav
       if (ipar(2)/=0) then
-          perv = ve-vb
           lav1 = laa
       endif
-
-      peru = merge(ue-ub,zero,periodic_u)
-      perv = merge(ve-vb,zero,periodic_v)
 
       ! **********************************************************************************************
       !  part 1: determination of the number of knots and their position
@@ -9600,16 +9622,14 @@ module fitpack_core
          ! find the position of the additional knots which are needed for the
          ! b-spline representation of s(u,v).
          if (periodic_u) then
-            tu(1:4)     = [tu(nu-6:nu-4)-peru,ub]
-            tu(nu-3:nu) = [ue,tu(5:7)+peru]
+            call fp_periodic_end_knots(tu,nu,ub,ue)
          else
             tu(1:4)     = ub
             tu(nu-3:nu) = ue
          endif
 
          if (periodic_v) then
-            tv(1:4)     = [tv(nv-6:nv-4)-perv,vb]
-            tv(nv-3:nv) = [ve,tv(5:7)+perv]
+            call fp_periodic_end_knots(tv,nv,vb,ve)
          else
             tv(1:4)     = vb
             tv(nv-3:nv) = ve
@@ -10790,8 +10810,7 @@ module fitpack_core
           tu(1:4)     = zero
           tu(nu-3:nu) = r
 
-          tv(1:4)     = [tv(nv-6:nv-4)-period,vb]
-          tv(nv-3:nv) = [ve,tv(5:7)+period]
+          call fp_periodic_end_knots(tv,nv,vb,ve)
 
           ! find an estimate of the range of possible values for the optimal derivatives at the origin.
           ktu = max(mumin,merge(mu,nrdatu(1)+ITWO-iopt(2),nrintu==1))
@@ -15805,7 +15824,7 @@ module fitpack_core
       integer(FP_SIZE), intent(in)    :: ipar(2)
       integer(FP_SIZE), intent(inout) :: iwrk(kwrk)
       !  ..local scalars..
-      real(FP_REAL) :: ub,ue,vb,ve,peru,perv
+      real(FP_REAL) :: ub,ue,vb,ve
       integer(FP_SIZE) :: jwrk,kndu,kndv,knru,knrv,kwest,lfpu,lfpv,lwest,lww,nc,mf,mumin,mvmin
       
       !  we set up the parameters tol and maxit.
@@ -15843,9 +15862,7 @@ module fitpack_core
               tu(nu-3:nu) = ue
               ier = fpchec(u,mu,tu,nu,DEGREE_3)
           else u_period
-              peru        = ue-ub
-              tu(1:4)     = [tu(nu-6:nu-4)-peru, ub]
-              tu(nu-3:nu) = [ue, tu(5:7)+peru]
+              call fp_periodic_end_knots(tu,nu,ub,ue)
               ier = fpchep(u,mu,tu,nu,DEGREE_3)
           endif u_period
           if (ier/=FITPACK_OK) return
@@ -15861,9 +15878,7 @@ module fitpack_core
               tv(nv-3:nv) = ve
               ier = fpchec(v,mv,tv,nv,DEGREE_3)
           else v_period
-              perv        = ve-vb
-              tv(1:4)     = [tv(nv-6:nv-4)-perv, vb]
-              tv(nv-3:nv) = [ve, tv(5:7)+perv]
+              call fp_periodic_end_knots(tv,nv,vb,ve)
               ier = fpchep(v,mv,tv,nv,DEGREE_3)
           endif v_period
           if (ier/=FITPACK_OK) return

@@ -90,6 +90,7 @@ program test
         call add_test(test_least_squares_one_pass())
         call add_test(test_polar_comm_boundary())
         call add_test(test_fourier_precision())
+        call add_test(test_periodic_end_knots())
 
     end subroutine run_interface_tests
 
